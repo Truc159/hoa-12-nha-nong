@@ -33,6 +33,12 @@ vào Settings → Pages → chọn nhánh main → Save. Link có dạng https:/
 CÁCH 3 – CHẠY TRÊN MÁY (không cần mạng để làm bài)
 Mở file index.html bằng Chrome hoặc Edge. Phông chữ cần internet; không có mạng trang vẫn chạy với phông dự phòng.
 
+VAI TRÒ HỌC SINH / GIÁO VIÊN
+- Lần đầu mở trang, mỗi người chọn vai trò. Học sinh nhập họ tên, lớp, tổ rồi vào học:
+  không thấy dòng lưu ý và nút "Xác nhận đáp án (GV)".
+- Giáo viên chọn "Giáo viên" và nhập mật khẩu giáo viên (thầy/cô đã đặt) để hiện chức năng sửa đáp án.
+- Đổi vai trò: bấm "Hồ sơ" ở đầu trang.
+
 LƯU Ý QUAN TRỌNG
 - Tiến độ (điểm, xu, nông trại, bài làm) lưu trên trình duyệt của từng máy.
   Đổi máy, đổi trình duyệt hoặc xoá lịch sử duyệt web thì tiến độ sẽ mất.
@@ -41,5 +47,5 @@ LƯU Ý QUAN TRỌNG
   Để thi đua cả lớp: học sinh bấm "Sao chép báo cáo" rồi dán gửi thầy/cô qua Zalo,
   thầy/cô tổng hợp điểm theo tuần.
 - Sửa đáp án Phần I bằng nút "Xác nhận đáp án (GV)" chỉ lưu trên máy đang sửa.
-  Muốn sửa cho cả lớp thì sửa trực tiếp trong bank.js (trường ans: 0 = A, 1 = B, 2 = C, 3 = D)
-  rồi tải lại lên GitHub (Vercel tự cập nhật).
+  Muốn áp dụng cho cả lớp: trong cửa sổ đó bấm "Sao chép các đáp án đã sửa", gửi danh sách cho Claude
+  để cập nhật vào bank.js, rồi tải bank.js mới lên GitHub (Vercel tự cập nhật).

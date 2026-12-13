@@ -186,7 +186,7 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
     <div class="chs" id="chapters"></div>
     <div class="exs" id="examsPick"></div>
     <div class="prog"><span id="topicLabel"></span><div class="tr"><i id="pBar" style="width:0"></i></div><span id="pText"></span></div>
-    <div class="notice"><b>Lưu ý cho thầy/cô:</b> File Word gốc bị mất định dạng màu đỏ/gạch chân ở Phần I khi trích xuất, nên đáp án Phần I được dựng lại theo kiến thức chuẩn Hoá 12; Phần II và III lấy từ phần hướng dẫn giải. Thầy/cô bấm <button class="chip" id="openTeacher" style="min-height:32px;padding:3px 10px;color:#3b2a00;background:#ffe9a8;border-color:#ffe9a8"><img class="ic" src="img/canhbao.webp" alt="">Xác nhận đáp án (GV)</button> để rà soát và sửa nếu cần.</div>
+    <div class="notice" id="gvNotice" hidden><b>Lưu ý cho thầy/cô:</b> File Word gốc bị mất định dạng màu đỏ/gạch chân ở Phần I khi trích xuất, nên đáp án Phần I được dựng lại theo kiến thức chuẩn Hoá 12; Phần II và III lấy từ phần hướng dẫn giải. Thầy/cô bấm <button class="chip" id="openTeacher" style="min-height:32px;padding:3px 10px;color:#3b2a00;background:#ffe9a8;border-color:#ffe9a8"><img class="ic" src="img/canhbao.webp" alt="">Xác nhận đáp án (GV)</button> để rà soát và sửa nếu cần.</div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="tools" id="tools"></div>
@@ -194,8 +194,8 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
 </section>
 
 <style>
-.qc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;scroll-margin-top:80px}
-.qc.ok{border-color:light-dark(#7fd19a,#2f7a49)}.qc.bad{border-color:light-dark(#f0a090,#8a3a2a)}.qc.miss{border-color:light-dark(#f2cf6b,#7a6420)}
+.cauhoi{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;scroll-margin-top:80px}
+.cauhoi.ok{border-color:light-dark(#7fd19a,#2f7a49)}.cauhoi.bad{border-color:light-dark(#f0a090,#8a3a2a)}.cauhoi.miss{border-color:light-dark(#f2cf6b,#7a6420)}
 .qh{display:flex;gap:10px;align-items:flex-start}.qn{flex:none;background:var(--g2);color:#fff;font-weight:800;border-radius:10px;padding:4px 10px;font-size:14px}
 .qt{flex:1;font-weight:600;font-size:17px}.bm{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:20px;color:var(--mut)}.bm.on{color:#d99a00;border-color:var(--gold);background:light-dark(#fff3cc,#2c2a14)}
 .topic{display:inline-block;margin:8px 0 10px;font-size:13px;font-weight:700;color:var(--mut);background:var(--soft);border-radius:8px;padding:2px 8px}
@@ -284,9 +284,10 @@ const today=()=>dstr(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 const vnDate=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 
-function fresh(){return{profile:{name:'',cls:'',team:'',teacher:'Cô giáo'},exams:{},teacherOverrides:{},points:0,coins:52,seeds:3,rewarded:{},seedGiven:{},streak:{count:0,last:''},days:{},attempts:0,totalCorrect:0,totalGraded:0,wrongBook:{},plots:Array.from({length:6},()=>({crop:null,growth:0,watered:''})),animals:{ga:0,vit:0,lon:0,trau:0},fed:{},eggs:{ga:0,vit:0},barn:{},gifts:[],cur:{ch:'ch1',ex:1,part:'part1'},ts:0}}
+function fresh(){return{profile:{name:'',cls:'',team:'',teacher:'Cô giáo',role:''},exams:{},teacherOverrides:{},points:0,coins:52,seeds:3,rewarded:{},seedGiven:{},streak:{count:0,last:''},days:{},attempts:0,totalCorrect:0,totalGraded:0,wrongBook:{},plots:Array.from({length:6},()=>({crop:null,growth:0,watered:''})),animals:{ga:0,vit:0,lon:0,trau:0},fed:{},eggs:{ga:0,vit:0},barn:{},gifts:[],cur:{ch:'ch1',ex:1,part:'part1'},ts:0}}
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);S.profile=Object.assign(fresh().profile,o.profile||{})}}catch(e){}
+if(S.profile.name&&!S.profile.role)S.profile.role='hs';
 let showBm=false;
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave()}
 
@@ -315,8 +316,10 @@ function fly(img,el){const r=(el||document.body).getBoundingClientRect();const f
 function pop(){document.querySelectorAll('.st').forEach(e=>{e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),250)})}
 
 // ---------- header / stats
+const isGV=()=>S.profile.role==='gv';
 function renderHead(){const p=S.profile;$('hName').textContent=p.name||'Chào em!';
-  $('hMeta').textContent=p.name?[p.cls&&('Lớp '+p.cls),p.team&&('Tổ '+p.team),vnDate(today())].filter(Boolean).join('  •  '):'Bấm "Hồ sơ" để nhập tên, lớp và tổ';
+  $('hMeta').textContent=isGV()?'Giáo viên  •  Chế độ quản lý đáp án  •  '+vnDate(today()):p.name?[p.cls&&('Lớp '+p.cls),p.team&&('Tổ '+p.team),vnDate(today())].filter(Boolean).join('  •  '):'Bấm "Hồ sơ" để nhập tên, lớp và tổ';
+  $('gvNotice').hidden=!isGV();
   $('teacherSign').textContent=p.teacher||'Cô giáo';$('advTitle').textContent=(/^thầy/i.test(p.teacher)?'Thầy':'Cô')+' khuyên em';
   const td=S.days[today()]||{correct:0,total:0};
   const tiles=[['c1','sao','Điểm',S.points],['c2','xu','Xu',S.coins],['c3','lua-chay','Chuỗi ngày',streakNow()],['c4','sach','Bài hôm nay',td.correct+'/'+td.total],['c5','vietbai','Lần làm bài',S.attempts],['c6','dung','Tổng câu đúng',S.totalCorrect+'/'+S.totalGraded]];
@@ -431,13 +434,13 @@ function renderPart(){const ex=getExam(),st=est(),part=S.cur.part,chk=st.checked
   if(!list.length)html+=`<div class="panel muted">Chưa có câu nào được đánh dấu khó ở phần này.</div>`;
   list.forEach(({q,i})=>{
     if(part==='part1'){const v=st.answers.part1[q.id],lk=!!st.lockedCorrect.part1[q.id],ok=v!=null&&v===effAns(q),show=chk||lk;const[sc,stx]=statusOf(v!=null,ok);
-      html+=`<article class="qc ${show?(v==null?'miss':ok?'ok':'bad'):''}" id="card-${q.id}">${head(q,i)}<div class="opts">${q.opts.map((o,j)=>{let c=v===j?'sel':'';if(show&&v===j)c=ok?'good':'wrong';return`<button class="op ${c}" data-p1="${q.id}" data-v="${j}" ${lk||chk?'disabled':''}><span class="L">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</article>`}
+      html+=`<div class="cauhoi ${show?(v==null?'miss':ok?'ok':'bad'):''}" id="cau-${q.id}">${head(q,i)}<div class="opts">${q.opts.map((o,j)=>{let c=v===j?'sel':'';if(show&&v===j)c=ok?'good':'wrong';return`<button class="op ${c}" data-p1="${q.id}" data-v="${j}" ${lk||chk?'disabled':''}><span class="L">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</div>`}
     if(part==='part2'){let bad=false;const rows=q.stmts.map(s=>{const k=q.id+'_'+s.id,v=st.answers.part2[k],lk=!!st.lockedCorrect.part2[k],ok=v!=null&&v===s.ans,show=chk||lk;if(show&&!ok)bad=true;const cls=show?(v==null?'miss':ok?'good':'wrong'):'';
         return`<div class="stm ${cls}"><div><b>${s.id})</b> ${s.text}${show?`<div class="status ${cls}">${statusOf(v!=null,ok)[1]}</div>`:''}</div><div class="tf"><button class="${v===true?'sel':''}" data-p2="${k}" data-v="1" ${lk||chk?'disabled':''}>Đúng</button><button class="${v===false?'sel':''}" data-p2="${k}" data-v="0" ${lk||chk?'disabled':''}>Sai</button></div></div>`}).join('');
       const sol=q.stmts.map(s=>`<div><b>${s.id}) ${s.ans?'Đúng':'Sai'}:</b> ${s.exp}</div>`).join('');
-      html+=`<article class="qc" id="card-${q.id}">${head(q,i)}${rows}${chk&&bad?helpHtml(q.id,q,sol):''}</article>`}
+      html+=`<div class="cauhoi" id="cau-${q.id}">${head(q,i)}${rows}${chk&&bad?helpHtml(q.id,q,sol):''}</div>`}
     if(part==='part3'){const v=st.answers.part3[q.id]||'',lk=!!st.lockedCorrect.part3[q.id],ok=checkShort(v,q.ans,q.tol),show=chk||lk;const[sc,stx]=statusOf(!!v.trim(),ok);
-      html+=`<article class="qc ${show?(!v.trim()?'miss':ok?'ok':'bad'):''}" id="card-${q.id}">${head(q,i)}<div class="sa"><input data-p3="${q.id}" value="${esc(v)}" placeholder="Nhập đáp số" inputmode="decimal" ${lk||chk?'disabled':''} aria-label="Đáp số câu ${i+1}"></div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</article>`}});
+      html+=`<div class="cauhoi ${show?(!v.trim()?'miss':ok?'ok':'bad'):''}" id="cau-${q.id}">${head(q,i)}<div class="sa"><input data-p3="${q.id}" value="${esc(v)}" placeholder="Nhập đáp số" inputmode="decimal" ${lk||chk?'disabled':''} aria-label="Đáp số câu ${i+1}"></div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</div>`}});
   html+=`<div class="actions">${chk?`<button class="btn o" id="retryWrong">${im('sosai')}Làm lại câu sai</button><button class="btn l" id="retryAll">Làm lại cả phần</button>`:`<button class="btn" id="checkBtn">${im('dung')}Kiểm tra kết quả</button>`}${part!=='part3'?`<button class="btn l" id="nextPart">Sang ${part==='part1'?'Phần II':'Phần III'} →</button>`:`<button class="btn l" id="nextPart">Xem tổng kết →</button>`}</div>`;
   $('partBox').innerHTML=html;bindPart()}
 function statsPanel(part){const s=stats(part),st=est(),f=st.firstAttempt[part];
@@ -450,7 +453,7 @@ function bindPart(){const st=est(),box=$('partBox');
   box.querySelectorAll('[data-p3]').forEach(i=>{i.oninput=()=>{st.answers.part3[i.dataset.p3]=i.value;save()};i.onchange=()=>renderPicker()});
   box.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{st.bookmarks[b.dataset.bm]=!st.bookmarks[b.dataset.bm];save();renderTabs();renderPart()});
   box.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hintsOpen[b.dataset.h]=!st.hintsOpen[b.dataset.h];save();renderPart()});
-  box.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$('card-'+b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'center'}));
+  box.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$('cau-'+b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'center'}));
   if($('checkBtn'))$('checkBtn').onclick=checkPart;if($('retryWrong'))$('retryWrong').onclick=retryWrong;if($('retryAll'))$('retryAll').onclick=retryAll;
   $('nextPart').onclick=()=>{S.cur.part=S.cur.part==='part1'?'part2':S.cur.part==='part2'?'part3':'summary';save();renderExam();$('lam-de').scrollIntoView({behavior:'smooth'})}}
 
@@ -487,24 +490,39 @@ function renderExamAll(){renderPicker();renderExam()}
 function openReset(){modal(`<h3>${im('canhbao')}Làm lại bài?</h3><p>Bài làm và lịch sử chấm của đề này sẽ bị xoá. Điểm, xu và nông trại đã kiếm được vẫn giữ nguyên.</p><div class="actions"><button class="btn l" data-close>Huỷ</button><button class="btn o" id="rsOne">Làm lại đề này</button><button class="btn" style="background:var(--red)" id="rsAll">Xoá toàn bộ tiến độ…</button></div><div id="rsConfirm"></div>`);
   $('rsOne').onclick=()=>{S.exams[exId()]=emptyEx();S.cur.part='part1';save();closeModal();renderAll();toast('Đã làm mới '+getExam().name,'vietbai')};
   $('rsAll').onclick=()=>{$('rsConfirm').innerHTML=`<p class="red" style="font-weight:700">Xoá hết mọi đề, điểm, xu, nông trại và vật nuôi. Không thể hoàn tác.</p><button class="btn" style="background:var(--red)" id="rsAll2">Tôi chắc chắn, xoá hết</button>`;$('rsAll2').onclick=()=>{const p=S.profile,o=S.teacherOverrides;S=fresh();S.profile=p;S.teacherOverrides=o;save();closeModal();renderAll();toast('Đã xoá toàn bộ tiến độ. Bắt đầu mùa vụ mới!','mam')}}}
-function openTeacher(){const ex=getExam();modal(`<h3>${im('cogiao')}Xác nhận đáp án Phần I (GV)</h3><div class="hbox" style="margin-bottom:10px">Đang hiển thị đáp án Phần I của <b>${esc(ex.topic)}</b>. Thầy/cô bấm chữ cái để đổi đáp án cho khớp 100% với bản Word gốc (lưu trên trình duyệt này).</div><div class="grid2">${ex.part1.map((q,i)=>{const a=effAns(q);return`<div class="stm" style="margin:0"><b>Câu ${i+1}</b><div class="tf">${L.map((x,j)=>`<button class="${a===j?'sel':''}" data-ov="${q.id}" data-v="${j}" style="padding:6px 10px">${x}</button>`).join('')}</div></div>`}).join('')}</div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`);
+function openTeacher(){if(!isGV()){toast('Chỉ giáo viên mới dùng được chức năng này.','canhbao');return}const ex=getExam();modal(`<h3>${im('cogiao')}Xác nhận đáp án Phần I (GV)</h3><div class="hbox" style="margin-bottom:10px">Đang hiển thị đáp án Phần I của <b>${esc(ex.topic)}</b>. Thầy/cô bấm chữ cái để đổi đáp án cho khớp 100% với bản Word gốc (lưu trên trình duyệt này).</div><div class="grid2">${ex.part1.map((q,i)=>{const a=effAns(q);return`<div class="stm" style="margin:0"><b>Câu ${i+1}</b><div class="tf">${L.map((x,j)=>`<button class="${a===j?'sel':''}" data-ov="${q.id}" data-v="${j}" style="padding:6px 10px">${x}</button>`).join('')}</div></div>`}).join('')}</div><div class="actions"><button class="btn l" data-close>Đóng</button><button class="btn" id="ovCopy">${im('bieudo')}Sao chép các đáp án đã sửa</button></div><div id="ovOut"></div>`);
+  $('ovCopy').onclick=async()=>{const t=ovList();if(!t){toast('Chưa sửa đáp án nào.','canhbao');return}try{await navigator.clipboard.writeText(t);toast('Đã sao chép – gửi cho Claude để cập nhật cho cả lớp.','bieudo')}catch(e){$('ovOut').innerHTML='<textarea readonly style="width:100%;min-height:140px;margin-top:8px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:inherit">'+esc(t)+'</textarea>'}};
   $('md').querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{S.teacherOverrides[b.dataset.ov]=+b.dataset.v;save();openTeacher();renderExam();toast('Đã cập nhật đáp án theo xác nhận của giáo viên!','cogiao')})}
 
+function ovList(){const out=[];Object.entries(S.teacherOverrides).forEach(([id,v])=>{const m=id.match(/^(ch\d)_de(\d)_p1_(\d+)$/);if(!m)return;const ex=buildExam(m[1],+m[2]);const q=ex.part1[+m[3]-1];if(!q||q.ans===v)return;out.push(`${ex.chapterCode} – Đề ${m[2]} – Câu ${m[3]}: ${L[q.ans]} → ${L[v]} | ${plain(q.q).slice(0,80)}`)});return out.length?'SỬA ĐÁP ÁN PHẦN I ('+out.length+' câu)\n'+out.join('\n'):''}
+function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),res='',w=[],abl=ascii.length*8,h=[],k=[],pl=0,ic={},i,j;for(var c=2;pl<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;h[pl]=(mp(c,.5)*mw)|0;k[pl++]=(mp(c,1/3)*mw)|0}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=((abl/mw)|0);w[w.length]=abl;for(j=0;j<w.length;){var W=w.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=W[i-15],w2=W[i-2],a=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+const GV_HASH='e5c1aac9d3ca5e5a03cde401387a2d7f581548a8c7b024d9aa9b1076a15402f6';
 // ---------- profile
-function openProfile(){const p=S.profile;modal(`<h3>${im('nongdan')}Hồ sơ nhà nông</h3><form id="pf"><label>Họ và tên<input id="pfN" value="${esc(p.name)}" required placeholder="VD: Nguyễn Văn An"></label><div class="grid2"><label>Lớp<input id="pfC" value="${esc(p.cls)}" placeholder="VD: 12A1"></label><label>Tổ<input id="pfT" value="${esc(p.team)}" placeholder="VD: 2"></label></div><label>Tên thầy/cô (hiện ở lời khuyên)<input id="pfG" value="${esc(p.teacher)}" placeholder="VD: Cô Lan"></label><div class="actions"><button class="btn l" type="button" data-close>Để sau</button><button class="btn" type="submit">Lưu hồ sơ</button></div></form>`);
-  $('pf').onsubmit=e=>{e.preventDefault();Object.assign(S.profile,{name:$('pfN').value.trim(),cls:$('pfC').value.trim(),team:$('pfT').value.trim(),teacher:$('pfG').value.trim()||'Cô giáo'});save();closeModal();renderAll();toast('Đã lưu hồ sơ. Chúc em một mùa vụ bội thu!','nongdan')}}
+function openProfile(){const p=S.profile,first=!p.name;let role=p.role||'hs';
+  const draw=()=>{modal(`<h3>${im(role==='gv'?'cogiao':'nongdan')}${first?'Chào mừng đến Nhà nông đua tài!':'Hồ sơ'}</h3>
+  <p class="muted" style="margin-top:-6px">Em/thầy cô vào với vai trò nào?</p>
+  <div class="grid2" role="radiogroup"><button type="button" class="pick ${role==='hs'?'on':''}" data-role="hs" style="${role==='hs'?'border-color:var(--g2);background:light-dark(#e9f7ec,#183323)':''}">${im('nongdan','')}Học sinh<small>Làm bài, chăm nông trại</small></button><button type="button" class="pick" data-role="gv" style="${role==='gv'?'border-color:var(--g2);background:light-dark(#e9f7ec,#183323)':''}">${im('cogiao','')}Giáo viên<small>Cần mật khẩu</small></button></div>
+  <form id="pf">${role==='hs'?`<label>Họ và tên<input id="pfN" value="${esc(p.role==='gv'?'':p.name)}" required placeholder="VD: Nguyễn Văn An" autocomplete="name"></label><div class="grid2"><label>Lớp<input id="pfC" value="${esc(p.cls)}" required placeholder="VD: 12A1"></label><label>Tổ<input id="pfT" value="${esc(p.team)}" placeholder="VD: 2"></label></div><label>Tên thầy/cô (hiện ở lời khuyên)<input id="pfG" value="${esc(p.teacher)}" placeholder="VD: Cô Trúc"></label>`
+  :`<label>Tên hiển thị<input id="pfN" value="${esc(p.role==='gv'?p.name:'')}" required placeholder="VD: Cô Trúc"></label><label>Mật khẩu giáo viên<input id="pfP" type="password" required autocomplete="current-password"></label><div id="pfErr" class="status wrong"></div>`}
+  <div class="actions">${first?'':'<button class="btn l" type="button" data-close>Đóng</button>'}<button class="btn" type="submit">${role==='gv'?'Đăng nhập giáo viên':'Vào học'}</button></div></form>`,first);
+  $('md').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;draw()});
+  $('pf').onsubmit=e=>{e.preventDefault();
+    if(role==='gv'){if(sha256('nndt:'+$('pfP').value)!==GV_HASH){$('pfErr').textContent='Sai mật khẩu. Học sinh vui lòng chọn vai trò "Học sinh".';$('pfP').value='';$('pfP').focus();return}
+      Object.assign(S.profile,{role:'gv',name:$('pfN').value.trim(),teacher:$('pfN').value.trim()||S.profile.teacher});save();closeModal();renderAll();toast('Đã vào chế độ giáo viên. Nút "Xác nhận đáp án (GV)" nằm trong mục Làm đề.','cogiao');return}
+    Object.assign(S.profile,{role:'hs',name:$('pfN').value.trim(),cls:$('pfC').value.trim(),team:$('pfT').value.trim(),teacher:$('pfG').value.trim()||'Cô giáo'});save();closeModal();renderAll();toast('Đã lưu hồ sơ. Chúc em một mùa vụ bội thu!','nongdan')}};
+  draw()}
 function report(){const p=S.profile,td=S.days[today()]||{correct:0,total:0};return`🌾 NHÀ NÔNG ĐUA TÀI – HOÁ 12\n${p.name||'(chưa nhập tên)'} · Lớp ${p.cls||'–'} · Tổ ${p.team||'–'} · ${vnDate(today())}\n⭐ Điểm: ${S.points} · 🪙 Xu: ${S.coins} · 🔥 Chuỗi: ${streakNow()} ngày\n📚 Hôm nay đúng ${td.correct}/${td.total} · 📝 ${S.attempts} lần làm bài · ✅ Tổng đúng ${S.totalCorrect}/${S.totalGraded}\n📕 Câu sai chờ ôn: ${Object.keys(S.wrongBook).length}\n🐔 Gà ${S.animals.ga} · Vịt ${S.animals.vit} · Lợn ${S.animals.lon} · Trâu ${S.animals.trau}`}
 
 // ---------- modal
-function modal(h){$('md').innerHTML=h;$('ov').classList.add('show');$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);setTimeout(()=>$('md').querySelector('input,button:not([data-close])')?.focus(),30)}
-function closeModal(){$('ov').classList.remove('show')}
-$('ov').onclick=e=>{if(e.target===$('ov'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+let mLock=false;function modal(h,lock=false){mLock=lock;$('md').innerHTML=h;$('ov').classList.add('show');$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);setTimeout(()=>$('md').querySelector('input,button:not([data-close])')?.focus(),30)}
+function closeModal(){mLock=false;$('ov').classList.remove('show')}
+$('ov').onclick=e=>{if(e.target===$('ov')&&!mLock)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mLock)closeModal()});
 
 // ---------- leaderboard
 let DB=null,UID=null,BOARD=null,lastPush='',pushing=false,pushTimer=null;
 function myRow(){const p=S.profile;return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today()}}
 function renderBoard(){let rows=(BOARD||[]).slice();const me=myRow();
-  if(UID){rows=rows.filter(r=>r.id!==UID);rows.push({...me,id:UID})}else rows.push({...me,id:'me'});
+  if(UID){rows=rows.filter(r=>r.id!==UID);if(!isGV())rows.push({...me,id:UID})}else if(!isGV())rows.push({...me,id:'me'});
   const myId=UID||'me';rows.sort((a,b)=>(b.points||0)-(a.points||0));
   $('boardNote').textContent=DB?(BOARD?`${rows.length} nhà nông đang thi đua · cập nhật trực tiếp`:'Đang tải bảng thi đua…'):'Bảng chung của lớp hiện ra khi thầy/cô chia sẻ trang này qua Claude và các em mở bằng tài khoản đã đăng nhập. Hiện chỉ có kết quả của em.';
   $('leader').innerHTML=rows.slice(0,30).map((r,i)=>`<div class="lr ${r.id===myId?'me':''}"><div class="rk">${i<3?im(['hang1','hang2','hang3'][i],''):i+1}</div><div><div class="nm">${esc(r.name)}${r.id===myId?' (em)':''}</div><div class="sub">${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''} · 🔥 ${esc(r.streak||0)} ngày · ✅ ${esc(r.correct||0)}/${esc(r.graded||0)}</div></div><div class="pt">${esc(r.points||0)}<small>điểm</small></div></div>`).join('');
@@ -512,7 +530,7 @@ function renderBoard(){let rows=(BOARD||[]).slice();const me=myRow();
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),mx=Math.max(1,...te.map(x=>x[1].p));
   $('teams').innerHTML=te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join('')}
 function cloudSave(){if(!DB||!UID)return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
-  try{if(js!==lastPush){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}catch(e){}pushing=false},2500)}
+  try{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}catch(e){}pushing=false},2500)}
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;DB=db;UID=id;
   try{const sn=await db.doc('data/users/'+id+'/save').get();if(sn.exists&&!sn.metadata?.fromCache){const d=sn.data();if(d&&d.ts>(S.ts||0)&&d.json){const o=JSON.parse(d.json);S=Object.assign(fresh(),o);renderAll()}}}catch(e){}
   renderBoard();const to=setTimeout(()=>{if(!BOARD){BOARD=[];renderBoard()}},10000);
