@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       </div>
       <div class="scene" aria-hidden="true">
         <img class="s-sun" src="img/mattroi.webp" alt="">
-        <img class="s-farmer" src="img/nongdan.webp" alt="">
+        <img class="s-farmer" id="heroFarmer" src="img/nongdan.webp" alt="">
         <img class="s-hen" src="img/ga.webp" alt="">
         <img class="s-chick" src="img/gacon.webp" alt="">
         <img class="s-scare" src="img/bunhin.webp" alt="">
@@ -176,7 +176,7 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
 .tab{flex:none;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font-weight:800;min-height:46px;display:flex;align-items:center;gap:8px}
 .tab em{font-style:normal;font-size:12px;background:var(--soft);border-radius:8px;padding:2px 7px}.tab.on{background:var(--g2);color:#fff;border-color:var(--g2)}.tab.on em{background:rgba(255,255,255,.2)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}.chip.on{border-color:var(--gold);background:light-dark(#fff3cc,#2c2a14)}
+.chip{appearance:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}.chip.on{border-color:var(--gold);background:light-dark(#fff3cc,#2c2a14)}
 </style>
 <section id="lam-de">
   <div class="arena">
@@ -231,7 +231,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
 </style>
 <section id="thi-dua">
   <div class="board">
-    <div class="card"><h2><img class="ic" src="img/cup.webp" alt="">Bảng thi đua cả lớp</h2><div id="boardNote" class="muted" style="font-size:14px;margin:-4px 0 10px"></div><div class="lbd" id="leader"></div></div>
+    <div class="card"><h2><img class="ic" src="img/cup.webp" alt="">Bảng xếp hạng</h2><div class="row" id="bCtl" style="margin:-2px 0 10px"></div><div id="boardNote" class="muted" style="font-size:14px;margin:0 0 10px"></div><div class="lbd" id="leader"></div></div>
     <div class="stack">
       <div class="card teams"><h3><img class="ic" src="img/huychuong.webp" alt="">Thi đua theo tổ</h3><div id="teams"></div></div>
       <div class="card rules"><h3><img class="ic" src="img/goiy.webp" alt="">Luật chơi</h3>
@@ -254,6 +254,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
 @keyframes up{from{transform:translateY(14px);opacity:0}}
 .md h3{font-size:22px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .md label{display:block;font-weight:700;font-size:14px;margin-top:10px}.md input,.md select{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:46px;margin-top:4px}
+.pick.sel{border-color:var(--g2);background:light-dark(#e9f7ec,#183323);box-shadow:0 0 0 2px var(--g2) inset}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pick{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:14px;gap:2px}.pick img{width:56px}.pick small{color:var(--mut);font-weight:600}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,460px)}
@@ -264,8 +265,9 @@ footer{background:var(--g1);color:#e9f6ea;padding:22px 0;font-size:14px}
 </style>
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
-<footer><div class="wrap">Nhà nông đua tài · Ôn tập Hoá học 12 theo CT GDPT 2018 · Tiến độ lưu trên trình duyệt của em (và đồng bộ khi mở trang qua Claude bằng tài khoản đăng nhập).</div></footer>
+<footer><div class="wrap">Nhà nông đua tài · Ôn tập Hoá học 12 theo CT GDPT 2018 · Tiến độ của em được lưu trên trình duyệt của máy này.</div></footer>
 
+<script src="config.js"></script>
 <script src="bank.js"></script>
 <script>
 {
@@ -289,6 +291,7 @@ let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);S.profile=Object.assign(fresh().profile,o.profile||{})}}catch(e){}
 if(S.profile.name&&!S.profile.role)S.profile.role='hs';
 let showBm=false;
+function gain(n){S.points+=n;S.dayPts=S.dayPts||{};const t=today();S.dayPts[t]=(S.dayPts[t]||0)+n}
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave()}
 
 function emptyEx(){return{answers:{part1:{},part2:{},part3:{}},checked:{part1:false,part2:false,part3:false},lockedCorrect:{part1:{},part2:{},part3:{}},bookmarks:{},firstAttempt:{part1:null,part2:null,part3:null},latestAttempt:{part1:null,part2:null,part3:null},timeSpent:{part1:0,part2:0,part3:0},hintsOpen:{}}}
@@ -317,9 +320,10 @@ function pop(){document.querySelectorAll('.st').forEach(e=>{e.classList.add('pop
 
 // ---------- header / stats
 const isGV=()=>S.profile.role==='gv';
+const farmer=(g=S.profile.gender)=>g==='nam'?'nong-dan-nam':g==='nu'?'nong-dan-nu':'nongdan';
 function renderHead(){const p=S.profile;$('hName').textContent=p.name||'Chào em!';
   $('hMeta').textContent=isGV()?'Giáo viên  •  Chế độ quản lý đáp án  •  '+vnDate(today()):p.name?[p.cls&&('Lớp '+p.cls),p.team&&('Tổ '+p.team),vnDate(today())].filter(Boolean).join('  •  '):'Bấm "Hồ sơ" để nhập tên, lớp và tổ';
-  $('gvNotice').hidden=!isGV();
+  $('gvNotice').hidden=!isGV();$('heroFarmer').src='img/'+(isGV()?'cogiao':farmer())+'.webp';
   $('teacherSign').textContent=p.teacher||'Cô giáo';$('advTitle').textContent=(/^thầy/i.test(p.teacher)?'Thầy':'Cô')+' khuyên em';
   const td=S.days[today()]||{correct:0,total:0};
   const tiles=[['c1','sao','Điểm',S.points],['c2','xu','Xu',S.coins],['c3','lua-chay','Chuỗi ngày',streakNow()],['c4','sach','Bài hôm nay',td.correct+'/'+td.total],['c5','vietbai','Lần làm bài',S.attempts],['c6','dung','Tổng câu đúng',S.totalCorrect+'/'+S.totalGraded]];
@@ -373,7 +377,7 @@ function plotClick(i,el){const p=S.plots[i];
     $('md').querySelectorAll('[data-crop]').forEach(b=>b.onclick=()=>{S.seeds--;Object.assign(p,{crop:b.dataset.crop,growth:0,watered:today()});save();closeModal();renderAll();toast('Đã gieo '+CROPS[p.crop].n+' và tưới nước hôm nay!','mam')});return}
   const c=CROPS[p.crop];
   if(p.growth>=c.need){if(dueWB().length){toast('Em ôn hết câu sai hôm nay trước nhé, ôn xong mới thu hoạch được!','sosai');return}
-    const ck=p.crop;S.barn[ck]=(S.barn[ck]||0)+1;S.points+=10;Object.assign(p,{crop:null,growth:0,watered:''});fly(ck,el);save();renderAll();toast('Thu hoạch '+c.n+'! +10 điểm, đã cất vào kho','gio');return}
+    const ck=p.crop;S.barn[ck]=(S.barn[ck]||0)+1;gain(10);Object.assign(p,{crop:null,growth:0,watered:''});fly(ck,el);save();renderAll();toast('Thu hoạch '+c.n+'! +10 điểm, đã cất vào kho','gio');return}
   if(p.watered!==today()){p.watered=today();fly('nuoc',el);save();renderAll();toast('Đã tưới '+c.n+'. Làm đúng thêm câu để cây lớn nhé!','nuoc');return}
   toast(`${c.n} đang lớn: ${p.growth}/${c.need}. Làm đúng thêm ${c.need-p.growth} câu nữa nhé!`,'mam')}
 
@@ -385,7 +389,7 @@ function renderAnimals(){const t=today();
   $('animals').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,a=ANI[k];if(S.coins<a.price){toast(`Cần ${a.price} xu để mua ${a.n.toLowerCase()}. Làm đúng thêm câu để kiếm xu nhé!`,'xu');return}S.coins-=a.price;S.animals[k]++;fly(k,b);save();renderAll();toast('Đã mua 1 '+a.n.toLowerCase()+'! Nhớ cho ăn mỗi ngày nhé.',k)});
   $('animals').querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const k=b.dataset.egg;if(!S.eggs[k])return;const n=S.eggs[k],v=n*EGG[k].sell;S.eggs[k]=0;S.coins+=v;fly('xu',b);save();renderAll();toast(`Bán ${n} ${EGG[k].n.toLowerCase()} được ${v} xu`,'xu')});
   const f=$('feedAll');if(f)f.onclick=()=>{if(S.coins<cost){toast('Chưa đủ xu mua thức ăn ('+cost+' xu).','xu');return}S.coins-=cost;let msg=[];
-    hungry.forEach(k=>{S.fed[k]=t;const n=S.animals[k];if(k==='ga'||k==='vit'){S.eggs[k]+=n;msg.push('+'+n+' '+EGG[k].n.toLowerCase())}if(k==='lon'){S.points+=5*n;msg.push('+'+5*n+' điểm')}if(k==='trau')msg.push('ruộng lớn gấp đôi hôm nay')});
+    hungry.forEach(k=>{S.fed[k]=t;const n=S.animals[k];if(k==='ga'||k==='vit'){S.eggs[k]+=n;msg.push('+'+n+' '+EGG[k].n.toLowerCase())}if(k==='lon'){gain(5*n);msg.push('+'+5*n+' điểm')}if(k==='trau')msg.push('ruộng lớn gấp đôi hôm nay')});
     save();renderAll();toast('Đã cho ăn: '+msg.join(', '),'ngo')}}
 function renderBarn(){const it=Object.entries(S.barn).filter(([k,n])=>n>0);
   $('barn').innerHTML=it.length?'<div class="barn">'+it.map(([k,n])=>`<div class="bi">${im(k,'')}<div><b>${n}</b><br><small>${CROPS[k].n}</small></div><button data-sell="${k}">Bán ${CROPS[k].sell}</button></div>`).join('')+'</div>':'<div class="muted">Kho trống. Thu hoạch xong, nông sản sẽ nằm ở đây để em bán lấy xu.</div>';
@@ -463,7 +467,7 @@ function checkPart(){const ex=getExam(),st=est(),part=S.cur.part;st.checked[part
   const first=!st.firstAttempt[part];if(first)st.firstAttempt[part]={score10:s.score10,correct:s.correct,total:s.total};st.latestAttempt[part]={score10:s.score10,correct:s.correct,total:s.total};
   const sk=ex.id+'_'+part;let seed=0,bonus=0;if(s.acc>=50&&!S.seedGiven[sk]){S.seedGiven[sk]=1;S.seeds++;seed=1}
   if(s.correct===s.total&&!S.seedGiven[sk+'_full']){S.seedGiven[sk+'_full']=1;bonus=20}
-  S.points+=pts;S.coins+=xu+bonus;S.attempts++;S.totalCorrect+=s.correct;S.totalGraded+=s.total;
+  gain(pts);S.coins+=xu+bonus;S.attempts++;S.totalCorrect+=s.correct;S.totalGraded+=s.total;
   const t=today();const d=S.days[t]||(S.days[t]={correct:0,total:0});d.correct+=s.correct;d.total+=s.total;
   if(S.streak.last!==t){S.streak.count=S.streak.last===yday()?S.streak.count+1:1;S.streak.last=t}
   grow(newOk);save();renderAll();pop();
@@ -498,18 +502,21 @@ function ovList(){const out=[];Object.entries(S.teacherOverrides).forEach(([id,v
 function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),res='',w=[],abl=ascii.length*8,h=[],k=[],pl=0,ic={},i,j;for(var c=2;pl<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;h[pl]=(mp(c,.5)*mw)|0;k[pl++]=(mp(c,1/3)*mw)|0}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=((abl/mw)|0);w[w.length]=abl;for(j=0;j<w.length;){var W=w.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=W[i-15],w2=W[i-2],a=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0),t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0}for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
 const GV_HASH='e5c1aac9d3ca5e5a03cde401387a2d7f581548a8c7b024d9aa9b1076a15402f6';
 // ---------- profile
-function openProfile(){const p=S.profile,first=!p.name;let role=p.role||'hs';
-  const draw=()=>{modal(`<h3>${im(role==='gv'?'cogiao':'nongdan')}${first?'Chào mừng đến Nhà nông đua tài!':'Hồ sơ'}</h3>
+function openProfile(){const p=S.profile,first=!p.name;let role=p.role||'hs',gen=p.gender||'';
+  const draw=()=>{modal(`<h3>${im(role==='gv'?'cogiao':farmer(gen))}${first?'Chào mừng đến Nhà nông đua tài!':'Hồ sơ'}</h3>
   <p class="muted" style="margin-top:-6px">Em/thầy cô vào với vai trò nào?</p>
-  <div class="grid2" role="radiogroup"><button type="button" class="pick ${role==='hs'?'on':''}" data-role="hs" style="${role==='hs'?'border-color:var(--g2);background:light-dark(#e9f7ec,#183323)':''}">${im('nongdan','')}Học sinh<small>Làm bài, chăm nông trại</small></button><button type="button" class="pick" data-role="gv" style="${role==='gv'?'border-color:var(--g2);background:light-dark(#e9f7ec,#183323)':''}">${im('cogiao','')}Giáo viên<small>Cần mật khẩu</small></button></div>
-  <form id="pf">${role==='hs'?`<label>Họ và tên<input id="pfN" value="${esc(p.role==='gv'?'':p.name)}" required placeholder="VD: Nguyễn Văn An" autocomplete="name"></label><div class="grid2"><label>Lớp<input id="pfC" value="${esc(p.cls)}" required placeholder="VD: 12A1"></label><label>Tổ<input id="pfT" value="${esc(p.team)}" placeholder="VD: 2"></label></div><label>Tên thầy/cô (hiện ở lời khuyên)<input id="pfG" value="${esc(p.teacher)}" placeholder="VD: Cô Trúc"></label>`
+  <div class="grid2" role="radiogroup"><button type="button" class="pick ${role==='hs'?'sel':''}" data-role="hs">${im(farmer(gen),'')}Học sinh<small>Làm bài, chăm nông trại</small></button><button type="button" class="pick ${role==='gv'?'sel':''}" data-role="gv">${im('cogiao','')}Giáo viên<small>Cần mật khẩu</small></button></div>
+  <form id="pf">${role==='hs'?`<label style="margin-top:14px">Em là nhà nông</label><div class="grid2" style="margin-top:4px">${[['nam','Nam'],['nu','Nữ']].map(([k,n])=>`<button type="button" class="pick ${gen===k?'sel':''}" data-gen="${k}" aria-pressed="${gen===k}">${im('nong-dan-'+k,'')}Nhà nông ${n.toLowerCase()}</button>`).join('')}</div><div id="pfGenErr" class="status wrong"></div><label>Họ và tên<input id="pfN" value="${esc(p.role==='gv'?'':p.name)}" required placeholder="VD: Nguyễn Văn An" autocomplete="name"></label><div class="grid2"><label>Lớp<input id="pfC" value="${esc(p.cls)}" required placeholder="VD: 12A1"></label><label>Tổ<input id="pfT" value="${esc(p.team)}" placeholder="VD: 2"></label></div><label>Tên thầy/cô (hiện ở lời khuyên)<input id="pfG" value="${esc(p.teacher)}" placeholder="VD: Cô Trúc"></label>`
   :`<label>Tên hiển thị<input id="pfN" value="${esc(p.role==='gv'?p.name:'')}" required placeholder="VD: Cô Trúc"></label><label>Mật khẩu giáo viên<input id="pfP" type="password" required autocomplete="current-password"></label><div id="pfErr" class="status wrong"></div>`}
-  <div class="actions">${first?'':'<button class="btn l" type="button" data-close>Đóng</button>'}<button class="btn" type="submit">${role==='gv'?'Đăng nhập giáo viên':'Vào học'}</button></div></form>`,first);
+  <div class="actions">${first?'':'<button class="btn l" type="button" data-close>Đóng</button>'}<button class="btn" type="submit">${role==='gv'?'Đăng nhập giáo viên':'Vào học'}</button></div></form>${first?'':`<div class="help"><button class="hb" type="button" id="pfOut">${im('canhbao')}Đổi người dùng / đăng xuất</button><div id="pfOutC"></div></div>`}`,first);
+  if($('pfOut'))$('pfOut').onclick=()=>{$('pfOutC').innerHTML=`<p class="red" style="font-weight:700;margin:8px 0">Toàn bộ tiến độ, điểm, xu và nông trại trên máy này sẽ bị xoá để người khác dùng. Điểm đã gửi lên bảng xếp hạng vẫn giữ.</p><button class="btn" style="background:var(--red)" type="button" id="pfOut2">Xoá và đổi người dùng</button>`;$('pfOut2').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
   $('md').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;draw()});
+  $('md').querySelectorAll('[data-gen]').forEach(b=>b.onclick=()=>{gen=b.dataset.gen;$('md').querySelectorAll('[data-gen]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('pfGenErr').textContent='';const h=$('md').querySelector('h3 img');if(h)h.src='img/'+farmer(gen)+'.webp';const r=$('md').querySelector('[data-role=hs] img');if(r)r.src='img/'+farmer(gen)+'.webp'});
   $('pf').onsubmit=e=>{e.preventDefault();
     if(role==='gv'){if(sha256('nndt:'+$('pfP').value)!==GV_HASH){$('pfErr').textContent='Sai mật khẩu. Học sinh vui lòng chọn vai trò "Học sinh".';$('pfP').value='';$('pfP').focus();return}
       Object.assign(S.profile,{role:'gv',name:$('pfN').value.trim(),teacher:$('pfN').value.trim()||S.profile.teacher});save();closeModal();renderAll();toast('Đã vào chế độ giáo viên. Nút "Xác nhận đáp án (GV)" nằm trong mục Làm đề.','cogiao');return}
-    Object.assign(S.profile,{role:'hs',name:$('pfN').value.trim(),cls:$('pfC').value.trim(),team:$('pfT').value.trim(),teacher:$('pfG').value.trim()||'Cô giáo'});save();closeModal();renderAll();toast('Đã lưu hồ sơ. Chúc em một mùa vụ bội thu!','nongdan')}};
+    if(!gen){$('pfGenErr').textContent='Em chọn nhà nông nam hoặc nữ nhé.';return}
+    Object.assign(S.profile,{role:'hs',gender:gen,name:$('pfN').value.trim(),cls:$('pfC').value.trim(),team:$('pfT').value.trim(),teacher:$('pfG').value.trim()||'Cô giáo'});save();closeModal();renderAll();toast('Đã lưu hồ sơ. Chúc em một mùa vụ bội thu!',farmer())}};
   draw()}
 function report(){const p=S.profile,td=S.days[today()]||{correct:0,total:0};return`🌾 NHÀ NÔNG ĐUA TÀI – HOÁ 12\n${p.name||'(chưa nhập tên)'} · Lớp ${p.cls||'–'} · Tổ ${p.team||'–'} · ${vnDate(today())}\n⭐ Điểm: ${S.points} · 🪙 Xu: ${S.coins} · 🔥 Chuỗi: ${streakNow()} ngày\n📚 Hôm nay đúng ${td.correct}/${td.total} · 📝 ${S.attempts} lần làm bài · ✅ Tổng đúng ${S.totalCorrect}/${S.totalGraded}\n📕 Câu sai chờ ôn: ${Object.keys(S.wrongBook).length}\n🐔 Gà ${S.animals.ga} · Vịt ${S.animals.vit} · Lợn ${S.animals.lon} · Trâu ${S.animals.trau}`}
 
@@ -519,19 +526,33 @@ function closeModal(){mLock=false;$('ov').classList.remove('show')}
 $('ov').onclick=e=>{if(e.target===$('ov')&&!mLock)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mLock)closeModal()});
 
 // ---------- leaderboard
-let DB=null,UID=null,BOARD=null,lastPush='',pushing=false,pushTimer=null;
-function myRow(){const p=S.profile;return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today()}}
-function renderBoard(){let rows=(BOARD||[]).slice();const me=myRow();
-  if(UID){rows=rows.filter(r=>r.id!==UID);if(!isGV())rows.push({...me,id:UID})}else if(!isGV())rows.push({...me,id:'me'});
-  const myId=UID||'me';rows.sort((a,b)=>(b.points||0)-(a.points||0));
-  $('boardNote').textContent=DB?(BOARD?`${rows.length} nhà nông đang thi đua · cập nhật trực tiếp`:'Đang tải bảng thi đua…'):'Bảng chung của lớp hiện ra khi thầy/cô chia sẻ trang này qua Claude và các em mở bằng tài khoản đã đăng nhập. Hiện chỉ có kết quả của em.';
-  $('leader').innerHTML=rows.slice(0,30).map((r,i)=>`<div class="lr ${r.id===myId?'me':''}"><div class="rk">${i<3?im(['hang1','hang2','hang3'][i],''):i+1}</div><div><div class="nm">${esc(r.name)}${r.id===myId?' (em)':''}</div><div class="sub">${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''} · 🔥 ${esc(r.streak||0)} ngày · ✅ ${esc(r.correct||0)}/${esc(r.graded||0)}</div></div><div class="pt">${esc(r.points||0)}<small>điểm</small></div></div>`).join('');
-  const tm={};rows.forEach(r=>{const k=(r.cls?r.cls+' · ':'')+'Tổ '+(r.team||'?');(tm[k]=tm[k]||{p:0,n:0});tm[k].p+=+r.points||0;tm[k].n++});
+const CFG=window.NNDT_CONFIG||{};const SHEET=String(CFG.sheetUrl||'').trim();
+let DB=null,UID=null,BOARD=null,lastPush='',pushing=false,pushTimer=null,bView='day',bCls=null,bTime='';
+if(!S.uid)S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const myId=()=>UID||S.uid;
+function myRow(){const p=S.profile,d=S.days[today()]||{};return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today(),todayPts:(S.dayPts||{})[today()]||0,todayCorrect:d.correct||0,todayTotal:d.total||0}}
+function renderBoard(){const t=today(),me=myId();
+  let rows=(BOARD||[]).filter(r=>r&&r.id!==me).map(r=>({...r,day:String(r.day||'')}));
+  if(!isGV()&&S.profile.name)rows.push({...myRow(),id:me});
+  const classes=[...new Set(rows.map(r=>String(r.cls||'')).filter(Boolean))].sort();
+  if(bCls===null)bCls=isGV()?'':(S.profile.cls||'');if(bCls&&!classes.includes(bCls))bCls='';
+  const val=r=>bView==='day'?(r.day===t?(+r.todayPts||0):0):(+r.points||0);
+  let list=rows.filter(r=>!bCls||String(r.cls||'')===bCls);
+  if(bView==='day')list=list.filter(r=>r.day===t&&((+r.todayTotal||0)>0||(+r.todayPts||0)>0||r.id===me));
+  list.sort((a,b)=>val(b)-val(a)||(+b.points||0)-(+a.points||0));
+  $('bCtl').innerHTML=`<button class="chip ${bView==='day'?'on':''}" data-bv="day">${im('lich')}Hôm nay ${vnDate(t).slice(0,5)}</button><button class="chip ${bView==='all'?'on':''}" data-bv="all">${im('cup')}Tổng điểm</button>${classes.length>1||isGV()?`<select id="bSel" class="chip" aria-label="Chọn lớp"><option value="">Tất cả các lớp</option>${classes.map(c=>`<option ${c===bCls?'selected':''} value="${esc(c)}">Lớp ${esc(c)}</option>`).join('')}</select>`:''}`;
+  $('bCtl').querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{bView=b.dataset.bv;renderBoard()});if($('bSel'))$('bSel').onchange=e=>{bCls=e.target.value;renderBoard()};
+  const live=SHEET||DB;$('boardNote').textContent=live?(BOARD?`${list.length} bạn trên bảng${bTime?' · cập nhật lúc '+bTime:''}`:'Đang tải bảng xếp hạng…'):(isGV()?'Chưa kết nối bảng chung: làm theo mục "Bật bảng xếp hạng chung" trong HUONG-DAN.txt.':'');
+  $('leader').innerHTML=list.length?list.slice(0,40).map((r,i)=>`<div class="lr ${r.id===me?'me':''}"><div class="rk">${i<3?im(['hang1','hang2','hang3'][i],''):i+1}</div><div><div class="nm">${esc(r.name)}${r.id===me?' (em)':''}</div><div class="sub">${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''} · 🔥 ${esc(r.streak||0)} ngày · ✅ ${bView==='day'?`đúng ${esc(r.todayCorrect||0)}/${esc(r.todayTotal||0)} hôm nay`:`${esc(r.correct||0)}/${esc(r.graded||0)}`}</div></div><div class="pt">${esc(val(r))}<small>${bView==='day'?'điểm hôm nay':'điểm'}</small></div></div>`).join(''):`<div class="muted">${bView==='day'?'Hôm nay chưa bạn nào chấm bài – làm ngay một phần đề để giành hạng 1!':'Chưa có ai trên bảng.'}</div>`;
+  const tm={};list.forEach(r=>{const k=(r.cls?r.cls+' · ':'')+'Tổ '+(r.team||'?');(tm[k]=tm[k]||{p:0,n:0});tm[k].p+=val(r);tm[k].n++});
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),mx=Math.max(1,...te.map(x=>x[1].p));
-  $('teams').innerHTML=te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join('')}
-function cloudSave(){if(!DB||!UID)return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
-  try{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}catch(e){}pushing=false},2500)}
-(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;DB=db;UID=id;
+  $('teams').innerHTML=te.length?te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm${bView==='day'?' hôm nay':''}</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join(''):'<div class="muted">Chưa có tổ nào ghi điểm.</div>'}
+async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
+function cloudSave(){if(!SHEET&&!(DB&&UID))return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
+  try{if(SHEET){if(js!==lastPush&&!isGV()&&S.profile.name){await fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({uid:S.uid,...row})});lastPush=js;setTimeout(sheetLoad,3000)}}
+    else{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}}catch(e){}pushing=false},2500)}
+if(SHEET){sheetLoad();setInterval(()=>{if(!document.hidden)sheetLoad()},60000);setTimeout(cloudSave,1500)}
+else (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;DB=db;UID=id;
   try{const sn=await db.doc('data/users/'+id+'/save').get();if(sn.exists&&!sn.metadata?.fromCache){const d=sn.data();if(d&&d.ts>(S.ts||0)&&d.json){const o=JSON.parse(d.json);S=Object.assign(fresh(),o);renderAll()}}}catch(e){}
   renderBoard();const to=setTimeout(()=>{if(!BOARD){BOARD=[];renderBoard()}},10000);
   db.collection('thidua').onSnapshot(sn=>{clearTimeout(to);BOARD=sn.docs.map(d=>({...d.data(),id:d.id||d.ref?.id}));renderBoard()},()=>{clearTimeout(to);BOARD=BOARD||[];renderBoard()});
