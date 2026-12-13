@@ -1,0 +1,45 @@
+NHÀ NÔNG ĐUA TÀI – HOÁ 12 · HƯỚNG DẪN ĐƯA LÊN MẠNG CHO HỌC SINH
+
+Thư mục gồm:
+  index.html   – trang web
+  bank.js      – ngân hàng 8 chương × 5 đề
+  img/         – toàn bộ ảnh
+  HUONG-DAN.txt – file này (không ảnh hưởng gì đến trang)
+
+CÁCH 1 – VERCEL QUA GITHUB (khuyên dùng, miễn phí)
+1. Giải nén file .zip, được thư mục "nha-nong-dua-tai-hoa12".
+2. Vào https://github.com, tạo tài khoản (nếu chưa có) → bấm "New repository",
+   đặt tên ví dụ hoa12-nha-nong, chọn Public → Create repository.
+3. Trong repo vừa tạo, bấm "uploading an existing file", kéo TẤT CẢ NỘI DUNG BÊN TRONG thư mục
+   (index.html, bank.js, thư mục img, HUONG-DAN.txt) vào – KHÔNG kéo cả thư mục ngoài cùng,
+   để index.html nằm ngay gốc repo → Commit changes.
+4. Vào https://vercel.com → Sign up / Log in bằng tài khoản GitHub.
+5. Bấm "Add New…" → "Project" → chọn repo hoa12-nha-nong → Import.
+6. Framework Preset: Other. Không cần Build Command. Bấm Deploy.
+7. Sau khoảng nửa phút có link dạng https://hoa12-nha-nong.vercel.app → gửi học sinh qua Zalo.
+
+Cập nhật về sau: vào repo trên GitHub, tải file mới lên đè (Add file → Upload files → Commit).
+Vercel tự đưa bản mới lên trong khoảng 1 phút, link giữ nguyên.
+
+CÁCH 1b – VERCEL CLI (nếu máy đã cài Node.js)
+Mở Terminal trong thư mục "nha-nong-dua-tai-hoa12" rồi gõ:
+   npx vercel           (lần đầu: đăng nhập, trả lời các câu hỏi, giữ mặc định)
+   npx vercel --prod    (đưa lên link chính thức)
+
+CÁCH 2 – GITHUB PAGES (không cần Vercel)
+Tạo repository mới, tải toàn bộ nội dung thư mục lên (giữ nguyên thư mục img),
+vào Settings → Pages → chọn nhánh main → Save. Link có dạng https://ten-tai-khoan.github.io/ten-repo
+
+CÁCH 3 – CHẠY TRÊN MÁY (không cần mạng để làm bài)
+Mở file index.html bằng Chrome hoặc Edge. Phông chữ cần internet; không có mạng trang vẫn chạy với phông dự phòng.
+
+LƯU Ý QUAN TRỌNG
+- Tiến độ (điểm, xu, nông trại, bài làm) lưu trên trình duyệt của từng máy.
+  Đổi máy, đổi trình duyệt hoặc xoá lịch sử duyệt web thì tiến độ sẽ mất.
+- Khi đặt trên Vercel / GitHub, "Bảng thi đua cả lớp" chỉ hiện kết quả của chính em đó
+  (bảng chung tự động chỉ chạy khi mở trang qua Claude).
+  Để thi đua cả lớp: học sinh bấm "Sao chép báo cáo" rồi dán gửi thầy/cô qua Zalo,
+  thầy/cô tổng hợp điểm theo tuần.
+- Sửa đáp án Phần I bằng nút "Xác nhận đáp án (GV)" chỉ lưu trên máy đang sửa.
+  Muốn sửa cho cả lớp thì sửa trực tiếp trong bank.js (trường ans: 0 = A, 1 = B, 2 = C, 3 = D)
+  rồi tải lại lên GitHub (Vercel tự cập nhật).
