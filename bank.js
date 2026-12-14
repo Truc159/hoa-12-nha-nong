@@ -2088,7 +2088,7 @@ function buildExam(chapterId, examNum) {
   const ch = CHAPTERS.find(c => c.id === chapterId) || CHAPTERS[0];
   const rng = mulberry32(hashSeed(examId + '_v2'));
   const letters = ['A', 'B', 'C', 'D'];
-  const dynP1 = ch.part1Dynamic ? ch.part1Dynamic(examNum) : [];
+  const dynP1 = (ch.part1Dynamic ? ch.part1Dynamic(examNum) : []).map(ovItem);
   const needStatic = Math.max(0, 12 - dynP1.length);
   const pickedStatic = seededShuffle(ch.part1Pool, rng).slice(0, needStatic);
   const rawP1 = seededShuffle([...pickedStatic, ...dynP1], rng);
@@ -2098,6 +2098,8 @@ function buildExam(chapterId, examNum) {
     const newAns = optOrder.indexOf(item.ans);
     return {
       id: `${examId}_p1_${idx + 1}`,
+      key: item.key,
+      ord: optOrder,
       topic: item.topic,
       q: item.q,
       opts: newOpts,
@@ -2110,15 +2112,17 @@ function buildExam(chapterId, examNum) {
   const p2Shuffled = seededShuffle(ch.part2Pool, rng).slice(0, 4);
   const part2 = p2Shuffled.map((item, idx) => ({
     id: `${examId}_p2_${idx + 1}`,
+    key: item.key,
     topic: item.topic,
     q: item.q,
     stmts: item.stmts,
     hint: item.hint,
     guide: item.guide
   }));
-  const rawP3 = ch.part3Builder(examNum);
+  const rawP3 = ch.part3Builder(examNum).map(ovItem);
   const part3 = rawP3.map((item, idx) => ({
     id: `${examId}_p3_${idx + 1}`,
+    key: item.key,
     topic: item.topic,
     q: item.q,
     ans: item.ans,
@@ -2141,4 +2145,29 @@ function buildExam(chapterId, examNum) {
   };
   EXAM_CACHE[examId] = built;
   return built;
+}
+
+// ===== Sửa đề của giáo viên (ghi đè theo mã câu "key"; câu lý thuyết dùng chung cho mọi đề có câu đó) =====
+let OVR = {};
+const OVR_FIELDS = ['q', 'opts', 'ans', 'tol', 'exp', 'hint', 'guide', 'sol', 'stmts'];
+function ovItem(item) {
+  const o = OVR[item.key];
+  if (!o) return item;
+  const c = Object.assign({}, item);
+  OVR_FIELDS.forEach(f => { if (o[f] !== undefined) c[f] = JSON.parse(JSON.stringify(o[f])); });
+  return c;
+}
+function setOverrides(o) {
+  OVR = (o && typeof o === 'object') ? o : {};
+  CHAPTERS.forEach(ch => ['part1Pool', 'part2Pool'].forEach(pk => ch[pk].forEach(it => {
+    if (!it.__orig) Object.defineProperty(it, '__orig', { value: JSON.parse(JSON.stringify(it)), enumerable: false });
+    Object.assign(it, JSON.parse(JSON.stringify(it.__orig)));
+    const o2 = OVR[it.key];
+    if (o2) OVR_FIELDS.forEach(f => { if (o2[f] !== undefined) it[f] = JSON.parse(JSON.stringify(o2[f])); });
+  })));
+  Object.keys(EXAM_CACHE).forEach(k => delete EXAM_CACHE[k]);
+}
+function rawItem(key) {
+  for (const ch of CHAPTERS) for (const pk of ['part1Pool', 'part2Pool']) { const it = ch[pk].find(x => x.key === key); if (it) return { item: it.__orig || it, pool: true }; }
+  return null;
 }
