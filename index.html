@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhà nông đua tài – Hoá 12</title>
 <meta name="claude:search" content="Trang ôn tập Hoá học 12 dạng trò chơi thi đua: 8 chương, mỗi chương 5 đề gồm trắc nghiệm, đúng – sai và trả lời ngắn. Làm đúng được điểm và xu để gieo hạt, nuôi gà vịt lợn trâu, thu trứng, đổi quà và leo bảng thi đua của lớp. Giao diện nông trại xanh với hình 3D, sổ câu sai, gợi ý ba mức và lời khuyên của thầy cô.">
-<link rel="icon" type="image/webp" href="img/nha.webp">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#174f2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e2,#0d1710);--card:light-dark(#fffdf6,#15231a);--ink:light-dark(#1d2a1f,#eef4ec);--mut:light-dark(#5b6a5d,#a7b8aa);--line:light-dark(#ecdfc0,#2a3d30);--g1:#174f2c;--g2:#2c8547;--acc:#e8711a;--gold:#f4b515;--red:light-dark(#c2361c,#ff7a5c);--ok:light-dark(#1f8a43,#5fd38a);--soft:light-dark(#f3ecd8,#1b2c21)}
@@ -78,6 +81,7 @@ body.gv .hs-only{display:none!important}body:not(.gv) .gv-only{display:none!impo
   <a class="hs-only" href="#thi-dua"><img class="ic" src="img/cup.webp" alt="">Thi đua</a>
   <a class="gv-only" href="#gv-lop"><img class="ic" src="img/bieudo.webp" alt="">Tình hình lớp</a>
   <a class="gv-only" href="#gv-hs"><img class="ic" src="img/sach.webp" alt="">Học sinh</a>
+  <a class="gv-only" href="#gv-nt"><img class="ic" src="img/ga.webp" alt="">Nông trại &amp; quà</a>
   <a class="gv-only" href="#gv-de"><img class="ic" src="img/sosai.webp" alt="">Ngân hàng đề</a>
   <a class="gv-only" href="#gv-cai-dat"><img class="ic" src="img/canhbao.webp" alt="">Cài đặt</a>
   <span class="tm hs-only"><img class="ic" src="img/dongho.webp" alt=""><span id="navTimer">00:00</span></span>
@@ -292,10 +296,33 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
 <section id="gv-hs">
   <div class="card">
     <div class="gvh" style="margin-bottom:8px"><h3 style="margin:0"><img class="ic" src="img/sach.webp" alt="">Danh sách học sinh <span class="muted" id="gvCount" style="font-size:15px;font-weight:600"></span></h3>
-      <div class="gvf"><input id="gvQ" type="search" placeholder="Tìm tên học sinh" aria-label="Tìm tên học sinh"><select id="gvSort" aria-label="Sắp xếp"><option value="pts">Tổng điểm cao nhất</option><option value="today">Điểm hôm nay</option><option value="acc">Tỉ lệ đúng</option><option value="idle">Lâu không học nhất</option><option value="name">Tên A–Z</option></select><button class="btn l" id="gvCopy"><img class="ic" src="img/bieudo.webp" alt="">Sao chép bảng điểm</button></div></div>
+      <div class="gvf"><input id="gvQ" type="search" placeholder="Tìm tên học sinh" aria-label="Tìm tên học sinh"><select id="gvSort" aria-label="Sắp xếp"><option value="pts">Tổng điểm cao nhất</option><option value="today">Điểm hôm nay</option><option value="acc">Tỉ lệ đúng</option><option value="idle">Lâu không học nhất</option><option value="coins">Nhiều xu nhất</option><option value="farm">Trang trại lớn nhất</option><option value="gift">Đổi nhiều quà nhất</option><option value="name">Tên A–Z</option></select><button class="btn l" id="gvCopy"><img class="ic" src="img/bieudo.webp" alt="">Sao chép bảng điểm</button></div></div>
     <p class="muted" style="margin:0 0 10px;font-size:14px">Viền vàng: em đã 3 ngày trở lên không làm bài. <b>Đổi tên</b> sửa tên cợt nhả (em đó sẽ thấy tên mới), <b>Xoá</b> bỏ một dòng thử/trùng, <b>Chặn</b> loại hẳn tài khoản phá – điểm của em đó không được ghi nhận nữa.</p>
-    <div class="tblw"><table class="tbl"><thead><tr><th>#</th><th>Học sinh</th><th>Lớp</th><th>Tổ</th><th>Tổng điểm</th><th>Hôm nay</th><th>Tỉ lệ đúng</th><th>Chuỗi</th><th>Lần cuối</th><th>Thao tác</th></tr></thead><tbody id="gvTbody"></tbody></table></div>
+    <div class="tblw"><table class="tbl"><thead><tr><th>#</th><th>Học sinh</th><th>Lớp</th><th>Tổ</th><th>Tổng điểm</th><th>Xu</th><th>Hôm nay</th><th>Tỉ lệ đúng</th><th>Chuỗi</th><th>Nông trại</th><th>Quà</th><th>Lần cuối</th><th></th></tr></thead><tbody id="gvTbody"></tbody></table></div>
     <details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Học sinh đã chặn (<span id="gvBanN">0</span>)</summary><div id="gvBanned" style="margin-top:8px"></div></details>
+  </div>
+</section>
+<style>
+.vch{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:6px;overflow-x:auto}
+.vch .c{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vch .c i{display:block;width:70%;max-width:34px;min-height:3px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8ff06b,var(--g2))}
+.vch .c b{font-size:12px;line-height:1.2}.vch .c small{font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap}.vch .c.td small{color:var(--g2);font-weight:800}
+.ls .li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.ls .li:last-child{border-bottom:0}
+.ls .li .k{font-weight:800;color:var(--mut);text-align:center}.ls .li b{overflow-wrap:anywhere}.ls .li small{display:block;color:var(--mut);font-size:13px;font-weight:600}.ls .li .v{font-weight:800;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.ani-s{display:inline-flex;gap:2px;align-items:center;margin-right:6px;white-space:nowrap;font-weight:700}.ani-s img{width:20px;height:20px;object-fit:contain}
+.mp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mp div{border-radius:12px;background:#7c5230;color:#fff;text-align:center;padding:6px 2px;font-size:12px;font-weight:700;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mp div.dry{background:#a17a4f}.mp div.emp{background:repeating-linear-gradient(0deg,#7c5230 0 8px,#6c4628 8px 16px);opacity:.8}.mp img{width:34px;height:34px;object-fit:contain}
+.dsec{margin-top:16px}.dsec h4{margin:0 0 8px;font-size:17px;display:flex;gap:6px;align-items:center}
+.drow{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;font-weight:600;margin-bottom:5px}.drow .tk{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.drow .tk i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),#8ff06b)}
+@media(max-width:600px){.mp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="gv-nt">
+  <div class="gvh"><h2><img class="ic" src="img/ga.webp" alt="">Nông trại &amp; quà</h2><span class="muted" id="ntNote" style="font-size:14px"></span></div>
+  <div class="stats" id="ntKpi" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))"></div>
+  <div class="card" style="margin-top:16px"><h3><img class="ic" src="img/lich.webp" alt="">Tiến độ học 14 ngày gần đây <span class="muted" style="font-size:14px;font-weight:600">· chiều cao cột = số câu đúng, số trên cột = số em học</span></h3><div class="vch" id="ntDays"></div></div>
+  <div class="cols" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div class="card ls"><h3><img class="ic" src="img/xu.webp" alt="">Nhiều xu nhất</h3><div id="ntCoins"></div></div>
+    <div class="card ls"><h3><img class="ic" src="img/maycay.webp" alt="">Trang trại lớn nhất</h3><div id="ntFarm"></div></div>
+    <div class="card ls"><h3><img class="ic" src="img/qua.webp" alt="">Quà đã đổi gần đây</h3><div id="ntGifts"></div></div>
   </div>
 </section>
 <section id="gv-de">
@@ -597,7 +624,7 @@ function openProfile(){const p=S.profile,first=!p.name;let role=p.role||'hs',gen
 function report(){const p=S.profile,td=S.days[today()]||{correct:0,total:0};return`🌾 NHÀ NÔNG ĐUA TÀI – HOÁ 12\n${p.name||'(chưa nhập tên)'} · Lớp ${p.cls||'–'} · Tổ ${p.team||'–'} · ${vnDate(today())}\n⭐ Điểm: ${S.points} · 🪙 Xu: ${S.coins} · 🔥 Chuỗi: ${streakNow()} ngày\n📚 Hôm nay đúng ${td.correct}/${td.total} · 📝 ${S.attempts} lần làm bài · ✅ Tổng đúng ${S.totalCorrect}/${S.totalGraded}\n📕 Câu sai chờ ôn: ${Object.keys(S.wrongBook).length}\n🐔 Gà ${S.animals.ga} · Vịt ${S.animals.vit} · Lợn ${S.animals.lon} · Trâu ${S.animals.trau}`}
 
 // ---------- modal
-let mLock=false;function modal(h,lock=false){mLock=lock;$('md').innerHTML=h;$('ov').classList.add('show');$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);setTimeout(()=>$('md').querySelector('input,button:not([data-close])')?.focus(),30)}
+let mLock=false;function modal(h,lock=false){mLock=lock;$('md').style.maxWidth='';$('md').innerHTML=h;$('ov').classList.add('show');$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);setTimeout(()=>$('md').querySelector('input,button:not([data-close])')?.focus(),30)}
 function closeModal(){mLock=false;$('ov').classList.remove('show')}
 $('ov').onclick=e=>{if(e.target===$('ov')&&!mLock)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mLock)closeModal()});
 
@@ -606,7 +633,9 @@ const CFG=window.NNDT_CONFIG||{};const SHEET=String(CFG.sheetUrl||'').trim();
 let DB=null,UID=null,BOARD=null,lastPush='',pushing=false,pushTimer=null,bView='day',bCls=null,bTime='';
 if(!S.uid)S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const myId=()=>UID||S.uid;
-function myRow(){const p=S.profile,d=S.days[today()]||{};return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today(),todayPts:(S.dayPts||{})[today()]||0,todayCorrect:d.correct||0,todayTotal:d.total||0,...(p.nameFixed?{fixed:true}:{})}}
+function farmSum(){const t=today(),ds=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dstr(d),x=S.days[k],pt=(S.dayPts||{})[k]||0;if(x||pt)ds.push([k,x?x.correct:0,x?x.total:0,pt])}
+  const exs=Object.values(S.exams);return{p:S.plots.filter(p=>p.crop).map(p=>[p.crop,Math.min(100,Math.round(p.growth/CROPS[p.crop].need*100)),p.watered===t?1:0]),s:S.seeds,a:{...S.animals},eg:{...S.eggs},b:Object.fromEntries(Object.entries(S.barn).filter(([k,n])=>n>0)),g:S.gifts.map(g=>[g.n,g.d,g.code]),d:ds,x:Object.keys(S.exams).filter(examDone).length,xp:exs.reduce((a,e)=>a+['part1','part2','part3'].filter(p=>e.firstAttempt&&e.firstAttempt[p]).length,0),w:Object.keys(S.wrongBook).length,f:Object.keys(ANI).some(k=>S.animals[k]>0&&S.fed[k]===t)?1:0}}
+function myRow(){const p=S.profile,d=S.days[today()]||{};return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today(),todayPts:(S.dayPts||{})[today()]||0,todayCorrect:d.correct||0,todayTotal:d.total||0,sum:farmSum(),...(p.nameFixed?{fixed:true}:{})}}
 function renderBoard(){const t=today(),me=myId();
   let rows=(BOARD||[]).filter(r=>r&&r.id!==me).map(r=>({...r,day:String(r.day||'')}));
   if(!isGV()&&S.profile.name)rows.push({...myRow(),id:me});
@@ -696,7 +725,9 @@ async function gvAct(action,data,okMsg){try{const j=await api(action,data);toast
 
 const dAgo=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return 999;const [y,m,dd]=d.split('-').map(Number);return Math.round((new Date(...dstr(new Date()).split('-').map((x,i)=>i===1?x-1:+x))-new Date(y,m-1,dd))/864e5)};
 const agoTxt=n=>n>=999?'chưa học':n===0?'hôm nay':n===1?'hôm qua':n+' ngày trước';
-function gvRows(){const t=today();return(BOARD||[]).filter(r=>r&&r.id&&!BANNED.some(b=>b.id===r.id)).map(r=>{const today_=String(r.day||'')===t;return{...r,name:String(r.name||''),cls:String(r.cls||''),team:String(r.team||''),points:+r.points||0,tPts:today_?+r.todayPts||0:0,tC:today_?+r.todayCorrect||0:0,tT:today_?+r.todayTotal||0:0,acc:(+r.graded||0)?Math.round((+r.correct||0)/(+r.graded)*100):null,idle:dAgo(String(r.day||''))}})}
+function gvRows(){const t=today();return(BOARD||[]).filter(r=>r&&r.id&&!BANNED.some(b=>b.id===r.id)).map(r=>{const today_=String(r.day||'')===t;return{...r,name:String(r.name||''),cls:String(r.cls||''),team:String(r.team||''),points:+r.points||0,tPts:today_?+r.todayPts||0:0,tC:today_?+r.todayCorrect||0:0,tT:today_?+r.todayTotal||0:0,acc:(+r.graded||0)?Math.round((+r.correct||0)/(+r.graded)*100):null,idle:dAgo(String(r.day||'')),coins:+r.coins||0,sum:(r.sum&&typeof r.sum==='object')?r.sum:null,...farmMetrics(r.sum)}})}
+function farmMetrics(m){if(!m||typeof m!=='object')return{nPlot:0,nReady:0,nAni:0,nGift:0,farmScore:-1};const a=m.a||{},nAni=(+a.ga||0)+(+a.vit||0)+(+a.lon||0)+(+a.trau||0),p=Array.isArray(m.p)?m.p:[];return{nPlot:p.length,nReady:p.filter(x=>x[1]>=100).length,nAni,nGift:Array.isArray(m.g)?m.g.length:0,farmScore:p.length*10+(+a.ga||0)*50+(+a.vit||0)*70+(+a.lon||0)*150+(+a.trau||0)*300}}
+const aniStr=m=>{const a=(m&&m.a)||{};return ['ga','vit','lon','trau'].filter(k=>+a[k]>0).map(k=>`<span class="ani-s"><img src="img/${k}.webp" alt="${ANI[k].n}">${+a[k]}</span>`).join('')||'<span class="muted">chưa có</span>'};
 function renderGV(){if(!isGV())return;const all=gvRows();const classes=[...new Set(all.map(r=>r.cls).filter(Boolean))].sort();
   if(gvCls===null||(gvCls&&!classes.includes(gvCls)))gvCls='';
   $('gvCls').innerHTML=`<option value="">Tất cả các lớp (${all.length} em)</option>`+classes.map(c=>`<option value="${esc(c)}" ${c===gvCls?'selected':''}>Lớp ${esc(c)} (${all.filter(r=>r.cls===c).length} em)</option>`).join('');
@@ -711,17 +742,18 @@ function renderGV(){if(!isGV())return;const all=gvRows();const classes=[...new S
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),m2=Math.max(1,...te.map(x=>x[1].p));
   $('gvTeams').innerHTML=te.length?te.map(([n,v])=>`<div class="br"><span>${esc(n)} <small class="muted">(${v.n})</small></span><div class="tk"><i style="width:${Math.round(v.p/m2*100)}%"></i></div><span>${v.p} đ <small class="muted">+${v.t} hôm nay</small></span></div>`).join(''):'<div class="muted">Chưa có dữ liệu.</div>';
   const q=$('gvQ').value.trim().toLowerCase(),so=$('gvSort').value;let list=rows.filter(r=>!q||r.name.toLowerCase().includes(q));
-  const cmp={pts:(a,b)=>b.points-a.points,today:(a,b)=>b.tPts-a.tPts||b.points-a.points,acc:(a,b)=>(b.acc??-1)-(a.acc??-1),idle:(a,b)=>b.idle-a.idle,name:(a,b)=>a.name.localeCompare(b.name,'vi')}[so];list.sort(cmp);
+  const cmp={pts:(a,b)=>b.points-a.points,today:(a,b)=>b.tPts-a.tPts||b.points-a.points,acc:(a,b)=>(b.acc??-1)-(a.acc??-1),idle:(a,b)=>b.idle-a.idle,coins:(a,b)=>b.coins-a.coins,farm:(a,b)=>b.farmScore-a.farmScore,gift:(a,b)=>b.nGift-a.nGift||b.coins-a.coins,name:(a,b)=>a.name.localeCompare(b.name,'vi')}[so];list.sort(cmp);
   $('gvCount').textContent=`(${list.length})`;
-  $('gvTbody').innerHTML=list.length?list.map((r,i)=>`<tr class="${r.idle>=3?'warn':''}"><td class="n">${i+1}</td><td><b>${esc(r.name)}</b>${r.fixed?'<span class="tag2 y">GV đã đổi tên</span>':''}${SHEET&&!r.bk?'<span class="tag2">chưa sao lưu</span>':''}${Array.isArray(r.bonus)&&r.bonus.length?'<span class="tag2 g">đã gộp '+r.bonus.length+' TK cũ</span>':''}</td><td>${esc(r.cls)}</td><td>${esc(r.team)}</td><td class="n"><b>${r.points}</b></td><td class="n">${r.tT?`${r.tPts} đ · ${r.tC}/${r.tT}`:'–'}</td><td class="n">${r.acc==null?'–':r.acc+'%'}</td><td class="n">${esc(r.streak||0)}</td><td>${r.idle>=3?`<span class="tag2 r">${agoTxt(r.idle)}</span>`:`<span class="tag2 g">${agoTxt(r.idle)}</span>`}</td><td><div class="act"><button data-gm="${esc(r.id)}">Quản lý</button></div></td></tr>`).join(''):`<tr><td colspan="10" class="muted" style="padding:16px">${BOARD?'Không có học sinh phù hợp.':'Chưa có dữ liệu.'}</td></tr>`;
+  $('gvTbody').innerHTML=list.length?list.map((r,i)=>`<tr class="${r.idle>=3?'warn':''}"><td class="n">${i+1}</td><td><b>${esc(r.name)}</b>${r.fixed?'<span class="tag2 y">GV đã đổi tên</span>':''}${SHEET&&!r.bk?'<span class="tag2">chưa sao lưu</span>':''}${Array.isArray(r.bonus)&&r.bonus.length?'<span class="tag2 g">đã gộp '+r.bonus.length+' TK cũ</span>':''}</td><td>${esc(r.cls)}</td><td>${esc(r.team)}</td><td class="n"><b>${r.points}</b></td><td class="n">${r.coins}</td><td class="n">${r.tT?`${r.tPts} đ · ${r.tC}/${r.tT}`:'–'}</td><td class="n">${r.acc==null?'–':r.acc+'%'}</td><td class="n">${esc(r.streak||0)}</td><td style="white-space:nowrap">${r.sum?`<span class="ani-s"><img src="img/mam.webp" alt="Ruộng">${r.nPlot}${r.nReady?` <small class="muted">(${r.nReady} chín)</small>`:''}</span>${aniStr(r.sum)}`:'<span class="muted">–</span>'}</td><td class="n">${r.sum?(r.nGift?`<span class="tag2 y">${r.nGift}</span>`:'0'):'–'}</td><td>${r.idle>=3?`<span class="tag2 r">${agoTxt(r.idle)}</span>`:`<span class="tag2 g">${agoTxt(r.idle)}</span>`}</td><td><div class="act"><button data-gm="${esc(r.id)}">Chi tiết</button></div></td></tr>`).join(''):`<tr><td colspan="13" class="muted" style="padding:16px">${BOARD?'Không có học sinh phù hợp.':'Chưa có dữ liệu.'}</td></tr>`;
   const byId=id=>rows.find(r=>r.id===id)||all.find(r=>r.id===id);
   $('gvTbody').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>gvManage(byId(b.dataset.gm),all));
   $('gvBanN').textContent=BANNED.length;
   $('gvBanned').innerHTML=BANNED.length?BANNED.map(b=>`<div class="pill" style="display:flex;gap:8px;align-items:center;color:inherit"><span style="flex:1">${esc(b.name||'(không tên)')} <small class="muted">${b.cls?'· Lớp '+esc(b.cls):''}</small></span><button class="hb" data-ub="${esc(b.id)}" style="margin:0">Bỏ chặn</button></div>`).join(''):'<div class="muted">Chưa chặn ai.</div>';
   $('gvBanned').querySelectorAll('[data-ub]').forEach(b=>b.onclick=()=>gvAct('unban',{uid:b.dataset.ub},'Đã bỏ chặn'));
-  renderGVBank();renderSetup()}
-function gvManage(r,all){if(!r)return;modal(`<h3>${im('cogiao')}${esc(r.name)}</h3><p class="muted" style="margin-top:-6px">Lớp ${esc(r.cls)} · Tổ ${esc(r.team)} · ${r.points} điểm · ${esc(r.correct||0)}/${esc(r.graded||0)} câu đúng · học lần cuối: ${agoTxt(r.idle)}${SHEET?' · '+(r.bk?'đã có sao lưu':'chưa có sao lưu'):''}</p>
+  renderNT(rows);renderGVBank();renderSetup()}
+function gvManage(r,all){if(!r)return;modal(`<h3>${im('cogiao')}${esc(r.name)}</h3><p class="muted" style="margin-top:-6px">Lớp ${esc(r.cls)} · Tổ ${esc(r.team)} · ${r.points} điểm · ${r.coins} xu · chuỗi ${esc(r.streak||0)} ngày · ${esc(r.correct||0)}/${esc(r.graded||0)} câu đúng · học lần cuối: ${agoTxt(r.idle)}${SHEET?' · '+(r.bk?'đã có sao lưu':'chưa có sao lưu'):''}</p>${detailHtml(r)}<div class="dsec"><h4>${im('canhbao')}Quản lý tài khoản</h4></div>
   <div class="grid2"><button class="pick" id="mgRn">${im('vietbai','')}Đổi tên<small>Sửa tên cợt nhả</small></button><button class="pick" id="mgMg">${im('tuitien','')}Gộp sang tài khoản khác<small>Em lỡ tạo tài khoản mới</small></button><button class="pick" id="mgPin">${im('canhbao','')}Đặt lại mã khôi phục<small>Em quên mã 4 số</small></button><button class="pick" id="mgDel">${im('sai','')}Xoá dòng này<small>Dòng thử / trùng</small></button><button class="pick" id="mgBan" style="border-color:light-dark(#f3c4b8,#5a2a20)">${im('canhbao','')}Chặn tài khoản<small>Tài khoản phá</small></button></div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`);
+  $('md').style.maxWidth='860px';
   $('mgRn').onclick=()=>{modal(`<h3>${im('vietbai')}Đổi tên hiển thị</h3><form id="rnf"><label>Tên mới<input id="rnN" required maxlength="60" value="${esc(r.name)}"></label><div class="actions"><button class="btn l" type="button" data-close>Huỷ</button><button class="btn" type="submit">Lưu tên</button></div></form>`);$('rnf').onsubmit=async e=>{e.preventDefault();const n=$('rnN').value.trim();if(!n)return;closeModal();await gvAct('rename',{uid:r.id,name:n},'Đã đổi tên thành '+n)}};
   $('mgDel').onclick=()=>confirmBox('Xoá dòng của '+r.name+'?','Dòng điểm này bị xoá khỏi bảng. Nếu em đó vẫn tiếp tục chơi trên máy của mình, tên sẽ xuất hiện lại – muốn loại hẳn thì dùng "Chặn".','Xoá',()=>gvAct('delete',{uid:r.id},'Đã xoá '+r.name));
   $('mgBan').onclick=()=>confirmBox('Chặn '+r.name+'?','Tài khoản này bị loại khỏi bảng xếp hạng và điểm gửi lên sau này không được ghi nhận. Có thể bỏ chặn trong mục "Học sinh đã chặn".','Chặn',()=>gvAct('ban',{uid:r.id,name:r.name},'Đã chặn '+r.name));
@@ -733,6 +765,34 @@ function gvManage(r,all){if(!r)return;modal(`<h3>${im('cogiao')}${esc(r.name)}</
     modal(`<h3>${im('tuitien')}Gộp điểm của ${esc(r.name)}</h3><div class="hbox" style="margin-bottom:10px">Dùng khi em lỡ tạo tài khoản mới và mất tiến độ. Mở "Quản lý" ở <b>tài khoản cũ</b> (bị mất), rồi chọn <b>tài khoản mới</b> em đang dùng. Tổng điểm, xu, số câu đúng của tài khoản cũ được cộng vào tài khoản mới; tài khoản cũ bị xoá. Máy của em tự cộng điểm khi mở trang.</div>
     <form id="mgf"><label>Chuyển sang tài khoản<select id="mgTo">${others.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · Lớp ${esc(x.cls)} · ${x.points} điểm${x.updated?' · hoạt động lúc '+esc(x.updated):''}${nm(x.name)===nm(r.name)?' (trùng tên)':''}</option>`).join('')}</select></label><div class="actions"><button class="btn l" type="button" data-close>Huỷ</button><button class="btn o" type="submit">Gộp điểm</button></div></form>`);
     $('mgf').onsubmit=async e=>{e.preventDefault();const to=$('mgTo').value,t=others.find(x=>x.id===to);closeModal();await gvAct('merge',{from:r.id,uid:to},'Đã chuyển '+r.points+' điểm của '+r.name+' sang '+(t?t.name:'tài khoản mới'))}}}
+function last14(){const out=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(dstr(d))}return out}
+function detailHtml(r){const m=r.sum;if(!m)return`<div class="hbox">Em này chưa mở bản trang mới nên chưa có dữ liệu nông trại và tiến độ từng ngày. Dữ liệu sẽ hiện sau khi em mở trang và làm bài.</div>`;
+  const dm={};(m.d||[]).forEach(x=>dm[x[0]]=x);const days=last14().reverse(),mx=Math.max(1,...days.map(k=>dm[k]?+dm[k][2]||0:0));
+  const dayRows=days.map(k=>{const x=dm[k];const lbl=k===today()?'Hôm nay':vnDate(k).slice(0,5);return x&&(x[2]||x[3])?`<div class="drow"><span>${lbl}</span><div class="tk"><i style="width:${Math.round((+x[2]||0)/mx*100)}%"></i></div><span>đúng ${+x[1]}/${+x[2]} · +${+x[3]} đ</span></div>`:`<div class="drow muted"><span>${lbl}</span><div class="tk"></div><span>không học</span></div>`}).join('');
+  const plots=Array.from({length:6},(_,i)=>{const p=(m.p||[])[i];if(!p)return'<div class="emp">trống</div>';const c=CROPS[p[0]];if(!c)return'<div class="emp">?</div>';const ready=p[1]>=100;return`<div class="${p[2]||ready?'':'dry'}"><img src="img/${ready?p[0]:p[1]<35?'mam':p[1]<70?'la':p[0]}.webp" alt=""><span>${esc(c.n)}</span><span>${ready?'chín':p[1]+'%'}${!p[2]&&!ready?' · khô':''}</span></div>`}).join('');
+  const a=m.a||{},eg=m.eg||{},b=m.b||{};
+  const ani=['ga','vit','lon','trau'].map(k=>`<span class="ani-s" style="font-size:15px"><img src="img/${k}.webp" alt="" style="width:30px;height:30px">${esc(ANI[k].n)} ${+a[k]||0}</span>`).join('')+`<span class="ani-s" style="font-size:15px"><img src="img/to.webp" alt="" style="width:30px;height:30px">Trứng gà ${+eg.ga||0}</span><span class="ani-s" style="font-size:15px"><img src="img/trung.webp" alt="" style="width:30px;height:30px">Trứng vịt ${+eg.vit||0}</span>`;
+  const barn=Object.entries(b).filter(([k])=>CROPS[k]).map(([k,n])=>`<span class="ani-s" style="font-size:15px"><img src="img/${k}.webp" alt="" style="width:26px;height:26px">${esc(CROPS[k].n)} ${+n}</span>`).join('')||'<span class="muted">kho trống</span>';
+  const gifts=(m.g||[]).slice().reverse().map(g=>`<div class="pill" style="color:inherit;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(g[0])}</span><span class="muted">${vnDate(String(g[1]||''))} · mã <b>${esc(g[2])}</b></span></div>`).join('')||'<div class="muted">Chưa đổi quà.</div>';
+  return`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px">
+  <div class="dsec"><h4>${im('lich')}Tiến độ học 14 ngày</h4>${dayRows}<div class="muted" style="font-size:13px;margin-top:6px">Đề hoàn thành đủ 3 phần: <b>${+m.x||0}/40</b> · phần đã chấm: <b>${+m.xp||0}/120</b> · câu sai chờ ôn: <b>${+m.w||0}</b></div></div>
+  <div><div class="dsec"><h4>${im('maycay')}Ruộng <span class="muted" style="font-size:13px;font-weight:600">· còn ${+m.s||0} gói hạt</span></h4><div class="mp">${plots}</div></div>
+  <div class="dsec"><h4>${im('ga')}Vật nuôi ${m.f?'<span class="tag2 g">đã cho ăn hôm nay</span>':'<span class="tag2">chưa cho ăn hôm nay</span>'}</h4><div>${ani}</div></div>
+  <div class="dsec"><h4>${im('gio')}Kho nông sản</h4><div>${barn}</div></div>
+  <div class="dsec"><h4>${im('qua')}Quà đã đổi (${(m.g||[]).length})</h4>${gifts}</div></div></div>`}
+function renderNT(rows){const has=rows.filter(r=>r.sum);
+  $('ntNote').textContent=rows.length?(has.length<rows.length?`${has.length}/${rows.length} em đã có dữ liệu nông trại (các em còn lại cần mở bản trang mới)`:`${rows.length} em`):'';
+  const sumA=k=>has.reduce((s,r)=>s+(+((r.sum.a||{})[k])||0),0),allGifts=[];has.forEach(r=>(r.sum.g||[]).forEach(g=>allGifts.push({r,n:g[0],d:String(g[1]||''),c:g[2]})));
+  const k=[['c2','xu','Tổng xu cả lớp',rows.reduce((s,r)=>s+r.coins,0),rows.length?'TB '+Math.round(rows.reduce((s,r)=>s+r.coins,0)/rows.length)+' xu/em':''],['c4','mam','Ô ruộng đang trồng',has.reduce((s,r)=>s+r.nPlot,0),has.reduce((s,r)=>s+r.nReady,0)+' ô đã chín'],['c1','ga','Vật nuôi',has.reduce((s,r)=>s+r.nAni,0),`gà ${sumA('ga')} · vịt ${sumA('vit')} · lợn ${sumA('lon')} · trâu ${sumA('trau')}`],['c6','qua','Quà đã đổi',allGifts.length,new Set(allGifts.map(g=>g.r.id)).size+' em đã đổi']];
+  $('ntKpi').innerHTML=k.map(x=>`<div class="st kp ${x[0]}"><b>${esc(x[3])}</b><span>${im(x[1])}${x[2]}</span><small>${esc(x[4])}</small></div>`).join('');
+  const days=last14(),agg=days.map(d=>{let a=0,c=0,t=0;rows.forEach(r=>{const x=r.sum&&(r.sum.d||[]).find(y=>y[0]===d);if(x&&+x[2]>0){a++;c+=+x[1];t+=+x[2]}else if(!r.sum&&d===today()&&r.tT>0){a++;c+=r.tC;t+=r.tT}});return{d,a,c,t}}),mc=Math.max(1,...agg.map(x=>x.c));
+  $('ntDays').innerHTML=agg.map(x=>`<div class="c ${x.d===today()?'td':''}" title="${vnDate(x.d)}: ${x.a} em học, đúng ${x.c}/${x.t} câu"><b>${x.a?x.a+' em':''}</b><i style="height:${Math.round(x.c/mc*140)}px"></i><small>${x.d===today()?'Hôm nay':vnDate(x.d).slice(0,5)}</small></div>`).join('');
+  const li=(arr,val)=>arr.length?arr.map((r,i)=>`<button class="li" data-gm="${esc(r.id)}" style="all:unset;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%"><span class="k">${i+1}</span><span><b>${esc(r.name)}</b><small>${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''}</small></span><span class="v">${val(r)}</span></button>`).join(''):'<div class="muted">Chưa có dữ liệu.</div>';
+  $('ntCoins').innerHTML=li(rows.slice().sort((a,b)=>b.coins-a.coins).slice(0,8),r=>`${im('xu')}${r.coins}`);
+  $('ntFarm').innerHTML=li(has.filter(r=>r.farmScore>0).sort((a,b)=>b.farmScore-a.farmScore).slice(0,8),r=>`<span class="ani-s"><img src="img/mam.webp" alt="">${r.nPlot}</span>${aniStr(r.sum)}`);
+  allGifts.sort((a,b)=>b.d.localeCompare(a.d));
+  $('ntGifts').innerHTML=allGifts.length?allGifts.slice(0,15).map(g=>`<button class="li" data-gm="${esc(g.r.id)}" style="all:unset;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%">${im('qua')}<span><b>${esc(g.r.name)}</b><small>${esc(g.n)}</small></span><span class="v" style="flex-direction:column;align-items:flex-end;font-size:13px"><span>${vnDate(g.d).slice(0,5)}</span><span class="muted">${esc(g.c)}</span></span></button>`).join(''):'<div class="muted">Chưa em nào đổi quà.</div>';
+  $('gv-nt').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>gvManage(rows.find(r=>r.id===b.dataset.gm),gvRows()))}
 function confirmBox(title,text,btn,fn){modal(`<h3>${im('canhbao')}${esc(title)}</h3><p>${esc(text)}</p><div class="actions"><button class="btn l" data-close>Huỷ</button><button class="btn" style="background:var(--red)" id="cfOk">${esc(btn)}</button></div>`);$('cfOk').onclick=()=>{closeModal();fn()}}
 function gvCopyTable(){const rows=gvRows().filter(r=>!gvCls||r.cls===gvCls).sort((a,b)=>b.points-a.points);const t=['STT\tHọ tên\tLớp\tTổ\tTổng điểm\tĐiểm hôm nay\tĐúng/chấm hôm nay\tTỉ lệ đúng\tChuỗi ngày\tLần cuối học',...rows.map((r,i)=>[i+1,r.name,r.cls,r.team,r.points,r.tPts,r.tT?r.tC+'/'+r.tT:'',r.acc==null?'':r.acc+'%',r.streak||0,agoTxt(r.idle)].join('\t'))].join('\n');
   navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép – dán vào Excel/Google Sheets.','bieudo'),()=>modal(`<h3>${im('bieudo')}Bảng điểm</h3><textarea readonly style="min-height:240px">${esc(t)}</textarea><div class="actions"><button class="btn l" data-close>Đóng</button></div>`))}
