@@ -10,9 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#174f2c">
-<link rel="icon" type="image/webp" href="img/nha.webp">
-<meta name="theme-color" content="#174f2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e2,#0d1710);--card:light-dark(#fffdf6,#15231a);--ink:light-dark(#1d2a1f,#eef4ec);--mut:light-dark(#5b6a5d,#a7b8aa);--line:light-dark(#ecdfc0,#2a3d30);--g1:#174f2c;--g2:#2c8547;--acc:#e8711a;--gold:#f4b515;--red:light-dark(#c2361c,#ff7a5c);--ok:light-dark(#1f8a43,#5fd38a);--soft:light-dark(#f3ecd8,#1b2c21)}
@@ -168,6 +166,7 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
 .at img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
 .at b{display:block;font-size:28px;font-weight:900;color:light-dark(#174f2c,#9fe3b2);line-height:1}.at small{display:block;font-weight:700;font-size:15px}
 .at .pg{display:block;height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:6px;font-size:12px;font-weight:700;color:var(--mut)}.at .pg:not(:has(i)){height:auto;background:none}.at .pg i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),#8ff06b)}.at .pgt{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.at button:disabled{opacity:.45;cursor:not-allowed}
 .at button{margin-top:6px;border:0;border-radius:10px;padding:6px 10px;min-height:36px;font-weight:700;font-size:13px;background:var(--soft);color:var(--ink);border:2px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.feed{margin-top:12px;width:100%}
 .barn{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -257,7 +256,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
           <li>Chấm phần nào đạt từ 50% được <b>1 gói hạt</b>; đúng 100% thưởng thêm <b>+20 xu</b>.</li>
           <li>Câu sai vào <b>Sổ câu sai</b>; mỗi câu ôn 1 lần/ngày, làm đúng được <b>+5 xu</b>. Ôn xong mới thu hoạch.</li>
           <li>Ruộng đã tưới hôm nay lớn thêm theo mỗi câu đúng mới. Mỗi con <b>trâu</b> khai hoang thêm <b>1 ô ruộng</b>; bán trâu thì mất 1 ô.</li>
-          <li>Cho vật nuôi ăn rồi làm bài: gà 3 câu đúng đẻ 1 trứng (bán 8 xu + 2 đ), vịt 4 câu (10 xu + 3 đ), lợn 10 câu đẻ 1 lợn con (45 xu + 15 đ), trâu 20 câu thì trưởng thành (bán 380 xu + 40 đ). Học liền mạch mỗi ngày để giữ <b>chuỗi ngày</b>.</li>
+          <li>Cho vật nuôi ăn rồi làm bài: gà 3 câu đúng đẻ 1 trứng (bán 8 xu + 2 đ), vịt 4 câu (10 xu + 3 đ), lợn 10 câu đẻ 1 lợn con (45 xu + 15 đ), trâu 20 câu thì trưởng thành (bán 380 xu + 40 đ). Mỗi ngày mua tối đa 5 gà, 5 vịt, 3 lợn, 2 trâu. Học liền mạch mỗi ngày để giữ <b>chuỗi ngày</b>.</li>
         </ul>
       </div>
     </div>
@@ -311,7 +310,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
 .vch .c i{display:block;width:70%;max-width:34px;min-height:3px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8ff06b,var(--g2))}
 .vch .c b{font-size:12px;line-height:1.2}.vch .c small{font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap}.vch .c.td small{color:var(--g2);font-weight:800}
 .ls .li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.ls .li:last-child{border-bottom:0}
-.ls .li .k{font-weight:800;color:var(--mut);text-align:center}.ls .li b{overflow-wrap:anywhere}.ls .li small{display:block;color:var(--mut);font-size:13px;font-weight:600}.ls .li .v{font-weight:800;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.ls .li .k{font-weight:800;color:var(--mut);text-align:center}.ls .li b{overflow-wrap:break-word}.ls .li small{display:block;color:var(--mut);font-size:13px;font-weight:600}.ls .li .v{font-weight:800;white-space:nowrap;display:flex;gap:4px;align-items:center}
 .ani-s{display:inline-flex;gap:2px;align-items:center;margin-right:6px;white-space:nowrap;font-weight:700}.ani-s img{width:20px;height:20px;object-fit:contain}
 .mp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mp div{border-radius:12px;background:#7c5230;color:#fff;text-align:center;padding:6px 2px;font-size:12px;font-weight:700;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mp div.dry{background:#a17a4f}.mp div.emp{background:repeating-linear-gradient(0deg,#7c5230 0 8px,#6c4628 8px 16px);opacity:.8}.mp img{width:34px;height:34px;object-fit:contain}
 .dsec{margin-top:16px}.dsec h4{margin:0 0 8px;font-size:17px;display:flex;gap:6px;align-items:center}
@@ -379,6 +378,8 @@ const KEY='nndt_hoa12_v1';
 const P={part1:{pt:10,xu:2,n:'Phần I',full:'Phần I · Trắc nghiệm nhiều lựa chọn'},part2:{pt:5,xu:1,n:'Phần II',full:'Phần II · Đúng – Sai'},part3:{pt:15,xu:3,n:'Phần III',full:'Phần III · Trả lời ngắn'}};
 const CROPS={lua:{n:'Lúa',need:6,sell:15},ngo:{n:'Ngô',need:8,sell:20},carot:{n:'Cà rốt',need:8,sell:20},cachua:{n:'Cà chua',need:10,sell:26},dau:{n:'Dâu tây',need:12,sell:32},dua:{n:'Dưa hấu',need:15,sell:42}};
 const ANI={ga:{n:'Gà',price:50,feed:2,need:3},vit:{n:'Vịt',price:70,feed:2,need:4},lon:{n:'Lợn',price:150,feed:5,need:10},trau:{n:'Trâu',price:300,feed:5,need:20}};
+const BUY_LIMIT={ga:5,vit:5,lon:3,trau:2};
+const boughtToday=k=>(S.bought&&S.bought.d===today()&&S.bought[k])||0;
 const TRAU_SELL={young:{xu:200,pt:0},adult:{xu:380,pt:40}};const BASE_PLOTS=6;
 const EGG={ga:{n:'Trứng gà',img:'to',sell:8,pt:2,unit:'quả'},vit:{n:'Trứng vịt',img:'trung',sell:10,pt:3,unit:'quả'},lon:{n:'Lợn con',img:'lon-con',sell:45,pt:15,unit:'con'}};
 const GIFTS=[{id:'hh',n:'Huy hiệu Nhà nông chăm chỉ',xu:100,img:'huychuong'},{id:'gy',n:'Thẻ hỏi thầy/cô 1 câu khó',xu:200,img:'goiy'},{id:'bn',n:'Phiếu bé ngoan',xu:300,img:'ve'},{id:'td',n:'Tuyên dương trước lớp',xu:500,img:'vuongmien'}];
@@ -422,7 +423,7 @@ const enc=s=>s>=9?'Xuất sắc! Em nắm rất chắc kiến thức phần này
 const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
 // ---------- toast & effects
-function toast(text,img='lap'){const d=document.createElement('div');d.className='ti';d.innerHTML=im(img,'')+'<span></span>';d.querySelector('span').textContent=text;$('toast').appendChild(d);setTimeout(()=>d.remove(),3800)}
+function toast(text,img='lap'){const tb=$('toast');while(tb.children.length>=3)tb.firstElementChild.remove();const d=document.createElement('div');d.className='ti';d.innerHTML=im(img,'')+'<span></span>';d.querySelector('span').textContent=text;$('toast').appendChild(d);setTimeout(()=>d.remove(),3800)}
 function fly(img,el){const r=(el||document.body).getBoundingClientRect();const f=document.createElement('img');f.src='img/'+img+'.webp';f.className='fly';f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top+20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function pop(){document.querySelectorAll('.st').forEach(e=>{e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),250)})}
 
@@ -496,14 +497,14 @@ function produceTick(){const t=today(),ok=okToday(),out=[];
     S.prod[k]=(S.prod[k]||0)+add*n;const got=Math.floor(S.prod[k]/ANI[k].need);if(got>0){S.prod[k]-=got*ANI[k].need;S.eggs[k]=(S.eggs[k]||0)+got;out.push((k==='lon'?'lợn đẻ ':k==='ga'?'gà đẻ ':'vịt đẻ ')+got+' '+EGG[k].n.toLowerCase())}});
   if(out.length)setTimeout(()=>toast('Nông trại: '+out.join(', ')+'!',out[0].startsWith('lợn')?'lon':out[0].includes('trâu')?'trau':out[0].startsWith('gà')?'ga':'vit'),900);return out}
 function renderAnimals(){const t=today();
-  const prog=k=>{const n=S.animals[k]||0;if(!n)return'';if(k==='trau'){const ad=S.trauAge.filter(a=>a>=ANI.trau.need).length,mx=Math.max(0,...S.trauAge.filter(a=>a<ANI.trau.need));return`<span class="pg">${ad?ad+' con lớn':''}${ad&&ad<n?' · ':''}${ad<n?`trâu non ${mx}/${ANI.trau.need} câu`:''}</span>`}
+  const prog=k=>{const n=S.animals[k]||0;if(!n)return k==='trau'?`<span class="pgt">${ANI.trau.need} câu đúng → trưởng thành · bán ${TRAU_SELL.adult.xu} xu + ${TRAU_SELL.adult.pt} đ</span>`:`<span class="pgt">Cứ ${ANI[k].need} câu đúng → 1 ${EGG[k].n.toLowerCase()}</span>`;if(k==='trau'){const ad=S.trauAge.filter(a=>a>=ANI.trau.need).length,mx=Math.max(0,...S.trauAge.filter(a=>a<ANI.trau.need));return`<span class="pg">${ad?ad+' con lớn':''}${ad&&ad<n?' · ':''}${ad<n?`trâu non ${mx}/${ANI.trau.need} câu`:''}</span>`}
     const need=ANI[k].need,cur=S.prod[k]||0;return`<span class="pg"><i style="width:${Math.round(cur/need*100)}%"></i></span><span class="pgt">${cur}/${need} câu → ${EGG[k].n.toLowerCase()}</span>`};
-  const tiles=['ga','vit','lon','trau'].map(k=>{const a=ANI[k];return`<div class="at">${im(k,'')}<div><b>${S.animals[k]||0}</b><small>${a.n}${k==='trau'?' <span class="muted" style="font-weight:600">(+1 ô ruộng/con)</span>':''}</small>${prog(k)}<div class="row" style="gap:4px"><button data-buy="${k}">Mua ${a.price} xu</button>${k==='trau'&&S.animals.trau?`<button data-selltrau="1">Bán trâu</button>`:''}</div></div></div>`}).join('')+
+  const tiles=['ga','vit','lon','trau'].map(k=>{const a=ANI[k];return`<div class="at">${im(k,'')}<div><b>${S.animals[k]||0}</b><small>${a.n}${k==='trau'?' <span class="muted" style="font-weight:600">(+1 ô ruộng/con)</span>':''}</small>${prog(k)}<div class="row" style="gap:4px">${boughtToday(k)>=BUY_LIMIT[k]?`<button disabled title="Mỗi ngày mua tối đa ${BUY_LIMIT[k]} con">Hết lượt mua hôm nay</button>`:`<button data-buy="${k}" title="Hôm nay còn mua được ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]} con">Mua ${a.price} xu · còn ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]}</button>`}${k==='trau'?`<button data-selltrau="1" ${S.animals.trau?'':'disabled title="Em chưa có trâu"'}>Bán trâu</button>`:''}</div></div></div>`}).join('')+
    Object.entries(EGG).map(([k,e])=>`<div class="at">${im(e.img,'')}<div><b>${S.eggs[k]||0}</b><small>${e.n}</small><button data-egg="${k}" ${S.eggs[k]?'':'disabled'}>Bán ${e.sell} xu + ${e.pt} đ/${e.unit}</button></div></div>`).join('');
   const own=Object.keys(ANI).filter(k=>S.animals[k]>0),hungry=own.filter(k=>S.fed[k]!==t);const cost=hungry.reduce((s,k)=>s+ANI[k].feed*S.animals[k],0);
   $('animals').innerHTML=`<div class="ani">${tiles}</div>`+(own.length?`<button class="btn feed ${hungry.length?'o':'l'}" id="feedAll" ${hungry.length?'':'disabled'}>${im('ngo')}${hungry.length?`Cho ăn hôm nay (${cost} xu)`:'Đã cho ăn hôm nay – mỗi câu đúng mới giúp vật nuôi sinh sản'}</button>`:'')+`<p class="muted" style="font-size:13px;margin:10px 0 0">Cho ăn trong ngày, rồi mỗi câu làm đúng <b>lần đầu</b> hôm đó giúp vật nuôi lớn: gà ${ANI.ga.need} câu/trứng, vịt ${ANI.vit.need} câu/trứng, lợn ${ANI.lon.need} câu/lợn con, trâu ${ANI.trau.need} câu thì trưởng thành.</p>`;
-  $('animals').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,a=ANI[k];if(S.coins<a.price){toast(`Cần ${a.price} xu để mua ${a.n.toLowerCase()}. Làm đúng thêm câu để kiếm xu nhé!`,'xu');return}
-    S.coins-=a.price;S.animals[k]=(S.animals[k]||0)+1;if(k==='trau'){S.trauAge.push(0);S.plots.push({crop:null,growth:0,watered:''})}
+  $('animals').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,a=ANI[k];if(boughtToday(k)>=BUY_LIMIT[k]){toast(`Hôm nay em đã mua đủ ${BUY_LIMIT[k]} con ${a.n.toLowerCase()}. Mai mua tiếp nhé!`,k);return}if(S.coins<a.price){toast(`Cần ${a.price} xu để mua ${a.n.toLowerCase()}. Làm đúng thêm câu để kiếm xu nhé!`,'xu');return}
+    S.coins-=a.price;S.animals[k]=(S.animals[k]||0)+1;if(!S.bought||S.bought.d!==today())S.bought={d:today()};S.bought[k]=(S.bought[k]||0)+1;if(k==='trau'){S.trauAge.push(0);S.plots.push({crop:null,growth:0,watered:''})}
     fly(k,b);save();renderAll();toast(k==='trau'?'Đã mua 1 con trâu và khai hoang thêm 1 ô ruộng!':'Đã mua 1 '+a.n.toLowerCase()+'! Nhớ cho ăn mỗi ngày nhé.',k)});
   $('animals').querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const k=b.dataset.egg;if(!S.eggs[k])return;const e=EGG[k],n=S.eggs[k],v=n*e.sell,p=n*e.pt;S.eggs[k]=0;S.coins+=v;gain(p);fly('xu',b);save();renderAll();toast(`Bán ${n} ${e.unit} ${e.n.toLowerCase()} được ${v} xu và ${p} điểm`,'xu')});
   const st=$('animals').querySelector('[data-selltrau]');if(st)st.onclick=()=>openSellTrau();
@@ -813,7 +814,8 @@ function renderNT(rows){const has=rows.filter(r=>r.sum);
   $('ntDays').innerHTML=agg.map(x=>`<div class="c ${x.d===today()?'td':''}" title="${vnDate(x.d)}: ${x.a} em học, đúng ${x.c}/${x.t} câu"><b>${x.a?x.a+' em':''}</b><i style="height:${Math.round(x.c/mc*140)}px"></i><small>${x.d===today()?'Hôm nay':vnDate(x.d).slice(0,5)}</small></div>`).join('');
   const li=(arr,val)=>arr.length?arr.map((r,i)=>`<button class="li" data-gm="${esc(r.id)}" style="all:unset;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%"><span class="k">${i+1}</span><span><b>${esc(r.name)}</b><small>${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''}</small></span><span class="v">${val(r)}</span></button>`).join(''):'<div class="muted">Chưa có dữ liệu.</div>';
   $('ntCoins').innerHTML=li(rows.slice().sort((a,b)=>b.coins-a.coins).slice(0,8),r=>`${im('xu')}${r.coins}`);
-  $('ntFarm').innerHTML=li(has.filter(r=>r.farmScore>0).sort((a,b)=>b.farmScore-a.farmScore).slice(0,8),r=>`<span class="ani-s"><img src="img/mam.webp" alt="">${r.nPlot}</span>${aniStr(r.sum)}`);
+  const fl=has.filter(r=>r.farmScore>0).sort((a,b)=>b.farmScore-a.farmScore).slice(0,8);
+  $('ntFarm').innerHTML=fl.length?fl.map((r,i)=>`<button class="li" data-gm="${esc(r.id)}" style="all:unset;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%"><span class="k" style="padding-top:2px">${i+1}</span><span><b>${esc(r.name)}</b><small>${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''}</small><span style="display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:4px"><span class="ani-s"><img src="img/mam.webp" alt="Ruộng">${r.nPlot}/${(r.sum&&+r.sum.n)||6} ô</span>${aniStr(r.sum)}</span></span></button>`).join(''):'<div class="muted">Chưa có dữ liệu.</div>';
   allGifts.sort((a,b)=>b.d.localeCompare(a.d));
   $('ntGifts').innerHTML=allGifts.length?allGifts.slice(0,15).map(g=>`<button class="li" data-gm="${esc(g.r.id)}" style="all:unset;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%">${im('qua')}<span><b>${esc(g.r.name)}</b><small>${esc(g.n)}</small></span><span class="v" style="flex-direction:column;align-items:flex-end;font-size:13px"><span>${vnDate(g.d).slice(0,5)}</span><span class="muted">${esc(g.c)}</span></span></button>`).join(''):'<div class="muted">Chưa em nào đổi quà.</div>';
   $('gv-nt').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>gvManage(rows.find(r=>r.id===b.dataset.gm),gvRows()))}
