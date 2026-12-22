@@ -10,9 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#174f2c">
-<link rel="icon" type="image/webp" href="img/nha.webp">
-<meta name="theme-color" content="#174f2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e2,#0d1710);--card:light-dark(#fffdf6,#15231a);--ink:light-dark(#1d2a1f,#eef4ec);--mut:light-dark(#5b6a5d,#a7b8aa);--line:light-dark(#ecdfc0,#2a3d30);--g1:#174f2c;--g2:#2c8547;--acc:#e8711a;--gold:#f4b515;--red:light-dark(#c2361c,#ff7a5c);--ok:light-dark(#1f8a43,#5fd38a);--soft:light-dark(#f3ecd8,#1b2c21)}
@@ -79,11 +77,13 @@ body.gv .hs-only{display:none!important}body:not(.gv) .gv-only{display:none!impo
 <nav class="nav"><div class="wrap">
   <a class="hs-only" href="#tong-quan"><img class="ic" src="img/sao.webp" alt="">Tổng quan</a>
   <a class="hs-only" href="#nong-trai"><img class="ic" src="img/nha.webp" alt="">Nông trại</a>
+  <a class="hs-only" href="#xom"><img class="ic" src="img/vong-quay.webp" alt="">Vòng quay &amp; xóm</a>
   <a class="hs-only" href="#lam-de"><img class="ic" src="img/binhcat.webp" alt="">Làm đề</a>
   <a class="hs-only" href="#thi-dua"><img class="ic" src="img/cup.webp" alt="">Thi đua</a>
   <a class="gv-only" href="#gv-lop"><img class="ic" src="img/bieudo.webp" alt="">Tình hình lớp</a>
   <a class="gv-only" href="#gv-hs"><img class="ic" src="img/sach.webp" alt="">Học sinh</a>
   <a class="gv-only" href="#gv-nt"><img class="ic" src="img/ga.webp" alt="">Nông trại &amp; quà</a>
+  <a class="gv-only" href="#gv-vq"><img class="ic" src="img/vong-quay.webp" alt="">Cấp bậc, lì xì &amp; trộm</a>
   <a class="gv-only" href="#gv-de"><img class="ic" src="img/sosai.webp" alt="">Ngân hàng đề</a>
   <a class="gv-only" href="#gv-cai-dat"><img class="ic" src="img/canhbao.webp" alt="">Cài đặt</a>
   <span class="tm hs-only"><img class="ic" src="img/dongho.webp" alt=""><span id="navTimer">00:00</span></span>
@@ -126,14 +126,38 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
       <div class="card"><h3 class="gold"><img class="ic" src="img/qua.webp" alt="">Quà đã đổi</h3><div id="giftsMine"></div><button class="btn l" style="margin-top:12px;width:100%" id="openShop"><img class="ic" src="img/xe.webp" alt="">Mở cửa hàng đổi quà</button></div>
     </div>
     <div class="stack" id="nong-trai">
-      <div class="card"><h3><img class="ic" src="img/maycay.webp" alt="">Ruộng của em <span class="muted" style="font-size:15px;font-weight:600;margin-left:auto" id="seedInfo"></span></h3><div id="farm"></div></div>
+      <div class="card lvc" id="lvCard"></div>
+      <div class="card"><h3><img class="ic" src="img/maycay.webp" alt="">Ruộng của em <span class="muted" style="font-size:15px;font-weight:600;margin-left:auto" id="seedInfo"></span></h3><div id="farm"></div><div id="tractor"></div></div>
       <div class="card"><h3><img class="ic" src="img/ga.webp" alt="">Vật nuôi và trứng</h3><div id="animals"></div></div>
+      <div class="card"><h3><img class="ic" src="img/ao.webp" alt="">Ao cá</h3><div id="pond"></div></div>
       <div class="card"><h3><img class="ic" src="img/gio.webp" alt="">Kho nông sản &amp; chợ</h3><div id="barn"></div></div>
     </div>
   </div>
 </section>
 
 <style>
+.lvc{background:linear-gradient(135deg,light-dark(#fffaf0,#1d2614),var(--card))}.lvc.l1{border-color:light-dark(#9fd8a8,#2f6b3c)}.lvc.l2{border-color:#e0b84a}.lvc.l3{border-color:#d9483b;background:linear-gradient(135deg,light-dark(#fff1ec,#2c1612),var(--card))}
+.lvh{display:flex;gap:12px;align-items:center}.lvh img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}.lvh b{display:block;font-size:26px;font-weight:900;line-height:1.1}.lvh small{display:block;font-weight:700;color:var(--mut);font-size:14px}
+.lvb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;font-weight:700;margin-top:6px}.lvb .tk{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.lvb .tk i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),#8ff06b)}.lvb.ok .tk i{background:linear-gradient(90deg,#e0b84a,#ffe066)}.lvb span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvw{margin-top:10px;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;background:light-dark(#fff3cc,#2c2a14)}.lvw.r{background:light-dark(#fdeae6,#3a1a14)}
+.lvbadge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;border-radius:8px;padding:1px 7px 1px 3px;background:var(--soft);color:var(--mut);vertical-align:middle;white-space:nowrap}.lvbadge img{width:18px;height:18px;object-fit:contain}
+.lvbadge.l1{background:light-dark(#e3f4e4,#16291b);color:var(--ok)}.lvbadge.l2{background:light-dark(#fff3cc,#2c2a14);color:#9a6400}.lvbadge.l3{background:light-dark(#fdeae6,#3a1a14);color:#c0392b}
+.lr.lv2{border-color:#e0b84a}.lr.lv3{border-color:#d9483b;box-shadow:0 0 0 2px light-dark(#fbd3cc,#5a2a20) inset}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tbar button{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;min-height:40px;padding:4px 12px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}.tbar button:disabled{opacity:.45}
+.fishes{display:grid;gap:8px;margin-top:8px}.fr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:6px 10px;background:light-dark(#f2f9ff,#152230)}.fr img{width:52px;height:52px;object-fit:contain}.fr b{font-size:16px}.fr small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.pondv{border-radius:18px;padding:12px;background:radial-gradient(ellipse at 50% 60%,#6fc3ea,#2f86b8);color:#fff;display:flex;gap:6px;flex-wrap:wrap;min-height:70px;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}.pondv img{width:38px;height:38px;object-fit:contain;animation:swim 3s ease-in-out infinite}.pondv img:nth-child(2n){animation-delay:-1.4s;transform:scaleX(-1)}
+@keyframes swim{50%{translate:6px -3px}}
+.xom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:860px){.xom{grid-template-columns:1fr}}
+.whw{position:relative;width:min(320px,82vw);margin:6px auto 10px;aspect-ratio:1}
+.wh{position:absolute;inset:0;border-radius:50%;border:8px solid #f2a53a;box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.6);transition:transform 4.2s cubic-bezier(.17,.67,.12,1)}
+.sg{position:absolute;inset:0;display:flex;justify-content:center;pointer-events:none}.sg span{margin-top:7%;display:flex;flex-direction:column;align-items:center;width:64px;text-align:center;font-size:12px;font-weight:900;color:#3b2a00;line-height:1.1}.sg img{width:30px;height:30px;object-fit:contain;margin-bottom:2px}.sg.v span{color:#8a1010}
+.whp{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #d9483b;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));z-index:2}
+.whc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6d0,#f2a53a);border:4px solid #fff;display:grid;place-items:center;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.25)}.whc img{width:70%}
+.vch2{display:flex;gap:10px;align-items:center;border:2px dashed #d9483b;border-radius:14px;padding:8px 12px;margin-top:8px;background:light-dark(#fff1ec,#2c1612)}.vch2 img{width:44px}.vch2 b{font-size:18px;color:#c0392b}.vch2 small{display:block;color:var(--mut);font-weight:600}
+.feedx{display:grid;gap:6px}.fx{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;font-size:15px;font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}.fx:last-child{border-bottom:0}.fx img{width:32px;height:32px;object-fit:contain}.fx small{display:block;color:var(--mut);font-size:12px}
+.wanted{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wanted span{display:inline-flex;gap:4px;align-items:center;font-weight:800;font-size:14px;border:2px solid #d9483b;color:#c0392b;border-radius:10px;padding:2px 8px;background:light-dark(#fff1ec,#2c1612)}.wanted img{width:20px}
+#vqCfg label{display:block;font-weight:700;font-size:14px;margin-top:10px}#vqCfg input[type=number]{width:100%;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}
+.tgt{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;margin-top:6px;font:inherit;color:inherit}.tgt:disabled{opacity:.5}.tgt b{font-size:16px}.tgt small{display:block;color:var(--mut);font-weight:600;font-size:13px}
 .advice{border:3px solid #f2a53a;background:light-dark(#fff7e6,#241c10);border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
 .advice h2{font-size:clamp(26px,3.5vw,34px);color:var(--red);font-weight:800;margin-bottom:10px}
 .advice ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -143,6 +167,13 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
 .sign b{font-size:24px;color:light-dark(#174f2c,#9fe3b2)}
 @media(max-width:600px){.advice{grid-template-columns:1fr}.advice .teacher{width:76px}}
 </style>
+<section id="xom">
+  <div class="xom">
+    <div class="card"><h3><img class="ic" src="img/vong-quay.webp" alt="">Vòng quay may mắn</h3><div id="wheel"></div></div>
+    <div class="card"><h3><img class="ic" src="img/trom.webp" alt="">Xóm làng hôm nay</h3><div id="village"></div></div>
+  </div>
+</section>
+
 <section>
   <div class="advice">
     <img class="teacher" src="img/cogiao.webp" alt="">
@@ -259,6 +290,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
           <li>Câu sai vào <b>Sổ câu sai</b>; mỗi câu ôn 1 lần/ngày, làm đúng được <b>+5 xu</b>. Ôn xong mới thu hoạch.</li>
           <li>Ruộng đã tưới hôm nay lớn thêm theo mỗi câu đúng mới. Mỗi con <b>trâu</b> khai hoang thêm <b>1 ô ruộng</b>; bán trâu thì mất 1 ô.</li>
           <li>Cho vật nuôi ăn rồi làm bài: gà 3 câu đúng đẻ 1 trứng (bán 8 xu), vịt 4 câu (10 xu), lợn 10 câu đẻ 1 lợn con (45 xu), trâu 20 câu thì trưởng thành (bán 380 xu). Bán nông sản chỉ được xu, <b>điểm thi đua chỉ đến từ làm bài</b>. Mỗi ngày mua tối đa 5 gà, 5 vịt, 3 lợn, 2 trâu. Học liền mạch mỗi ngày để giữ <b>chuỗi ngày</b>.</li>
+          <li><b>Cấp bậc</b> (tính lại liên tục, có thể tụt): Trung nông cần tài sản ≥ 1.000 xu, tổng ≥ 150 câu đúng, ≥ 30 câu đúng trong 7 ngày; Phú nông 5.000 xu · 350 câu · 60 câu/7 ngày; Địa chủ 15.000 xu · 700 câu · 100 câu/7 ngày. Tài sản = xu + giá bán vật nuôi, nông sản, cá + ao, máy cày.</li>
+          <li>Bán lại vật nuôi: gà 30, vịt 45, lợn 100 xu. Từ <b>Trung nông</b>: mua <b>ao cá</b> (800 xu, Trung nông 1 ao, Phú nông 2, Địa chủ 3; mỗi ao 10 con) và <b>máy cày</b> (1.200 xu: gieo, tưới, gặt cả ruộng một lần; lúa bán thêm 20%). Tụt cấp thì máy cày nằm kho, không thả thêm cá.</li>
+          <li><b>Chó</b> 150 xu (tối đa 2 con, cho ăn 2 xu/con/ngày): 1 chó bắt trộm 50%, 2 chó 75%. Kẻ trộm bị cắn mất 40 xu đền cho chủ nhà.</li>
+          <li><b>Đi trộm</b>: hôm nay có ≥ 5 câu đúng, 2 lượt/ngày, phải trả lời đúng câu hỏi "trèo rào". Nhà có tài sản dưới 500 xu được bảo hộ; mỗi nhà bị trộm tối đa 3 lần/ngày. Tên kẻ trộm luôn được báo cho chủ nhà.</li>
+          <li><b>Vòng quay</b>: làm trọn 1 đề (cả 3 phần, trong cùng một ngày) đạt ≥ 8/10 ngay lần nộp đầu → 1 lượt, mỗi đề 1 lần/ngày, tối đa 2 lượt/ngày. <span id="vqRates">Phiếu lì xì của Cô Trúc đẹp gái: 5.000đ (3%), 10.000đ (1%), 20.000đ (0,3%)</span>; mỗi em tối đa 1 phiếu/tuần, quỹ lì xì có hạn mỗi tuần.</li>
         </ul>
       </div>
     </div>
@@ -300,7 +336,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
 <section id="gv-hs">
   <div class="card">
     <div class="gvh" style="margin-bottom:8px"><h3 style="margin:0"><img class="ic" src="img/sach.webp" alt="">Danh sách học sinh <span class="muted" id="gvCount" style="font-size:15px;font-weight:600"></span></h3>
-      <div class="gvf"><input id="gvQ" type="search" placeholder="Tìm tên học sinh" aria-label="Tìm tên học sinh"><select id="gvSort" aria-label="Sắp xếp"><option value="pts">Tổng điểm cao nhất</option><option value="today">Điểm hôm nay</option><option value="acc">Tỉ lệ đúng</option><option value="idle">Lâu không học nhất</option><option value="coins">Nhiều xu nhất</option><option value="farm">Trang trại lớn nhất</option><option value="gift">Đổi nhiều quà nhất</option><option value="name">Tên A–Z</option></select><button class="btn l" id="gvCopy"><img class="ic" src="img/bieudo.webp" alt="">Sao chép bảng điểm</button></div></div>
+      <div class="gvf"><input id="gvQ" type="search" placeholder="Tìm tên học sinh" aria-label="Tìm tên học sinh"><select id="gvSort" aria-label="Sắp xếp"><option value="pts">Tổng điểm cao nhất</option><option value="today">Điểm hôm nay</option><option value="acc">Tỉ lệ đúng</option><option value="idle">Lâu không học nhất</option><option value="coins">Nhiều xu nhất</option><option value="lv">Cấp bậc cao nhất</option><option value="farm">Trang trại lớn nhất</option><option value="gift">Đổi nhiều quà nhất</option><option value="name">Tên A–Z</option></select><button class="btn l" id="gvCopy"><img class="ic" src="img/bieudo.webp" alt="">Sao chép bảng điểm</button></div></div>
     <p class="muted" style="margin:0 0 10px;font-size:14px">Viền vàng: em đã 3 ngày trở lên không làm bài. <b>Đổi tên</b> sửa tên cợt nhả (em đó sẽ thấy tên mới), <b>Xoá</b> bỏ một dòng thử/trùng, <b>Chặn</b> loại hẳn tài khoản phá – điểm của em đó không được ghi nhận nữa.</p>
     <div class="tblw"><table class="tbl"><thead><tr><th>#</th><th>Học sinh</th><th>Lớp</th><th>Tổ</th><th>Tổng điểm</th><th>Xu</th><th>Hôm nay</th><th>Tỉ lệ đúng</th><th>Chuỗi</th><th>Nông trại</th><th>Quà</th><th>Lần cuối</th><th></th></tr></thead><tbody id="gvTbody"></tbody></table></div>
     <details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Học sinh đã chặn (<span id="gvBanN">0</span>)</summary><div id="gvBanned" style="margin-top:8px"></div></details>
@@ -328,6 +364,18 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
     <div class="card ls"><h3><img class="ic" src="img/maycay.webp" alt="">Trang trại lớn nhất</h3><div id="ntFarm"></div></div>
     <div class="card ls"><h3><img class="ic" src="img/qua.webp" alt="">Quà đã đổi gần đây</h3><div id="ntGifts"></div></div>
   </div>
+</section>
+<section id="gv-vq">
+  <div class="gvh"><h2><img class="ic" src="img/vong-quay.webp" alt="">Cấp bậc, lì xì &amp; trộm</h2><button class="btn l" id="vqReload"><img class="ic" src="img/dongho.webp" alt="">Tải lại phiếu lì xì</button></div>
+  <div class="stats" id="vqKpi" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))"></div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card"><h3><img class="ic" src="img/li-xi.webp" alt="">Phiếu lì xì đã trúng</h3><div id="vqList"></div></div>
+    <div class="stack">
+      <div class="card"><h3><img class="ic" src="img/canhbao.webp" alt="">Cài đặt vòng quay &amp; trộm</h3><div id="vqCfg"></div></div>
+      <div class="card"><h3><img class="ic" src="img/trom.webp" alt="">Nhật ký trộm 7 ngày</h3><div id="vqTrom" class="feedx" style="max-height:420px;overflow:auto"></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3><img class="ic" src="img/vuongmien.webp" alt="">Cấp bậc của lớp</h3><div id="vqLv"></div></div>
 </section>
 <section id="gv-de">
   <div class="arena">
@@ -384,6 +432,16 @@ const BUY_LIMIT={ga:5,vit:5,lon:3,trau:2};
 const boughtToday=k=>(S.bought&&S.bought.d===today()&&S.bought[k])||0;
 const TRAU_SELL={young:{xu:200,pt:0},adult:{xu:380,pt:0}};const BASE_PLOTS=6;
 const EGG={ga:{n:'Trứng gà',img:'to',sell:8,pt:0,unit:'quả'},vit:{n:'Trứng vịt',img:'trung',sell:10,pt:0,unit:'quả'},lon:{n:'Lợn con',img:'lon-con',sell:45,pt:0,unit:'con'}};
+const SELL_ANI={ga:30,vit:45,lon:100};
+const LV=[{n:'Bần nông',img:'ban-nong',a:0,c:0,w:0},{n:'Trung nông',img:'trung-nong',a:1000,c:150,w:30},{n:'Phú nông',img:'phu-nong',a:5000,c:350,w:60},{n:'Địa chủ',img:'dia-chu',a:15000,c:700,w:100}];
+const POND={price:800,cap:10,max:[0,1,2,3],feed:1};const TRACTOR={price:1200,lv:1,bonus:1.2};
+const FISH={ro:{n:'Cá rô phi',img:'ca-ro',price:10,need:8,sell:30,lv:1},chep:{n:'Cá chép',img:'ca-chep',price:20,need:15,sell:60,lv:1},tram:{n:'Cá trắm',img:'ca-tram',price:40,need:25,sell:130,lv:2}};
+const DOG={n:'Chó',price:150,feed:2,max:2,sell:90};const PROTECT=500,FINE=40,STEAL_NEED=5,STEAL_MAX=2,SPIN_MAX=2;
+const ITEMS={ga:{n:'Gà',u:'con gà',img:'ga',q:1},vit:{n:'Vịt',u:'con vịt',img:'vit',q:1},tga:{n:'Trứng gà',u:'quả trứng gà',img:'to',q:3},tvit:{n:'Trứng vịt',u:'quả trứng vịt',img:'trung',q:3},lonc:{n:'Lợn con',u:'con lợn con',img:'lon-con',q:1}};
+const WHEEL=[['xu20','20 xu','xu'],['gacon','1 con gà','gacon'],['v5','5.000đ','li-xi'],['xu50','50 xu','xu'],['hat','2 gói hạt','hat'],['v20','20.000đ','li-xi'],['cam','Bao cám','ngo'],['xu100','100 xu','tuitien'],['v10','10.000đ','li-xi'],['chuc','Chúc may mắn','sao']];
+const CFG_DEF={trom:1,ngansach:50000,p5:3,p10:1,p20:0.3,spent:0};
+const fmtN=n=>Math.round(+n||0).toLocaleString('vi-VN');
+let THEFTS=[],CFGS=Object.assign({},CFG_DEF);
 const GIFTS=[{id:'hh',n:'Huy hiệu Nhà nông chăm chỉ',xu:100,img:'huychuong'},{id:'gy',n:'Thẻ hỏi thầy/cô 1 câu khó',xu:200,img:'goiy'},{id:'bn',n:'Phiếu bé ngoan',xu:300,img:'ve'},{id:'td',n:'Tuyên dương trước lớp',xu:500,img:'vuongmien'}];
 const L=['A','B','C','D'];
 const $=id=>document.getElementById(id);
@@ -433,7 +491,7 @@ function pop(){document.querySelectorAll('.st').forEach(e=>{e.classList.add('pop
 const isGV=()=>S.profile.role==='gv';
 const farmer=(g=S.profile.gender)=>g==='nam'?'nong-dan-nam':g==='nu'?'nong-dan-nu':'nongdan';
 function renderHead(){const p=S.profile;$('hName').textContent=p.name||'Chào em!';
-  $('hMeta').textContent=isGV()?'Giáo viên  •  Bảng điều khiển  •  '+vnDate(today()):p.name?[p.cls&&('Lớp '+p.cls),p.team&&('Tổ '+p.team),vnDate(today())].filter(Boolean).join('  •  '):'Bấm "Hồ sơ" để nhập tên, lớp và tổ';
+  $('hMeta').textContent=isGV()?'Giáo viên  •  Bảng điều khiển  •  '+vnDate(today()):p.name?[p.cls&&('Lớp '+p.cls),p.team&&('Tổ '+p.team),LV[myLv()].n,vnDate(today())].filter(Boolean).join('  •  '):'Bấm "Hồ sơ" để nhập tên, lớp và tổ';
   document.body.classList.toggle('gv',isGV()&&!S.gvPreview);$('pvBar').hidden=!(isGV()&&S.gvPreview);$('heroFarmer').src='img/'+(isGV()?'cogiao':farmer())+'.webp';
   $('teacherSign').textContent=p.teacher||'Cô giáo';$('advTitle').textContent=(/^thầy/i.test(p.teacher)?'Thầy':'Cô')+' khuyên em';
   const td=S.days[today()]||{correct:0,total:0};
@@ -497,19 +555,22 @@ function produceTick(){const t=today(),ok=okToday(),out=[];
   ['ga','vit','lon','trau'].forEach(k=>{const n=S.animals[k]||0;if(!n||S.fed[k]!==t)return;const c=S.credited[k]&&S.credited[k].d===t?S.credited[k].n:0,add=ok-c;S.credited[k]={d:t,n:ok};if(add<=0)return;
     if(k==='trau'){let grown=0;S.trauAge=S.trauAge.map(a=>{const b=Math.min(ANI.trau.need,a+add);if(a<ANI.trau.need&&b>=ANI.trau.need)grown++;return b});if(grown)out.push(grown+' con trâu đã trưởng thành');return}
     S.prod[k]=(S.prod[k]||0)+add*n;const got=Math.floor(S.prod[k]/ANI[k].need);if(got>0){S.prod[k]-=got*ANI[k].need;S.eggs[k]=(S.eggs[k]||0)+got;out.push((k==='lon'?'lợn đẻ ':k==='ga'?'gà đẻ ':'vịt đẻ ')+got+' '+EGG[k].n.toLowerCase())}});
-  if(out.length)setTimeout(()=>toast('Nông trại: '+out.join(', ')+'!',out[0].startsWith('lợn')?'lon':out[0].includes('trâu')?'trau':out[0].startsWith('gà')?'ga':'vit'),900);return out}
+  if((S.fish||[]).length&&S.fed.ca===t){const c=S.credited.ca&&S.credited.ca.d===t?S.credited.ca.n:0,add=ok-c;S.credited.ca={d:t,n:ok};if(add>0){let gr=0;S.fish.forEach(f=>{const nd=FISH[f.k].need;if(f.g<nd&&f.g+add>=nd)gr++;f.g=Math.min(nd,f.g+add)});if(gr)out.push(gr+' con cá đã lớn')}}
+  if(out.length)setTimeout(()=>toast('Nông trại: '+out.join(', ')+'!',out[0].startsWith('lợn')?'lon':out[0].includes('trâu')?'trau':out[0].includes('cá')?'ca-ro':out[0].startsWith('gà')?'ga':'vit'),900);return out}
 function renderAnimals(){const t=today();
   const prog=k=>{const n=S.animals[k]||0;if(!n)return k==='trau'?`<span class="pgt">${ANI.trau.need} câu đúng → trưởng thành · bán ${TRAU_SELL.adult.xu} xu</span>`:`<span class="pgt">Cứ ${ANI[k].need} câu đúng → 1 ${EGG[k].n.toLowerCase()}</span>`;if(k==='trau'){const ad=S.trauAge.filter(a=>a>=ANI.trau.need).length,mx=Math.max(0,...S.trauAge.filter(a=>a<ANI.trau.need));return`<span class="pg">${ad?ad+' con lớn':''}${ad&&ad<n?' · ':''}${ad<n?`trâu non ${mx}/${ANI.trau.need} câu`:''}</span>`}
     const need=ANI[k].need,cur=S.prod[k]||0;return`<span class="pg"><i style="width:${Math.round(cur/need*100)}%"></i></span><span class="pgt">${cur}/${need} câu → ${EGG[k].n.toLowerCase()}</span>`};
-  const tiles=['ga','vit','lon','trau'].map(k=>{const a=ANI[k];return`<div class="at">${im(k,'')}<div><b>${S.animals[k]||0}</b><small>${a.n}${k==='trau'?' <span class="muted" style="font-weight:600">(+1 ô ruộng/con)</span>':''}</small>${prog(k)}<div class="row" style="gap:4px">${boughtToday(k)>=BUY_LIMIT[k]?`<button disabled title="Mỗi ngày mua tối đa ${BUY_LIMIT[k]} con">Hết lượt mua hôm nay</button>`:`<button data-buy="${k}" title="Hôm nay còn mua được ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]} con">Mua ${a.price} xu · còn ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]}</button>`}${k==='trau'?`<button data-selltrau="1" ${S.animals.trau?'':'disabled title="Em chưa có trâu"'}>Bán trâu</button>`:''}</div></div></div>`}).join('')+
+  const tiles=['ga','vit','lon','trau'].map(k=>{const a=ANI[k];return`<div class="at">${im(k,'')}<div><b>${S.animals[k]||0}</b><small>${a.n}${k==='trau'?' <span class="muted" style="font-weight:600">(+1 ô ruộng/con)</span>':''}</small>${prog(k)}<div class="row" style="gap:4px">${boughtToday(k)>=BUY_LIMIT[k]?`<button disabled title="Mỗi ngày mua tối đa ${BUY_LIMIT[k]} con">Hết lượt mua hôm nay</button>`:`<button data-buy="${k}" title="Hôm nay còn mua được ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]} con">Mua ${a.price} xu · còn ${BUY_LIMIT[k]-boughtToday(k)}/${BUY_LIMIT[k]}</button>`}${k==='trau'?`<button data-selltrau="1" ${S.animals.trau?'':'disabled title="Em chưa có trâu"'}>Bán trâu</button>`:`<button data-sellani="${k}" ${S.animals[k]?'':'disabled'}>Bán ${SELL_ANI[k]} xu</button>`}</div></div></div>`}).join('')+dogTile()+
    Object.entries(EGG).map(([k,e])=>`<div class="at">${im(e.img,'')}<div><b>${S.eggs[k]||0}</b><small>${e.n}</small><button data-egg="${k}" ${S.eggs[k]?'':'disabled'}>Bán ${e.sell} xu/${e.unit}</button></div></div>`).join('');
-  const own=Object.keys(ANI).filter(k=>S.animals[k]>0),hungry=own.filter(k=>S.fed[k]!==t);const cost=hungry.reduce((s,k)=>s+ANI[k].feed*S.animals[k],0);
+  const own=[...Object.keys(ANI),'cho'].filter(k=>S.animals[k]>0),hungry=own.filter(k=>S.fed[k]!==t);const cost=hungry.reduce((s,k)=>s+(k==='cho'?DOG.feed:ANI[k].feed)*S.animals[k],0);
   $('animals').innerHTML=`<div class="ani">${tiles}</div>`+(own.length?`<button class="btn feed ${hungry.length?'o':'l'}" id="feedAll" ${hungry.length?'':'disabled'}>${im('ngo')}${hungry.length?`Cho ăn hôm nay (${cost} xu)`:'Đã cho ăn hôm nay – mỗi câu đúng mới giúp vật nuôi sinh sản'}</button>`:'')+(own.length&&!hungry.length?`<div class="hbox" style="margin-top:10px;font-size:14px">${okToday()?`Hôm nay em đã có <b>${okToday()} câu đúng mới</b> – vật nuôi đã được tính sinh sản theo số câu này.`:`Vật nuôi đã ăn no nhưng hôm nay em <b>chưa có câu đúng mới</b>. Hãy làm <b>đề mới</b> hoặc làm lại <b>những câu trước đây làm sai</b> – câu đã đúng từ trước không được tính lại.`}</div>`:'')+`<p class="muted" style="font-size:13px;margin:10px 0 0">Cho ăn trong ngày, rồi mỗi câu làm đúng <b>lần đầu</b> hôm đó giúp vật nuôi lớn: gà ${ANI.ga.need} câu/trứng, vịt ${ANI.vit.need} câu/trứng, lợn ${ANI.lon.need} câu/lợn con, trâu ${ANI.trau.need} câu thì trưởng thành.</p>`;
   $('animals').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,a=ANI[k];if(boughtToday(k)>=BUY_LIMIT[k]){toast(`Hôm nay em đã mua đủ ${BUY_LIMIT[k]} con ${a.n.toLowerCase()}. Mai mua tiếp nhé!`,k);return}if(S.coins<a.price){toast(`Cần ${a.price} xu để mua ${a.n.toLowerCase()}. Làm đúng thêm câu để kiếm xu nhé!`,'xu');return}
     S.coins-=a.price;S.animals[k]=(S.animals[k]||0)+1;if(!S.bought||S.bought.d!==today())S.bought={d:today()};S.bought[k]=(S.bought[k]||0)+1;if(k==='trau'){S.trauAge.push(0);S.plots.push({crop:null,growth:0,watered:''})}
     fly(k,b);save();renderAll();toast(k==='trau'?'Đã mua 1 con trâu và khai hoang thêm 1 ô ruộng!':'Đã mua 1 '+a.n.toLowerCase()+'! Nhớ cho ăn mỗi ngày nhé.',k)});
   $('animals').querySelectorAll('[data-egg]').forEach(b=>b.onclick=()=>{const k=b.dataset.egg;if(!S.eggs[k])return;const e=EGG[k],n=S.eggs[k],v=n*e.sell,p=n*e.pt;S.eggs[k]=0;S.coins+=v;gain(p);fly('xu',b);save();renderAll();toast(`Bán ${n} ${e.unit} ${e.n.toLowerCase()} được ${v} xu`,'xu')});
   const st=$('animals').querySelector('[data-selltrau]');if(st)st.onclick=()=>openSellTrau();
+  $('animals').querySelectorAll('[data-sellani]').forEach(b=>b.onclick=()=>openSellAni(b.dataset.sellani));
+  if($('buyDog'))$('buyDog').onclick=buyDog;if($('sellDog'))$('sellDog').onclick=()=>openSellAni('cho');
   const f=$('feedAll');if(f)f.onclick=()=>{if(S.coins<cost){toast('Chưa đủ xu mua thức ăn ('+cost+' xu).','xu');return}S.coins-=cost;hungry.forEach(k=>{S.fed[k]=t});const out=produceTick();
     save();renderAll();toast('Đã cho ăn! '+(okToday()?'Các câu em làm đúng hôm nay đã được tính cho vật nuôi.':'Giờ làm bài: mỗi câu đúng mới giúp vật nuôi sinh sản.'),'ngo')}}
 function openSellTrau(){const n=S.animals.trau||0;if(!n)return;const ad=S.trauAge.filter(a=>a>=ANI.trau.need).length,empty=S.plots.filter(p=>!p.crop).length;
@@ -519,8 +580,8 @@ function openSellTrau(){const n=S.animals.trau||0;if(!n)return;const ad=S.trauAg
     let ai=S.trauAge.findIndex(a=>a>=ANI.trau.need);if(ai<0)ai=S.trauAge.indexOf(Math.min(...S.trauAge));S.trauAge.splice(ai,1);S.animals.trau--;
     if(!S.animals.trau)delete S.fed.trau;S.coins+=sv.xu;if(sv.pt)gain(sv.pt);save();closeModal();renderAll();toast(`Đã bán 1 con trâu được ${sv.xu} xu${sv.pt?' và '+sv.pt+' điểm':''}. Ruộng còn ${S.plots.length} ô.`,'xu')}}
 function renderBarn(){const it=Object.entries(S.barn).filter(([k,n])=>n>0);
-  $('barn').innerHTML=it.length?'<div class="barn">'+it.map(([k,n])=>`<div class="bi">${im(k,'')}<div><b>${n}</b><br><small>${CROPS[k].n}</small></div><button data-sell="${k}">Bán ${CROPS[k].sell}</button></div>`).join('')+'</div>':'<div class="muted">Kho trống. Thu hoạch xong, nông sản sẽ nằm ở đây để em bán lấy xu.</div>';
-  $('barn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const k=b.dataset.sell;S.barn[k]--;S.coins+=CROPS[k].sell;fly('xu',b);save();renderAll();toast('Bán 1 '+CROPS[k].n.toLowerCase()+' được '+CROPS[k].sell+' xu','xu')})}
+  $('barn').innerHTML=it.length?'<div class="barn">'+it.map(([k,n])=>`<div class="bi">${im(k,'')}<div><b>${n}</b><br><small>${CROPS[k].n}</small></div><button data-sell="${k}">Bán ${cropPrice(k)}</button></div>`).join('')+'</div>':'<div class="muted">Kho trống. Thu hoạch xong, nông sản sẽ nằm ở đây để em bán lấy xu.</div>';
+  $('barn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const k=b.dataset.sell;S.barn[k]--;const pr=cropPrice(k);S.coins+=pr;fly('xu',b);save();renderAll();toast('Bán 1 '+CROPS[k].n.toLowerCase()+' được '+pr+' xu'+(tractorOn()?' (máy cày +20%)':''),'xu')})}
 
 // ---------- advice
 function renderAdvice(){const tips=[],t=today(),due=dueWB().length,empty=S.plots.filter(p=>!p.crop).length;
@@ -533,6 +594,7 @@ function renderAdvice(){const tips=[],t=today(),due=dueWB().length,empty=S.plots
   else if(own.some(k=>S.fed[k]!==t))tips.push('Vật nuôi đang đói – cho ăn hôm nay rồi làm bài: mỗi câu đúng giúp gà vịt đẻ trứng, lợn đẻ lợn con, trâu mau lớn.');
   if(!S.days[t])tips.push(`Hôm nay em chưa làm bài – chấm ít nhất một phần đề để giữ chuỗi ${streakNow()} ngày nhé.`);
   else{const nx=nextTask();if(nx)tips.push(`Làm tiếp ${nx} để thêm điểm thi đua.`)}
+  if(spinsLeft()&&SHEET)tips.unshift(`Em đang có ${spinsLeft()} lượt quay may mắn – kéo xuống mục "Vòng quay may mắn" để quay nhé!`);
   if(!S.profile.name)tips.unshift('Em bấm "Hồ sơ" ở trên để nhập họ tên, lớp và tổ trước khi thi đua nhé.');
   $('advice').innerHTML=tips.slice(0,3).map((x,i)=>`<li><i>${i+1}</i><span>${esc(x)}</span></li>`).join('')}
 function nextTask(){for(const c of CHAPTERS)for(let n=1;n<=5;n++){const s=S.exams[c.id+'_de'+n];for(const p of['part1','part2','part3'])if(!s||!s.checked[p]&&!s.firstAttempt[p])return`${P[p].n} – ${c.code} Đề ${n}`}return''}
@@ -588,7 +650,7 @@ function bindPart(){const st=est(),box=$('partBox');
   if($('checkBtn'))$('checkBtn').onclick=checkPart;if($('retryWrong'))$('retryWrong').onclick=retryWrong;if($('retryAll'))$('retryAll').onclick=retryAll;
   $('nextPart').onclick=()=>{S.cur.part=S.cur.part==='part1'?'part2':S.cur.part==='part2'?'part3':'summary';save();renderExam();$('lam-de').scrollIntoView({behavior:'smooth'})}}
 
-function checkPart(){const ex=getExam(),st=est(),part=S.cur.part;st.checked[part]=true;const u=units(ex,part),s=stats(part);
+function checkPart(){const ex=getExam(),st=est(),part=S.cur.part;const freshRun=!Object.keys(st.lockedCorrect[part]||{}).length;st.checked[part]=true;const u=units(ex,part),s=stats(part);
   let newOk=0,pts=0,xu=0;u.forEach(x=>{if(x.ok&&!S.rewarded[x.key]){S.rewarded[x.key]=1;newOk++;pts+=P[part].pt;xu+=P[part].xu}
     if(!x.ok){const w=S.wrongBook[x.key];if(w)w.miss++;else S.wrongBook[x.key]={miss:1,last:'',add:today()}}});
   const first=!st.firstAttempt[part];if(first)st.firstAttempt[part]={score10:s.score10,correct:s.correct,total:s.total};st.latestAttempt[part]={score10:s.score10,correct:s.correct,total:s.total};
@@ -598,7 +660,9 @@ function checkPart(){const ex=getExam(),st=est(),part=S.cur.part;st.checked[part
   const t=today();const d=S.days[t]||(S.days[t]={correct:0,total:0});d.correct+=s.correct;d.total+=s.total;
   if(S.streak.last!==t){S.streak.count=S.streak.last===yday()?S.streak.count+1:1;S.streak.last=t}
   if(newOk){S.okDay=S.okDay&&S.okDay.d===t?S.okDay:{d:t,n:0};S.okDay.n+=newOk}produceTick();
+  const sp=spinRun(ex.id,part,s,freshRun);
   grow(newOk);save();cloudBackup(true);renderAll();pop();
+  if(sp)setTimeout(()=>toast(sp.ok?`Trọn đề ${sp.sc}/10 – em được 1 lượt quay may mắn!`:sp.max?`Trọn đề ${sp.sc}/10 – hôm nay em đã nhận đủ ${SPIN_MAX} lượt quay.`:`Trọn đề ${sp.sc}/10 – cần từ 8/10 ngay lần nộp đầu để nhận lượt quay.`,sp.ok?'vong-quay':'goiy'),1800);
   if(pts||xu)fly('xu',$('checkBtn')||$('partBox'));
   if(!newOk&&s.correct&&Object.values(S.animals).some(n=>n>0))setTimeout(()=>toast('Các câu đúng lần này em đã làm đúng từ trước, nên không tính thêm cho vật nuôi. Làm đề mới để gà vịt lợn đẻ nhé!','ga'),1200);
   toast(`Đã chấm: ${s.score10}/10 (${s.correct}/${s.total} đúng)${pts?` · +${pts} điểm, +${xu+bonus} xu`:''}${seed?' · +1 gói hạt':''}`,s.score10>=9?'cup':s.score10>=5?'saosang':'goiy');
@@ -649,7 +713,7 @@ function openProfile(){const p=S.profile,first=!p.name;let role=p.role||'hs',gen
     if(pin)S.pinHash=pinHash(S.uid,pin);
     Object.assign(S.profile,{role:'hs',gender:gen,name:fv.name,cls:fv.cls,team:fv.team,teacher:fv.teacher||'Cô giáo'});save();closeModal();renderAll();toast('Đã lưu hồ sơ. Chúc em một mùa vụ bội thu!',farmer());cloudBackup(true)}};
   draw()}
-function report(){const p=S.profile,td=S.days[today()]||{correct:0,total:0};return`🌾 NHÀ NÔNG ĐUA TÀI – HOÁ 12\n${p.name||'(chưa nhập tên)'} · Lớp ${p.cls||'–'} · Tổ ${p.team||'–'} · ${vnDate(today())}\n⭐ Điểm: ${S.points} · 🪙 Xu: ${S.coins} · 🔥 Chuỗi: ${streakNow()} ngày\n📚 Hôm nay đúng ${td.correct}/${td.total} · 📝 ${S.attempts} lần làm bài · ✅ Tổng đúng ${S.totalCorrect}/${S.totalGraded}\n📕 Câu sai chờ ôn: ${Object.keys(S.wrongBook).length}\n🐔 Gà ${S.animals.ga} · Vịt ${S.animals.vit} · Lợn ${S.animals.lon} · Trâu ${S.animals.trau}`}
+function report(){const p=S.profile,td=S.days[today()]||{correct:0,total:0};return`🌾 NHÀ NÔNG ĐUA TÀI – HOÁ 12\n${p.name||'(chưa nhập tên)'} · Lớp ${p.cls||'–'} · Tổ ${p.team||'–'} · ${vnDate(today())}\n⭐ Điểm: ${S.points} · 🪙 Xu: ${S.coins} · 🔥 Chuỗi: ${streakNow()} ngày\n📚 Hôm nay đúng ${td.correct}/${td.total} · 📝 ${S.attempts} lần làm bài · ✅ Tổng đúng ${S.totalCorrect}/${S.totalGraded}\n📕 Câu sai chờ ôn: ${Object.keys(S.wrongBook).length}\n🏡 Cấp: ${LV[myLv()].n} · tài sản ${fmtN(assetVal())} xu\n🐔 Gà ${S.animals.ga} · Vịt ${S.animals.vit} · Lợn ${S.animals.lon} · Trâu ${S.animals.trau} · Chó ${S.animals.cho||0}`}
 
 // ---------- modal
 let mLock=false;function modal(h,lock=false){mLock=lock;$('md').style.maxWidth='';$('md').innerHTML=h;$('ov').classList.add('show');$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);setTimeout(()=>$('md').querySelector('input,button:not([data-close])')?.focus(),30)}
@@ -662,7 +726,7 @@ let DB=null,UID=null,BOARD=null,lastPush='',pushing=false,pushTimer=null,bView='
 if(!S.uid)S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const myId=()=>UID||S.uid;
 function farmSum(){const t=today(),ds=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dstr(d),x=S.days[k],pt=(S.dayPts||{})[k]||0;if(x||pt)ds.push([k,x?x.correct:0,x?x.total:0,pt])}
-  const exs=Object.values(S.exams);return{n:S.plots.length,p:S.plots.filter(p=>p.crop).map(p=>[p.crop,Math.min(100,Math.round(p.growth/CROPS[p.crop].need*100)),p.watered===t?1:0]),s:S.seeds,a:{...S.animals},eg:{...S.eggs},b:Object.fromEntries(Object.entries(S.barn).filter(([k,n])=>n>0)),g:S.gifts.map(g=>[g.n,g.d,g.code]),d:ds,x:Object.keys(S.exams).filter(examDone).length,xp:exs.reduce((a,e)=>a+['part1','part2','part3'].filter(p=>e.firstAttempt&&e.firstAttempt[p]).length,0),w:Object.keys(S.wrongBook).length,f:Object.keys(ANI).some(k=>S.animals[k]>0&&S.fed[k]===t)?1:0}}
+  const exs=Object.values(S.exams);return{n:S.plots.length,p:S.plots.filter(p=>p.crop).map(p=>[p.crop,Math.min(100,Math.round(p.growth/CROPS[p.crop].need*100)),p.watered===t?1:0]),s:S.seeds,a:{...S.animals},eg:{...S.eggs},b:Object.fromEntries(Object.entries(S.barn).filter(([k,n])=>n>0)),g:S.gifts.map(g=>[g.n,g.d,g.code]),d:ds,x:Object.keys(S.exams).filter(examDone).length,xp:exs.reduce((a,e)=>a+['part1','part2','part3'].filter(p=>e.firstAttempt&&e.firstAttempt[p]).length,0),w:Object.keys(S.wrongBook).length,f:Object.keys(ANI).some(k=>S.animals[k]>0&&S.fed[k]===t)?1:0,lv:myLv(),tv:assetVal(),w7:week7(),dg:S.fed.cho===t?(S.animals.cho||0):0,dd:t,po:S.ponds||0,fi:(S.fish||[]).length,tr:S.tractor?1:0,ta:S.ta||0,vc:(S.vouchers||[]).length}}
 function myRow(){const p=S.profile,d=S.days[today()]||{};return{name:(p.name||'Nhà nông ẩn danh').slice(0,60),cls:p.cls.slice(0,20),team:p.team.slice(0,20),points:S.points,coins:S.coins,streak:streakNow(),correct:S.totalCorrect,graded:S.totalGraded,day:today(),todayPts:(S.dayPts||{})[today()]||0,todayCorrect:d.correct||0,todayTotal:d.total||0,sum:farmSum(),...(p.nameFixed?{fixed:true}:{})}}
 function renderBoard(){const t=today(),me=myId();
   let rows=(BOARD||[]).filter(r=>r&&r.id!==me).map(r=>({...r,day:String(r.day||'')}));
@@ -676,11 +740,11 @@ function renderBoard(){const t=today(),me=myId();
   $('bCtl').innerHTML=`<button class="chip ${bView==='day'?'on':''}" data-bv="day">${im('lich')}Hôm nay ${vnDate(t).slice(0,5)}</button><button class="chip ${bView==='all'?'on':''}" data-bv="all">${im('cup')}Tổng điểm</button>${classes.length>1||isGV()?`<select id="bSel" class="chip" aria-label="Chọn lớp"><option value="">Tất cả các lớp</option>${classes.map(c=>`<option ${c===bCls?'selected':''} value="${esc(c)}">Lớp ${esc(c)}</option>`).join('')}</select>`:''}`;
   $('bCtl').querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{bView=b.dataset.bv;renderBoard()});if($('bSel'))$('bSel').onchange=e=>{bCls=e.target.value;renderBoard()};
   const live=SHEET||DB;$('boardNote').textContent=live?(BOARD?`${list.length} bạn trên bảng${bTime?' · cập nhật lúc '+bTime:''}`:'Đang tải bảng xếp hạng…'):(isGV()?'Chưa kết nối bảng chung: làm theo mục "Bật bảng xếp hạng chung" trong HUONG-DAN.txt.':'');
-  $('leader').innerHTML=list.length?list.slice(0,40).map((r,i)=>`<div class="lr ${r.id===me?'me':''}"><div class="rk">${i<3?im(['hang1','hang2','hang3'][i],''):i+1}</div><div><div class="nm">${esc(r.name)}${r.id===me?' (em)':''}</div><div class="sub">${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''} · 🔥 ${esc(r.streak||0)} ngày · ✅ ${bView==='day'?`đúng ${esc(r.todayCorrect||0)}/${esc(r.todayTotal||0)} hôm nay`:`${esc(r.correct||0)}/${esc(r.graded||0)}`}</div></div><div class="pt">${esc(val(r))}<small>${bView==='day'?'điểm hôm nay':'điểm'}</small></div></div>`).join(''):`<div class="muted">${bView==='day'?'Hôm nay chưa bạn nào chấm bài – làm ngay một phần đề để giành hạng 1!':'Chưa có ai trên bảng.'}</div>`;
+  $('leader').innerHTML=list.length?list.slice(0,40).map((r,i)=>`<div class="lr ${r.id===me?'me':''} lv${rowLv(r)}"><div class="rk">${i<3?im(['hang1','hang2','hang3'][i],''):i+1}</div><div><div class="nm">${esc(r.name)}${r.id===me?' (em)':''} ${rowLv(r)?lvBadge(rowLv(r)):''}</div><div class="sub">${r.cls?'Lớp '+esc(r.cls):''}${r.team?' · Tổ '+esc(r.team):''} · 🔥 ${esc(r.streak||0)} ngày · ✅ ${bView==='day'?`đúng ${esc(r.todayCorrect||0)}/${esc(r.todayTotal||0)} hôm nay`:`${esc(r.correct||0)}/${esc(r.graded||0)}`}</div></div><div class="pt">${esc(val(r))}<small>${bView==='day'?'điểm hôm nay':'điểm'}</small></div></div>`).join(''):`<div class="muted">${bView==='day'?'Hôm nay chưa bạn nào chấm bài – làm ngay một phần đề để giành hạng 1!':'Chưa có ai trên bảng.'}</div>`;
   const tm={};list.forEach(r=>{const k=(r.cls?r.cls+' · ':'')+'Tổ '+(r.team||'?');(tm[k]=tm[k]||{p:0,n:0});tm[k].p+=val(r);tm[k].n++});
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),mx=Math.max(1,...te.map(x=>x[1].p));
   $('teams').innerHTML=te.length?te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm${bView==='day'?' hôm nay':''}</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join(''):'<div class="muted">Chưa có tổ nào ghi điểm.</div>'}
-async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
+async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];THEFTS=Array.isArray(j.thefts)?j.thefts:[];CFGS=Object.assign({},CFG_DEF,j.cfg||{});applyThefts();if(isGV()&&GVPASS)loadVQ(true);if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
 function cloudSave(){if(!SHEET&&!(DB&&UID))return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
   try{if(SHEET){if(js!==lastPush&&!isGV()&&S.profile.name){await fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({uid:S.uid,...row})});lastPush=js;setTimeout(sheetLoad,3000)}}
     else{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}}catch(e){}pushing=false},2500)}
@@ -753,7 +817,7 @@ async function gvAct(action,data,okMsg){try{const j=await api(action,data);toast
 
 const dAgo=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return 999;const [y,m,dd]=d.split('-').map(Number);return Math.round((new Date(...dstr(new Date()).split('-').map((x,i)=>i===1?x-1:+x))-new Date(y,m-1,dd))/864e5)};
 const agoTxt=n=>n>=999?'chưa học':n===0?'hôm nay':n===1?'hôm qua':n+' ngày trước';
-function gvRows(){const t=today();return(BOARD||[]).filter(r=>r&&r.id&&!BANNED.some(b=>b.id===r.id)).map(r=>{const today_=String(r.day||'')===t;return{...r,name:String(r.name||''),cls:String(r.cls||''),team:String(r.team||''),points:+r.points||0,tPts:today_?+r.todayPts||0:0,tC:today_?+r.todayCorrect||0:0,tT:today_?+r.todayTotal||0:0,acc:(+r.graded||0)?Math.round((+r.correct||0)/(+r.graded)*100):null,idle:dAgo(String(r.day||'')),coins:+r.coins||0,sum:(r.sum&&typeof r.sum==='object')?r.sum:null,...farmMetrics(r.sum)}})}
+function gvRows(){const t=today();return(BOARD||[]).filter(r=>r&&r.id&&!BANNED.some(b=>b.id===r.id)).map(r=>{const today_=String(r.day||'')===t;return{...r,name:String(r.name||''),cls:String(r.cls||''),team:String(r.team||''),points:+r.points||0,tPts:today_?+r.todayPts||0:0,tC:today_?+r.todayCorrect||0:0,tT:today_?+r.todayTotal||0:0,acc:(+r.graded||0)?Math.round((+r.correct||0)/(+r.graded)*100):null,idle:dAgo(String(r.day||'')),coins:+r.coins||0,sum:(r.sum&&typeof r.sum==='object')?r.sum:null,lv:rowLv(r),...farmMetrics(r.sum)}})}
 function farmMetrics(m){if(!m||typeof m!=='object')return{nPlot:0,nReady:0,nAni:0,nGift:0,farmScore:-1};const a=m.a||{},nAni=(+a.ga||0)+(+a.vit||0)+(+a.lon||0)+(+a.trau||0),p=Array.isArray(m.p)?m.p:[];return{nPlot:p.length,nReady:p.filter(x=>x[1]>=100).length,nAni,nGift:Array.isArray(m.g)?m.g.length:0,farmScore:p.length*10+(+a.ga||0)*50+(+a.vit||0)*70+(+a.lon||0)*150+(+a.trau||0)*300}}
 const aniStr=m=>{const a=(m&&m.a)||{};return ['ga','vit','lon','trau'].filter(k=>+a[k]>0).map(k=>`<span class="ani-s"><img src="img/${k}.webp" alt="${ANI[k].n}">${+a[k]}</span>`).join('')||'<span class="muted">chưa có</span>'};
 function renderGV(){if(!isGV())return;const all=gvRows();const classes=[...new Set(all.map(r=>r.cls).filter(Boolean))].sort();
@@ -770,15 +834,15 @@ function renderGV(){if(!isGV())return;const all=gvRows();const classes=[...new S
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),m2=Math.max(1,...te.map(x=>x[1].p));
   $('gvTeams').innerHTML=te.length?te.map(([n,v])=>`<div class="br"><span>${esc(n)} <small class="muted">(${v.n})</small></span><div class="tk"><i style="width:${Math.round(v.p/m2*100)}%"></i></div><span>${v.p} đ <small class="muted">+${v.t} hôm nay</small></span></div>`).join(''):'<div class="muted">Chưa có dữ liệu.</div>';
   const q=$('gvQ').value.trim().toLowerCase(),so=$('gvSort').value;let list=rows.filter(r=>!q||r.name.toLowerCase().includes(q));
-  const cmp={pts:(a,b)=>b.points-a.points,today:(a,b)=>b.tPts-a.tPts||b.points-a.points,acc:(a,b)=>(b.acc??-1)-(a.acc??-1),idle:(a,b)=>b.idle-a.idle,coins:(a,b)=>b.coins-a.coins,farm:(a,b)=>b.farmScore-a.farmScore,gift:(a,b)=>b.nGift-a.nGift||b.coins-a.coins,name:(a,b)=>a.name.localeCompare(b.name,'vi')}[so];list.sort(cmp);
+  const cmp={pts:(a,b)=>b.points-a.points,today:(a,b)=>b.tPts-a.tPts||b.points-a.points,acc:(a,b)=>(b.acc??-1)-(a.acc??-1),idle:(a,b)=>b.idle-a.idle,coins:(a,b)=>b.coins-a.coins,farm:(a,b)=>b.farmScore-a.farmScore,lv:(a,b)=>b.lv-a.lv||(b.sum&&+b.sum.tv||0)-(a.sum&&+a.sum.tv||0),gift:(a,b)=>b.nGift-a.nGift||b.coins-a.coins,name:(a,b)=>a.name.localeCompare(b.name,'vi')}[so];list.sort(cmp);
   $('gvCount').textContent=`(${list.length})`;
-  $('gvTbody').innerHTML=list.length?list.map((r,i)=>`<tr class="${r.idle>=3?'warn':''}"><td class="n">${i+1}</td><td><b>${esc(r.name)}</b>${r.fixed?'<span class="tag2 y">GV đã đổi tên</span>':''}${SHEET&&!r.bk?'<span class="tag2">chưa sao lưu</span>':''}${Array.isArray(r.bonus)&&r.bonus.length?'<span class="tag2 g">đã gộp '+r.bonus.length+' TK cũ</span>':''}</td><td>${esc(r.cls)}</td><td>${esc(r.team)}</td><td class="n"><b>${r.points}</b></td><td class="n">${r.coins}</td><td class="n">${r.tT?`${r.tPts} đ · ${r.tC}/${r.tT}`:'–'}</td><td class="n">${r.acc==null?'–':r.acc+'%'}</td><td class="n">${esc(r.streak||0)}</td><td style="white-space:nowrap">${r.sum?`<span class="ani-s"><img src="img/mam.webp" alt="Ruộng">${r.nPlot}${r.nReady?` <small class="muted">(${r.nReady} chín)</small>`:''}</span>${aniStr(r.sum)}`:'<span class="muted">–</span>'}</td><td class="n">${r.sum?(r.nGift?`<span class="tag2 y">${r.nGift}</span>`:'0'):'–'}</td><td>${r.idle>=3?`<span class="tag2 r">${agoTxt(r.idle)}</span>`:`<span class="tag2 g">${agoTxt(r.idle)}</span>`}</td><td><div class="act"><button data-gm="${esc(r.id)}">Chi tiết</button></div></td></tr>`).join(''):`<tr><td colspan="13" class="muted" style="padding:16px">${BOARD?'Không có học sinh phù hợp.':'Chưa có dữ liệu.'}</td></tr>`;
+  $('gvTbody').innerHTML=list.length?list.map((r,i)=>`<tr class="${r.idle>=3?'warn':''}"><td class="n">${i+1}</td><td><b>${esc(r.name)}</b> ${r.lv?lvBadge(r.lv):''}${r.fixed?'<span class="tag2 y">GV đã đổi tên</span>':''}${SHEET&&!r.bk?'<span class="tag2">chưa sao lưu</span>':''}${Array.isArray(r.bonus)&&r.bonus.length?'<span class="tag2 g">đã gộp '+r.bonus.length+' TK cũ</span>':''}</td><td>${esc(r.cls)}</td><td>${esc(r.team)}</td><td class="n"><b>${r.points}</b></td><td class="n">${r.coins}</td><td class="n">${r.tT?`${r.tPts} đ · ${r.tC}/${r.tT}`:'–'}</td><td class="n">${r.acc==null?'–':r.acc+'%'}</td><td class="n">${esc(r.streak||0)}</td><td style="white-space:nowrap">${r.sum?`<span class="ani-s"><img src="img/mam.webp" alt="Ruộng">${r.nPlot}${r.nReady?` <small class="muted">(${r.nReady} chín)</small>`:''}</span>${aniStr(r.sum)}`:'<span class="muted">–</span>'}</td><td class="n">${r.sum?(r.nGift?`<span class="tag2 y">${r.nGift}</span>`:'0'):'–'}</td><td>${r.idle>=3?`<span class="tag2 r">${agoTxt(r.idle)}</span>`:`<span class="tag2 g">${agoTxt(r.idle)}</span>`}</td><td><div class="act"><button data-gm="${esc(r.id)}">Chi tiết</button></div></td></tr>`).join(''):`<tr><td colspan="13" class="muted" style="padding:16px">${BOARD?'Không có học sinh phù hợp.':'Chưa có dữ liệu.'}</td></tr>`;
   const byId=id=>rows.find(r=>r.id===id)||all.find(r=>r.id===id);
   $('gvTbody').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>gvManage(byId(b.dataset.gm),all));
   $('gvBanN').textContent=BANNED.length;
   $('gvBanned').innerHTML=BANNED.length?BANNED.map(b=>`<div class="pill" style="display:flex;gap:8px;align-items:center;color:inherit"><span style="flex:1">${esc(b.name||'(không tên)')} <small class="muted">${b.cls?'· Lớp '+esc(b.cls):''}</small></span><button class="hb" data-ub="${esc(b.id)}" style="margin:0">Bỏ chặn</button></div>`).join(''):'<div class="muted">Chưa chặn ai.</div>';
   $('gvBanned').querySelectorAll('[data-ub]').forEach(b=>b.onclick=()=>gvAct('unban',{uid:b.dataset.ub},'Đã bỏ chặn'));
-  renderNT(rows);renderGVBank();renderSetup()}
+  renderNT(rows);renderVQ(rows);renderGVBank();renderSetup()}
 function gvManage(r,all){if(!r)return;modal(`<h3>${im('cogiao')}${esc(r.name)}</h3><p class="muted" style="margin-top:-6px">Lớp ${esc(r.cls)} · Tổ ${esc(r.team)} · ${r.points} điểm · ${r.coins} xu · chuỗi ${esc(r.streak||0)} ngày · ${esc(r.correct||0)}/${esc(r.graded||0)} câu đúng · học lần cuối: ${agoTxt(r.idle)}${SHEET?' · '+(r.bk?'đã có sao lưu':'chưa có sao lưu'):''}</p>${detailHtml(r)}<div class="dsec"><h4>${im('canhbao')}Quản lý tài khoản</h4></div>
   <div class="grid2"><button class="pick" id="mgRn">${im('vietbai','')}Đổi tên<small>Sửa tên cợt nhả</small></button><button class="pick" id="mgMg">${im('tuitien','')}Gộp sang tài khoản khác<small>Em lỡ tạo tài khoản mới</small></button><button class="pick" id="mgPin">${im('canhbao','')}Đặt lại mã khôi phục<small>Em quên mã 4 số</small></button><button class="pick" id="mgDel">${im('sai','')}Xoá dòng này<small>Dòng thử / trùng</small></button><button class="pick" id="mgBan" style="border-color:light-dark(#f3c4b8,#5a2a20)">${im('canhbao','')}Chặn tài khoản<small>Tài khoản phá</small></button></div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`);
   $('md').style.maxWidth='860px';
@@ -799,13 +863,14 @@ function detailHtml(r){const m=r.sum;if(!m)return`<div class="hbox">Em này chư
   const dayRows=days.map(k=>{const x=dm[k];const lbl=k===today()?'Hôm nay':vnDate(k).slice(0,5);return x&&(x[2]||x[3])?`<div class="drow"><span>${lbl}</span><div class="tk"><i style="width:${Math.round((+x[2]||0)/mx*100)}%"></i></div><span>đúng ${+x[1]}/${+x[2]} · +${+x[3]} đ</span></div>`:`<div class="drow muted"><span>${lbl}</span><div class="tk"></div><span>không học</span></div>`}).join('');
   const plots=Array.from({length:Math.max(6,+m.n||6)},(_,i)=>{const p=(m.p||[])[i];if(!p)return'<div class="emp">trống</div>';const c=CROPS[p[0]];if(!c)return'<div class="emp">?</div>';const ready=p[1]>=100;return`<div class="${p[2]||ready?'':'dry'}"><img src="img/${ready?p[0]:p[1]<35?'mam':p[1]<70?'la':p[0]}.webp" alt=""><span>${esc(c.n)}</span><span>${ready?'chín':p[1]+'%'}${!p[2]&&!ready?' · khô':''}</span></div>`}).join('');
   const a=m.a||{},eg=m.eg||{},b=m.b||{};
-  const ani=['ga','vit','lon','trau'].map(k=>`<span class="ani-s" style="font-size:15px"><img src="img/${k}.webp" alt="" style="width:30px;height:30px">${esc(ANI[k].n)} ${+a[k]||0}</span>`).join('')+`<span class="ani-s" style="font-size:15px"><img src="img/to.webp" alt="" style="width:30px;height:30px">Trứng gà ${+eg.ga||0}</span><span class="ani-s" style="font-size:15px"><img src="img/trung.webp" alt="" style="width:30px;height:30px">Trứng vịt ${+eg.vit||0}</span><span class="ani-s" style="font-size:15px"><img src="img/lon-con.webp" alt="" style="width:30px;height:30px">Lợn con ${+eg.lon||0}</span>`;
+  const ani=['ga','vit','lon','trau'].map(k=>`<span class="ani-s" style="font-size:15px"><img src="img/${k}.webp" alt="" style="width:30px;height:30px">${esc(ANI[k].n)} ${+a[k]||0}</span>`).join('')+`<span class="ani-s" style="font-size:15px"><img src="img/cho.webp" alt="" style="width:30px;height:30px">Chó ${+a.cho||0}</span>`+`<span class="ani-s" style="font-size:15px"><img src="img/to.webp" alt="" style="width:30px;height:30px">Trứng gà ${+eg.ga||0}</span><span class="ani-s" style="font-size:15px"><img src="img/trung.webp" alt="" style="width:30px;height:30px">Trứng vịt ${+eg.vit||0}</span><span class="ani-s" style="font-size:15px"><img src="img/lon-con.webp" alt="" style="width:30px;height:30px">Lợn con ${+eg.lon||0}</span>`;
   const barn=Object.entries(b).filter(([k])=>CROPS[k]).map(([k,n])=>`<span class="ani-s" style="font-size:15px"><img src="img/${k}.webp" alt="" style="width:26px;height:26px">${esc(CROPS[k].n)} ${+n}</span>`).join('')||'<span class="muted">kho trống</span>';
   const gifts=(m.g||[]).slice().reverse().map(g=>`<div class="pill" style="color:inherit;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(g[0])}</span><span class="muted">${vnDate(String(g[1]||''))} · mã <b>${esc(g[2])}</b></span></div>`).join('')||'<div class="muted">Chưa đổi quà.</div>';
   return`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px">
   <div class="dsec"><h4>${im('lich')}Tiến độ học 14 ngày</h4>${dayRows}<div class="muted" style="font-size:13px;margin-top:6px">Đề hoàn thành đủ 3 phần: <b>${+m.x||0}/40</b> · phần đã chấm: <b>${+m.xp||0}/120</b> · câu sai chờ ôn: <b>${+m.w||0}</b></div></div>
   <div><div class="dsec"><h4>${im('maycay')}Ruộng ${+m.n||6} ô <span class="muted" style="font-size:13px;font-weight:600">· còn ${+m.s||0} gói hạt</span></h4><div class="mp">${plots}</div></div>
   <div class="dsec"><h4>${im('ga')}Vật nuôi ${m.f?'<span class="tag2 g">đã cho ăn hôm nay</span>':'<span class="tag2">chưa cho ăn hôm nay</span>'}</h4><div>${ani}</div></div>
+  <div class="dsec"><h4>${im(LV[rowLv(r)].img)}Cấp bậc: ${LV[rowLv(r)].n}</h4><div style="font-size:15px">Tài sản <b>${fmtN(m.tv)} xu</b> · đúng 7 ngày <b>${w7Of(m.d)}</b> câu · ${+m.po||0} ao (${+m.fi||0} cá) · ${m.tr?'có máy cày':'chưa có máy cày'}${+m.vc?` · đã trúng ${+m.vc} phiếu lì xì`:''}</div></div>
   <div class="dsec"><h4>${im('gio')}Kho nông sản</h4><div>${barn}</div></div>
   <div class="dsec"><h4>${im('qua')}Quà đã đổi (${(m.g||[]).length})</h4>${gifts}</div></div></div>`}
 function renderNT(rows){const has=rows.filter(r=>r.sum);
@@ -871,7 +936,185 @@ $('gvRefresh').onclick=async()=>{if(SHEET){await sheetLoad();toast('Đã làm m�
 $('gvPreview').onclick=()=>{S.gvPreview=true;save();renderAll();window.scrollTo({top:0})};
 $('gvLogout').onclick=()=>confirmBox('Thoát chế độ giáo viên?','Máy này sẽ quay về màn hình chọn vai trò.','Thoát',()=>{S.profile=fresh().profile;S.gvPreview=false;GVPASS='';try{sessionStorage.removeItem('nndt_gvp')}catch(e){}save();renderAll();openProfile()});
 
-function renderAll(){renderHead();renderGV();renderHistory();renderWB();renderGifts();renderFarm();renderAnimals();renderBarn();renderAdvice();renderExamAll();renderBoard()}
+// ---------- cấp bậc
+function assetVal(){const a=S.animals;let v=S.coins+(a.ga||0)*SELL_ANI.ga+(a.vit||0)*SELL_ANI.vit+(a.lon||0)*SELL_ANI.lon+(a.cho||0)*DOG.sell;
+  v+=(S.trauAge||[]).reduce((x,g)=>x+(g>=ANI.trau.need?TRAU_SELL.adult.xu:TRAU_SELL.young.xu),0);
+  v+=Object.entries(EGG).reduce((x,[k,e])=>x+(S.eggs[k]||0)*e.sell,0);
+  v+=Object.entries(S.barn).reduce((x,[k,n])=>x+(CROPS[k]?(+n||0)*CROPS[k].sell:0),0);
+  v+=(S.ponds||0)*POND.price+(S.tractor?TRACTOR.price:0)+(S.fish||[]).reduce((x,f)=>x+(FISH[f.k]?(f.g>=FISH[f.k].need?FISH[f.k].sell:FISH[f.k].price):0),0);
+  return Math.max(0,Math.round(v))}
+function last7(){const o=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);o.push(dstr(d))}return o}
+function week7(){return last7().reduce((n,k)=>n+(S.days[k]?+S.days[k].correct||0:0),0)}
+function w7Of(d){const l=last7();return(Array.isArray(d)?d:[]).filter(x=>l.includes(x[0])).reduce((a,x)=>a+(+x[1]||0),0)}
+function lvlOf(a,c,w){for(let i=LV.length-1;i>0;i--){const q=LV[i];if(a>=q.a&&c>=q.c&&w>=q.w)return i}return 0}
+function myLv(){return lvlOf(assetVal(),S.totalCorrect||0,week7())}
+const rowLv=r=>{const m=r&&r.sum;if(!m||m.tv==null)return 0;return lvlOf(+m.tv||0,+r.correct||0,w7Of(m.d))};
+const lvBadge=i=>`<span class="lvbadge l${i}">${im(LV[i].img,'')}${LV[i].n}</span>`;
+function checkLevel(){if(isGV()||!S.profile.name)return;const n=myLv();if(S.lv==null){S.lv=n;return}if(n===S.lv)return;const up=n>S.lv;S.lv=n;save();
+  setTimeout(()=>toast(up?`Chúc mừng! Em đã lên ${LV[n].n}!`:`Ôi! Em đã tụt xuống ${LV[n].n}. Chăm làm bài để lên lại nhé!`,LV[n].img),700)}
+function renderLevel(){const el=$('lvCard');if(!el)return;const lv=myLv(),a=assetVal(),c=S.totalCorrect||0,w=week7(),cur=LV[lv],nx=LV[lv+1];el.className='card lvc l'+lv;
+  const bar=(lbl,v,need)=>`<div class="lvb ${v>=need?'ok':''}"><span>${lbl}</span><div class="tk"><i style="width:${need?Math.min(100,Math.round(v/need*100)):100}%"></i></div><span>${fmtN(v)}/${fmtN(need)}</span></div>`;
+  let warn='';if(lv>0){const d6=new Date();d6.setDate(d6.getDate()-6);const k6=dstr(d6),drop=S.days[k6]?+S.days[k6].correct||0:0;
+    if(w-drop<cur.w)warn=`<div class="lvw">Ngày mai số câu đúng của ngày ${vnDate(k6).slice(0,5)} sẽ ra khỏi 7 ngày gần nhất. Em cần thêm <b>${cur.w-(w-drop)} câu đúng</b> trước hết ngày mai để giữ cấp ${cur.n}.</div>`;
+    else if(a<cur.a*1.1)warn=`<div class="lvw">Tài sản đang sát mức tối thiểu ${fmtN(cur.a)} xu của ${cur.n}. Tiêu xu cẩn thận kẻo tụt cấp!</div>`}
+  const unl=['Lên Trung nông để mở khoá ao cá và máy cày.','Lên Phú nông: đào ao thứ 2, nuôi cá trắm, khung tên vàng.','Lên Địa chủ: đào ao thứ 3, khung tên đỏ có vương miện.',''][lv];
+  el.innerHTML=`<div class="lvh">${im(cur.img,'')}<div><small>Cấp của em</small><b>${cur.n}</b><small>Tài sản ${fmtN(a)} xu</small></div></div>
+  ${nx?`<div style="margin-top:12px;font-weight:800">Điều kiện lên ${nx.n}</div>${bar('Tài sản (xu)',a,nx.a)}${bar('Tổng câu đúng',c,nx.c)}${bar('Đúng trong 7 ngày',w,nx.w)}`:`<div class="pill" style="margin-top:10px">Em đang ở cấp cao nhất. Giữ vững phong độ nhé!</div>`}
+  ${lv>0?`<div class="muted" style="font-size:13px;margin-top:8px">Giữ ${cur.n}: tài sản ≥ ${fmtN(cur.a)} xu, tổng ≥ ${cur.c} câu đúng và ≥ ${cur.w} câu đúng trong 7 ngày gần nhất. Không đủ là tụt cấp.</div>`:''}${warn}
+  ${unl?`<div class="muted" style="font-size:13px;margin-top:6px">${unl}</div>`:''}${a<PROTECT?`<div class="muted" style="font-size:13px;margin-top:6px">Nhà em tài sản dưới ${PROTECT} xu nên được bảo hộ, không ai trộm được.</div>`:''}`}
+
+// ---------- máy cày
+const tractorOn=()=>!!S.tractor&&myLv()>=TRACTOR.lv;
+const cropPrice=k=>tractorOn()?Math.round(CROPS[k].sell*TRACTOR.bonus):CROPS[k].sell;
+function renderTractor(){const el=$('tractor');if(!el)return;const lv=myLv(),t=today();let h='';
+  if(!S.tractor)h=lv>=TRACTOR.lv?`<div class="tbar"><button id="buyTr">${im('maycay')}Mua máy cày ${fmtN(TRACTOR.price)} xu</button></div><div class="muted" style="font-size:13px;margin-top:4px">Máy cày gieo, tưới, gặt cả ruộng một lần và nông sản bán thêm 20%.</div>`:`<p class="muted" style="font-size:13px;margin:10px 0 0">${im('maycay')} Máy cày mở khoá từ <b>Trung nông</b>.</p>`;
+  else if(lv<TRACTOR.lv)h=`<div class="lvw r">${im('maycay')} Máy cày đang nằm kho vì em đã tụt xuống ${LV[lv].n}. Lên lại Trung nông để dùng tiếp.</div>`;
+  else{const empty=S.plots.filter(p=>!p.crop).length,dry=S.plots.filter(p=>p.crop&&p.watered!==t&&p.growth<CROPS[p.crop].need).length,ready=S.plots.filter(p=>p.crop&&p.growth>=CROPS[p.crop].need).length;
+    h=`<div class="tbar"><button id="trSow" ${empty&&S.seeds?'':'disabled'}>${im('hat')}Gieo cả ruộng</button><button id="trWater" ${dry?'':'disabled'}>${im('nuoc')}Tưới cả ruộng (${dry})</button><button id="trCut" ${ready?'':'disabled'}>${im('lua')}Gặt cả ruộng (${ready})</button></div><div class="muted" style="font-size:13px;margin-top:4px">${im('maycay')} Máy cày đang chạy · nông sản bán thêm 20%</div>`}
+  el.innerHTML=h;
+  if($('buyTr'))$('buyTr').onclick=()=>{if(S.tractor||myLv()<TRACTOR.lv)return;if(S.coins<TRACTOR.price){toast(`Cần ${fmtN(TRACTOR.price)} xu để mua máy cày.`,'xu');return}S.coins-=TRACTOR.price;S.tractor=1;fly('maycay',$('buyTr'));save();renderAll();toast('Đã mua máy cày! Giờ em gieo, tưới, gặt cả ruộng chỉ một lần bấm.','maycay')};
+  if($('trWater'))$('trWater').onclick=()=>{let n=0;S.plots.forEach(p=>{if(p.crop&&p.watered!==t&&p.growth<CROPS[p.crop].need){p.watered=t;n++}});save();renderAll();toast(`Máy cày đã tưới ${n} ô ruộng!`,'nuoc')};
+  if($('trCut'))$('trCut').onclick=()=>{if(dueWB().length){toast('Em ôn hết câu sai hôm nay trước nhé, ôn xong mới thu hoạch được!','sosai');return}let n=0;S.plots.forEach(p=>{if(p.crop&&p.growth>=CROPS[p.crop].need){S.barn[p.crop]=(S.barn[p.crop]||0)+1;gain(10);Object.assign(p,{crop:null,growth:0,watered:''});n++}});save();renderAll();toast(`Máy cày gặt ${n} ô! +${n*10} điểm, nông sản đã vào kho`,'gio')};
+  if($('trSow'))$('trSow').onclick=()=>{const empty=S.plots.filter(p=>!p.crop).length,n=Math.min(empty,S.seeds);
+    modal(`<h3>${im('hat')}Gieo cả ruộng</h3><p class="muted" style="margin-top:-6px">Máy cày gieo cùng một loại hạt vào ${n} ô trống (dùng ${n} gói hạt) và tưới luôn hôm nay.</p><div class="grid3">${Object.entries(CROPS).map(([k,c])=>`<button class="pick" data-crop="${k}">${im(k,'')}${c.n}<small>cần ${c.need} câu · bán ${cropPrice(k)} xu</small></button>`).join('')}</div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`);
+    $('md').querySelectorAll('[data-crop]').forEach(b=>b.onclick=()=>{let m=0;S.plots.forEach(p=>{if(!p.crop&&S.seeds>0){S.seeds--;Object.assign(p,{crop:b.dataset.crop,growth:0,watered:t});m++}});save();closeModal();renderAll();toast(`Máy cày đã gieo ${m} ô ${CROPS[b.dataset.crop].n.toLowerCase()} và tưới nước!`,'mam')})}}
+
+// ---------- chó & bán vật nuôi
+function dogTile(){const n=S.animals.cho||0,awake=n&&S.fed.cho===today();return`<div class="at">${im('cho','')}<div><b>${n}</b><small>Chó canh nhà</small><span class="pgt">${n?(awake?`Đang thức canh nhà · bắt trộm ${n>=2?75:50}%`:'Đang ngủ – cho ăn để chó canh nhà'):'1 chó bắt trộm 50%, 2 chó 75%'}</span><div class="row" style="gap:4px">${n<DOG.max?`<button id="buyDog">Mua ${DOG.price} xu</button>`:`<button disabled>Tối đa ${DOG.max} con</button>`}<button id="sellDog" ${n?'':'disabled'}>Bán ${DOG.sell} xu</button></div></div></div>`}
+function buyDog(){if((S.animals.cho||0)>=DOG.max)return;if(S.coins<DOG.price){toast(`Cần ${DOG.price} xu để mua chó.`,'xu');return}S.coins-=DOG.price;S.animals.cho=(S.animals.cho||0)+1;fly('cho',$('buyDog'));save();renderAll();toast('Đã mua 1 chú chó! Cho ăn mỗi ngày để chó thức canh nhà.','cho')}
+function openSellAni(k){const n=S.animals[k]||0;if(!n)return;const nm=k==='cho'?'chó':ANI[k].n.toLowerCase(),pr=k==='cho'?DOG.sell:SELL_ANI[k];
+  modal(`<h3>${im(k)}Bán ${nm}</h3><p>Em có <b>${n}</b> con ${nm}. Mỗi con bán được <b>${pr} xu</b> (bán chỉ được xu, không có điểm).</p><label>Số con muốn bán<input id="saN" type="number" min="1" max="${n}" value="1" inputmode="numeric"></label><div id="saT" class="pill">Nhận ${pr} xu</div><div class="actions"><button class="btn l" data-close>Huỷ</button><button class="btn l" id="saAll">Bán hết ${n} con</button><button class="btn o" id="saOk">Bán</button></div>`);
+  const q=()=>Math.max(1,Math.min(n,Math.floor(+$('saN').value||1)));$('saN').oninput=()=>{$('saT').textContent='Nhận '+fmtN(q()*pr)+' xu'};
+  const go=m=>{S.animals[k]=Math.max(0,(S.animals[k]||0)-m);if(!S.animals[k])delete S.fed[k];S.coins+=m*pr;save();closeModal();renderAll();toast(`Đã bán ${m} con ${nm} được ${fmtN(m*pr)} xu`,'xu')};
+  $('saOk').onclick=()=>go(q());$('saAll').onclick=()=>go(n)}
+
+// ---------- ao cá
+function renderPond(){const el=$('pond');if(!el)return;const lv=myLv(),po=S.ponds||0,fish=S.fish||[],mx=POND.max[lv],cap=po*POND.cap,t=today();let h='';
+  if(!po)h=lv>=1?`<p style="margin-top:0">Em đã là <b>${LV[lv].n}</b>, đủ điều kiện đào ao nuôi cá!</p><div class="tbar"><button id="buyPond">${im('ao')}Đào ao ${fmtN(POND.price)} xu</button></div>`:`<div class="hbox">Ao cá mở khoá từ <b>Trung nông</b> (tài sản ≥ 1.000 xu, tổng ≥ 150 câu đúng, ≥ 30 câu đúng trong 7 ngày).</div>`;
+  else{const ready=fish.filter(f=>f.g>=FISH[f.k].need),fed=S.fed.ca===t;
+    const groups=Object.keys(FISH).map(k=>{const fs=fish.filter(f=>f.k===k);if(!fs.length)return'';const r=fs.filter(f=>f.g>=FISH[k].need).length,gr=fs.filter(f=>f.g<FISH[k].need),mg=gr.length?Math.max(...gr.map(f=>f.g)):0;return`<div class="fr">${im(FISH[k].img,'')}<div><b>${FISH[k].n}: ${fs.length} con</b><small>${r?r+' con đã lớn (bán '+FISH[k].sell+' xu/con)':''}${r&&gr.length?' · ':''}${gr.length?`đang lớn ${mg}/${FISH[k].need} câu`:''}</small></div></div>`}).join('');
+    h=`<div class="pondv">${fish.length?fish.slice(0,30).map(f=>im(FISH[f.k].img,'')).join(''):'<span style="font-weight:700">Ao đang trống – thả cá giống nhé!</span>'}</div>
+    <div class="muted" style="font-size:13px;margin-top:6px">${po} ao · ${fish.length}/${cap} con${fish.length?(fed?' · cá đã ăn hôm nay':' · cá đang đói'):''}</div>
+    <div class="fishes">${groups}</div>
+    <div class="tbar">${lv>=1&&fish.length<cap?`<button id="addFish">${im('ca-ro')}Thả cá giống</button>`:''}${fish.length?`<button id="feedFish" ${fed?'disabled':''}>${im('ngo')}${fed?'Cá đã ăn hôm nay':`Cho cá ăn (${fish.length*POND.feed} xu)`}</button>`:''}${ready.length?`<button id="sellFish">${im('xu')}Bán ${ready.length} cá lớn · ${fmtN(ready.reduce((a,f)=>a+FISH[f.k].sell,0))} xu</button>`:''}${po<mx?`<button id="buyPond">${im('ao')}Đào thêm ao ${fmtN(POND.price)} xu</button>`:''}</div>
+    ${lv<1?`<div class="lvw r">Em đang là Bần nông nên chưa thả thêm cá được. Cá đang nuôi vẫn lớn và bán được.</div>`:''}
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Cho cá ăn trong ngày rồi làm bài: mỗi câu đúng lần đầu giúp cá lớn. Rô phi ${FISH.ro.need} câu, chép ${FISH.chep.need} câu, trắm ${FISH.tram.need} câu (từ Phú nông).</p>`}
+  el.innerHTML=h;
+  if($('buyPond'))$('buyPond').onclick=()=>{const l=myLv();if((S.ponds||0)>=POND.max[l])return;if(S.coins<POND.price){toast(`Cần ${fmtN(POND.price)} xu để đào ao.`,'xu');return}S.coins-=POND.price;S.ponds=(S.ponds||0)+1;S.fish=S.fish||[];save();renderAll();toast('Đã đào xong ao cá! Thả cá giống để bắt đầu nuôi.','ao')};
+  if($('feedFish'))$('feedFish').onclick=()=>{const c=fish.length*POND.feed;if(S.coins<c){toast(`Cần ${c} xu mua cám cho cá.`,'xu');return}S.coins-=c;S.fed.ca=t;produceTick();save();renderAll();toast('Đã cho cá ăn! Mỗi câu đúng mới hôm nay giúp cá lớn.','ca-ro')};
+  if($('sellFish'))$('sellFish').onclick=()=>{const r=S.fish.filter(f=>f.g>=FISH[f.k].need),v=r.reduce((a,f)=>a+FISH[f.k].sell,0);S.fish=S.fish.filter(f=>f.g<FISH[f.k].need);S.coins+=v;fly('xu',$('sellFish'));save();renderAll();toast(`Bán ${r.length} con cá được ${fmtN(v)} xu`,'xu')};
+  if($('addFish'))$('addFish').onclick=openAddFish}
+function openAddFish(){const lv=myLv(),room=(S.ponds||0)*POND.cap-(S.fish||[]).length;if(lv<1||room<1)return;let k=null;
+  const draw=()=>{modal(`<h3>${im('ca-ro')}Thả cá giống</h3><p class="muted" style="margin-top:-6px">Ao còn chỗ cho <b>${room}</b> con. Em có ${fmtN(S.coins)} xu.</p><div class="grid3">${Object.entries(FISH).map(([id,f])=>`<button class="pick ${k===id?'sel':''}" data-fk="${id}" ${lv<f.lv?'disabled style="opacity:.5"':''}>${im(f.img,'')}${f.n}<small>${f.price} xu/con · ${f.need} câu · bán ${f.sell} xu${lv<f.lv?' · cần '+LV[f.lv].n:''}</small></button>`).join('')}</div>${k?`<label>Số con<input id="fN" type="number" min="1" max="${room}" value="${Math.min(room,Math.max(1,Math.floor(S.coins/FISH[k].price)))}" inputmode="numeric"></label><div id="fT" class="pill"></div>`:''}<div class="actions"><button class="btn l" data-close>Đóng</button>${k?'<button class="btn o" id="fOk">Thả cá</button>':''}</div>`);
+    $('md').querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{k=b.dataset.fk;draw()});
+    if(k){const q=()=>Math.max(1,Math.min(room,Math.floor(+$('fN').value||1))),upd=()=>{$('fT').textContent=`Thả ${q()} con ${FISH[k].n.toLowerCase()} · ${fmtN(q()*FISH[k].price)} xu`};$('fN').oninput=upd;upd();
+      $('fOk').onclick=()=>{const n=q(),c=n*FISH[k].price;if(S.coins<c){toast(`Cần ${fmtN(c)} xu.`,'xu');return}S.coins-=c;S.fish=S.fish||[];for(let i=0;i<n;i++)S.fish.push({k,g:0});save();closeModal();renderAll();toast(`Đã thả ${n} con ${FISH[k].n.toLowerCase()}! Nhớ cho cá ăn mỗi ngày.`,FISH[k].img)}}};draw()}
+
+// ---------- vòng quay may mắn
+function spinDay(){const t=today();if(!S.spin||S.spin.d!==t)S.spin={d:t,e:0,u:0,ex:{},run:{}};S.spin.ex=S.spin.ex||{};S.spin.run=S.spin.run||{};return S.spin}
+const spinsLeft=()=>{const t=today();return S.spin&&S.spin.d===t?Math.max(0,S.spin.e-S.spin.u):0};
+function spinRun(id,part,s,fresh){if(isGV())return null;const sp=spinDay();if(sp.ex[id]!=null)return null;const r=sp.run[id]=sp.run[id]||{};if(!r[part]&&fresh)r[part]=[s.correct,s.total];
+  if(!['part1','part2','part3'].every(p=>r[p]))return null;let c=0,tt=0;Object.values(r).forEach(x=>{c+=x[0];tt+=x[1]});const sc=Math.round(c/tt*100)/10;sp.ex[id]=sc;delete sp.run[id];
+  if(sc<8)return{sc};if(sp.e>=SPIN_MAX)return{sc,max:true};sp.e++;return{sc,ok:true}}
+let wRot=0,wBusy=false;
+function renderWheel(){const el=$('wheel');if(!el)return;
+  if($('vqRates'))$('vqRates').textContent=`Phiếu lì xì của Cô Trúc đẹp gái: 5.000đ (${String(CFGS.p5).replace('.',',')}%), 10.000đ (${String(CFGS.p10).replace('.',',')}%), 20.000đ (${String(CFGS.p20).replace('.',',')}%)`;
+  if(!$('wh')){const cols=['#ffe48a','#bfe9a8','#ffb3a8','#a8dcf0','#f9d58c','#ffb3a8','#bfe9a8','#ffe48a','#ffb3a8','#d9ccf5'];
+    el.innerHTML=`<div class="whw"><div class="whp"></div><div class="wh" id="wh" style="background:conic-gradient(${WHEEL.map((w,i)=>`${cols[i]} ${i*36}deg ${(i+1)*36}deg`).join(',')})">${WHEEL.map((w,i)=>`<div class="sg ${w[0][0]==='v'?'v':''}" style="transform:rotate(${i*36+18}deg)"><span>${im(w[2],'')}${w[1]}</span></div>`).join('')}</div><div class="whc">${im('li-xi','')}</div></div><div id="whInfo"></div>`}
+  const left=spinsLeft(),sp=S.spin&&S.spin.d===today()?S.spin:{e:0,u:0},vs=(S.vouchers||[]).slice().reverse();
+  $('whInfo').innerHTML=`<div style="text-align:center"><button class="btn o" id="spinBtn" ${!SHEET||!left||wBusy||isGV()?'disabled':''}>${im('vong-quay')}${wBusy?'Đang quay…':left?`Quay ngay (còn ${left} lượt)`:'Chưa có lượt quay'}</button></div>
+  <p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">${SHEET?`Hôm nay đã nhận ${sp.e}/${SPIN_MAX} lượt. Làm trọn 1 đề (cả 3 phần) trong ngày, đạt từ 8/10 ngay lần nộp đầu để nhận lượt. Quỹ lì xì tuần này còn ${fmtN(Math.max(0,CFGS.ngansach-CFGS.spent))}đ.`:'Vòng quay cần kết nối Google Sheet – chỉ dùng được trên trang chính thức của lớp.'}</p>
+  ${vs.length?`<h4 style="margin:12px 0 0">Phiếu lì xì của em</h4>`+vs.map(v=>`<div class="vch2">${im('li-xi','')}<div><b>${fmtN(v.v)}đ</b><small>Phiếu lì xì của Cô Trúc đẹp gái · mã <b>${esc(v.code)}</b> · ${vnDate(v.d)}</small><small>Đưa mã này cho cô để nhận tiền nhé!</small></div></div>`).join(''):''}`;
+  if($('spinBtn'))$('spinBtn').onclick=doSpin}
+async function doSpin(){if(wBusy||!SHEET||isGV())return;if(spinsLeft()<1){toast('Em chưa có lượt quay. Làm trọn một đề đạt từ 8/10 nhé!','vong-quay');return}
+  if(!S.pinHash){openPinSetup(false);return}
+  wBusy=true;renderWheel();let j;
+  try{j=await postJ({action:'spin',uid:S.uid,pinHash:S.pinHash,name:S.profile.name,cls:S.profile.cls})}catch(e){j={ok:false,error:'Không kết nối được máy chủ, em thử lại sau nhé.'}}
+  if(!j||!j.ok){wBusy=false;if(j&&/đủ/.test(j.error||'')){const sp=spinDay();sp.u=sp.e;save()}renderWheel();toast((j&&j.error)||'Có lỗi, thử lại sau nhé.','canhbao');return}
+  const sp=spinDay();sp.u++;if(typeof j.spent==='number')CFGS.spent=j.spent;const msg=applyPrize(j);
+  const i=Math.max(0,WHEEL.findIndex(w=>w[0]===j.prize)),a=i*36+18,cur=((wRot%360)+360)%360;wRot+=360*5+(((360-a-cur)%360)+360)%360+(Math.random()*16-8);
+  $('wh').style.transform=`rotate(${wRot}deg)`;
+  setTimeout(()=>{wBusy=false;renderAll();const w=WHEEL[i],big=/^v/.test(j.prize)&&j.code;
+    modal(`<h3>${im(big?'li-xi':w[2])}${big?'Trúng lì xì!':j.prize==='chuc'?'Chúc may mắn lần sau':'Em trúng '+w[1]+'!'}</h3><p style="font-size:18px;font-weight:700">${esc(msg)}</p>${big?`<div class="vch2">${im('li-xi','')}<div><b>${fmtN(j.val)}đ</b><small>Mã phiếu <b>${esc(j.code)}</b> – đưa mã cho Cô Trúc để nhận tiền.</small></div></div>`:''}<div class="actions"><button class="btn" data-close>Tuyệt!</button></div>`)},4400)}
+function applyPrize(j){const t=today(),p=j.prize;let msg;
+  if(/^xu\d+$/.test(p)){const n=+p.slice(2);S.coins+=n;msg=`Em nhận được ${n} xu.`}
+  else if(p==='gacon'){S.animals.ga=(S.animals.ga||0)+1;msg='Em nhận được 1 con gà (không tính vào lượt mua hôm nay).'}
+  else if(p==='hat'){S.seeds+=2;msg='Em nhận được 2 gói hạt giống.'}
+  else if(p==='cam'){[...Object.keys(ANI),'cho'].forEach(k=>{if(S.animals[k]>0)S.fed[k]=t});if((S.fish||[]).length)S.fed.ca=t;produceTick();msg='Bao cám: vật nuôi, chó và cá nhà em được ăn no hôm nay, miễn phí.'}
+  else if(/^v/.test(p)&&j.code){S.vouchers=S.vouchers||[];S.vouchers.push({v:+j.val||0,code:String(j.code),d:t});msg=`Phiếu lì xì ${fmtN(j.val)}đ của Cô Trúc đẹp gái!`}
+  else msg='Lần này chưa trúng gì, chúc em may mắn lần sau!';
+  save();return msg}
+
+// ---------- trộm & xóm làng
+const stealLeft=()=>{const t=today(),loc=S.stl&&S.stl.d===t?S.stl.n:0,srv=THEFTS.filter(e=>e.day===t&&e.thief===S.uid).length;return Math.max(0,STEAL_MAX-Math.max(loc,srv))};
+function useSteal(){const t=today();if(!S.stl||S.stl.d!==t)S.stl={d:t,n:0};S.stl.n++}
+const bindClose=()=>$('md').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);
+function applyThefts(){if(isGV()||!S.profile.name||!SHEET)return;const mine=THEFTS.filter(e=>e&&e.target===S.uid&&(+e.id||0)>(S.ta||0)).sort((a,b)=>a.id-b.id);if(!mine.length)return;const msg=[];
+  mine.forEach(e=>{S.ta=Math.max(S.ta||0,+e.id);const it=ITEMS[e.item];
+    if(e.res==='ok'&&it){const q=+e.qty||0;if(e.item==='ga'||e.item==='vit')S.animals[e.item]=Math.max(0,(S.animals[e.item]||0)-q);else{const k={tga:'ga',tvit:'vit',lonc:'lon'}[e.item];S.eggs[k]=Math.max(0,(S.eggs[k]||0)-q)}msg.push([it.img,`${e.thiefName} đã lẻn vào trộm ${q} ${it.u} của em!`])}
+    else if(e.res==='caught'){S.coins+=FINE;msg.push(['cho',`Chó nhà em đã cắn ${e.thiefName} khi bạn ấy định trộm ${it?it.u:'đồ'}! Em được đền ${FINE} xu.`])}
+    else msg.push(['trom',`${e.thiefName} lẻn vào nhà em nhưng không lấy được gì.`])});
+  save();renderAll();
+  if($('ov').classList.contains('show'))msg.forEach(m=>toast(m[1],m[0]));
+  else modal(`<h3>${im('bao-dong')}Tin từ nông trại nhà em</h3><div class="feedx">${msg.map(m=>`<div class="fx">${im(m[0],'')}<span>${esc(m[1])}</span></div>`).join('')}</div><p class="muted" style="font-size:14px">Mẹo: nuôi chó và nhớ cho chó ăn mỗi ngày để canh nhà!</p><div class="actions"><button class="btn" data-close>Đã hiểu</button></div>`)}
+function evLine(e,withTime){const it=ITEMS[e.item],tm=withTime?`<small>${esc(vnDate(e.day||'').slice(0,5))} ${esc(String(e.at||'').slice(-5))}</small>`:'';
+  return e.res==='ok'?`<div class="fx">${im('trom','')}<span><b>${esc(e.thiefName)}</b> trộm ${+e.qty||0} ${esc(it?it.u:'')} của <b>${esc(e.targetName)}</b>${tm}</span></div>`
+   :e.res==='caught'?`<div class="fx">${im('cho','')}<span>Chó nhà <b>${esc(e.targetName)}</b> cắn <b>${esc(e.thiefName)}</b> (−${FINE} xu)${tm}</span></div>`
+   :`<div class="fx">${im('sai','')}<span><b>${esc(e.thiefName)}</b> lẻn vào nhà <b>${esc(e.targetName)}</b> nhưng về tay không${tm}</span></div>`}
+function renderVillage(){const el=$('village');if(!el)return;const t=today();
+  if(!SHEET){el.innerHTML='<div class="muted">Xóm làng cần kết nối Google Sheet – chỉ dùng được trên trang chính thức của lớp.</div>';return}
+  const tc=(S.days[t]||{}).correct||0,left=stealLeft(),on=+CFGS.trom,ev=THEFTS.filter(e=>e.day===t).sort((a,b)=>b.id-a.id);
+  const caught=[...new Set(ev.filter(e=>e.res==='caught').map(e=>e.thiefName))],cnt={};THEFTS.filter(e=>e.res==='ok').forEach(e=>{cnt[e.targetName]=(cnt[e.targetName]||0)+1});const most=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  el.innerHTML=`${on?`<div class="row" style="justify-content:space-between"><button class="btn o" id="goSteal" ${left>0&&!isGV()?'':'disabled'}>${im('trom')}Đi trộm (còn ${left}/${STEAL_MAX} lượt)</button><span class="muted" style="font-size:13px">${tc>=STEAL_NEED?'Đủ sức đi trộm hôm nay':`Cần ≥ ${STEAL_NEED} câu đúng hôm nay (em có ${tc})`}</span></div>`:'<div class="hbox">Cô đang tắt chức năng trộm.</div>'}
+  <div class="muted" style="font-size:13px;margin-top:8px">${assetVal()<PROTECT?`Nhà em tài sản dưới ${PROTECT} xu nên đang được bảo hộ, không ai trộm được.`:(S.animals.cho?(S.fed.cho===t?`${S.animals.cho} chú chó đang thức canh nhà.`:'Chó nhà em đang ngủ vì chưa được cho ăn hôm nay!'):'Nhà em chưa có chó canh – mua chó ở mục Vật nuôi để chống trộm.')}</div>
+  ${caught.length?`<h4 style="margin:14px 0 4px;display:flex;gap:6px;align-items:center">${im('bao-dong')}Bảng truy nã hôm nay</h4><div class="wanted">${caught.map(n=>`<span>${im('cho','')}${esc(n)}</span>`).join('')}</div>`:''}
+  <h4 style="margin:14px 0 4px">Tin xóm hôm nay</h4><div class="feedx">${ev.slice(0,12).map(e=>evLine(e)).join('')||'<div class="muted">Hôm nay xóm yên bình, chưa có vụ trộm nào.</div>'}</div>
+  ${most.length?`<h4 style="margin:14px 0 4px">Bị trộm nhiều nhất 7 ngày qua</h4><div class="wanted">${most.map(([n,c])=>`<span style="border-color:var(--line);color:inherit;background:var(--soft)">${esc(n)} · ${c} lần</span>`).join('')}</div>`:''}`;
+  if($('goSteal'))$('goSteal').onclick=openSteal}
+function openSteal(){const t=today(),tc=(S.days[t]||{}).correct||0;
+  if(!+CFGS.trom){toast('Cô đang tắt chức năng trộm.','canhbao');return}
+  if(tc<STEAL_NEED){toast(`Hôm nay em cần ít nhất ${STEAL_NEED} câu đúng mới có sức đi trộm (em có ${tc}).`,'trom');return}
+  if(stealLeft()<1){toast('Hôm nay em đã hết lượt đi trộm.','trom');return}
+  if(!S.pinHash){openPinSetup(false);return}
+  const myC=String(S.profile.cls||'').trim().toLowerCase(),done=new Set(THEFTS.filter(e=>e.day===t&&e.thief===S.uid).map(e=>e.target)),hit={};THEFTS.filter(e=>e.day===t).forEach(e=>{hit[e.target]=(hit[e.target]||0)+1});
+  const list=(BOARD||[]).filter(r=>r&&r.id&&r.id!==myId()&&r.sum&&r.sum.tv!=null&&!BANNED.some(b=>b.id===r.id)).map(r=>({r,same:String(r.cls||'').trim().toLowerCase()===myC,tv:+r.sum.tv||0})).sort((a,b)=>(b.same-a.same)||b.tv-a.tv).slice(0,60);
+  modal(`<h3>${im('trom')}Chọn nhà để lẻn vào</h3><p class="muted" style="margin-top:-6px">Số liệu theo lần cập nhật gần nhất của từng nhà. Nhà có chó thì dễ bị cắn đấy!</p>${list.length?list.map(({r,tv})=>{const s=r.sum,a=s.a||{},eg=s.eg||{},dogs=+a.cho||0,why=tv<PROTECT?'được bảo hộ':done.has(r.id)?'hôm nay em đã vào rồi':(hit[r.id]||0)>=3?'đã bị trộm 3 lần':'';
+    return`<button class="tgt" data-tg="${esc(r.id)}" ${why?'disabled':''}><span><b>${esc(r.name)}</b> ${lvBadge(rowLv(r))}<small>Lớp ${esc(r.cls||'–')} · gà ${+a.ga||0} · vịt ${+a.vit||0} · trứng ${(+eg.ga||0)+(+eg.vit||0)} · lợn con ${+eg.lon||0}</small></span><span style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${dogs?im('cho')+' '+dogs+' chó':'không có chó'}${why?`<small>${why}</small>`:''}</span></button>`}).join(''):'<div class="muted">Chưa có nhà nào để vào.</div>'}<div class="actions"><button class="btn l" data-close>Thôi, về nhà</button></div>`);
+  $('md').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>openStealItem(list.find(x=>x.r.id===b.dataset.tg).r))}
+function openStealItem(r){const s=r.sum,a=s.a||{},eg=s.eg||{},have={ga:+a.ga||0,vit:+a.vit||0,tga:+eg.ga||0,tvit:+eg.vit||0,lonc:+eg.lon||0};
+  modal(`<h3>${im('trom')}Lẻn vào nhà ${esc(r.name)}</h3><p class="muted" style="margin-top:-6px">Chọn món muốn lấy. Sau đó em phải trả lời đúng câu hỏi "trèo rào" – sai là trượt chân ngã, mất lượt!</p><div class="grid3">${Object.entries(ITEMS).map(([k,it])=>`<button class="pick" data-it="${k}" ${have[k]?'':'disabled style="opacity:.5"'}>${im(it.img,'')}${it.n}<small>lấy ${it.q>1?'tối đa '+it.q+' quả':'1 con'} · nhà có ${have[k]}</small></button>`).join('')}</div><div class="actions"><button class="btn l" id="stBack">← Chọn nhà khác</button></div>`);
+  $('stBack').onclick=openSteal;$('md').querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>openStealQuiz(r,b.dataset.it))}
+function randQ(){const c=CHAPTERS[Math.floor(Math.random()*CHAPTERS.length)],ex=buildExam(c.id,1+Math.floor(Math.random()*5));return ex.part1[Math.floor(Math.random()*ex.part1.length)]}
+function openStealQuiz(r,item){const q=randQ();
+  modal(`<h3>${im('bunhin')}Câu hỏi trèo rào</h3><p class="muted" style="margin-top:-6px">Trả lời đúng để trèo qua hàng rào nhà ${esc(r.name)}. Chỉ được chọn 1 lần!</p><span class="topic">${esc(q.topic)}</span><div class="qt" style="margin-bottom:10px">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="op" data-sq="${i}"><span class="L">${L[i]}</span><span>${o}</span></button>`).join('')}</div><div id="sqRes"></div>`,true);
+  $('md').querySelectorAll('[data-sq]').forEach(b=>b.onclick=async()=>{$('md').querySelectorAll('[data-sq]').forEach(x=>x.disabled=true);const ok=+b.dataset.sq===effAns(q);b.classList.add(ok?'good':'wrong');
+    if(!ok){useSteal();save();renderVillage();$('sqRes').innerHTML=`<div class="status wrong">${im('sai')} Trượt chân ngã khỏi hàng rào! Đáp án đúng là ${L[effAns(q)]}. Em mất 1 lượt đi trộm.</div><div class="hbox">${q.sol}</div><div class="actions"><button class="btn l" data-close>Về nhà</button></div>`;bindClose();return}
+    $('sqRes').innerHTML=`<div class="status good">${im('dung')} Trèo qua rào rồi! Đang lẻn vào…</div>`;
+    let j;try{j=await postJ({action:'steal',uid:S.uid,pinHash:S.pinHash,target:r.id,item})}catch(e){j={ok:false,error:'Không kết nối được máy chủ, em thử lại sau nhé.'}}
+    if(!j||!j.ok){$('sqRes').innerHTML=`<div class="status wrong">${esc((j&&j.error)||'Có lỗi')}</div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`;bindClose();return}
+    useSteal();const it=ITEMS[item];let txt,img;
+    if(j.res==='ok'){const n=+j.qty||0;if(item==='ga'||item==='vit')S.animals[item]=(S.animals[item]||0)+n;else{const k={tga:'ga',tvit:'vit',lonc:'lon'}[item];S.eggs[k]=(S.eggs[k]||0)+n}txt=`Trót lọt! Em mang về ${n} ${it.u} từ nhà ${r.name}. Bạn ấy sẽ biết tên em đấy!`;img=it.img}
+    else if(j.res==='caught'){S.coins=Math.max(0,S.coins-FINE);txt=`Gâu gâu! Chó nhà ${r.name} cắn em. Em mất ${FINE} xu đền cho bạn ấy và lên bảng truy nã hôm nay!`;img='cho'}
+    else{txt=`Chuồng nhà ${r.name} trống trơn, em ra về tay không.`;img='sai'}
+    THEFTS.push({id:+j.id||0,day:today(),at:'',thief:S.uid,thiefName:S.profile.name,target:r.id,targetName:r.name,item,qty:+j.qty||0,res:j.res});
+    save();renderAll();modal(`<h3>${im(img)}${j.res==='ok'?'Trộm thành công!':j.res==='caught'?'Bị chó cắn!':'Về tay không'}</h3><p style="font-size:18px;font-weight:700">${esc(txt)}</p><div class="actions"><button class="btn" data-close>Về nhà</button></div>`)})}
+
+// ---------- GV: cấp bậc, lì xì, trộm
+let VQ=null,vqBusy=false,vqT=0;
+async function loadVQ(auto){if(!SHEET||!isGV()||vqBusy)return;if(auto&&Date.now()-vqT<50000)return;vqBusy=true;try{VQ=await api('listVQ');vqT=Date.now()}catch(e){if(!auto)toast(e.message,'canhbao')}vqBusy=false;renderVQ(gvRows())}
+function renderVQ(rows){if(!$('vqKpi')||!isGV())return;const t=today(),c=CFGS,evT=THEFTS.filter(e=>e.day===t),list=(VQ&&VQ.list)||[],pend=list.filter(v=>!/^Đã trao/.test(v.status||'')),lvN=[0,0,0,0];rows.forEach(r=>lvN[r.lv||0]++);
+  const k=[['c3','li-xi','Quỹ lì xì tuần này',fmtN(c.spent)+'đ','đã phát / '+fmtN(c.ngansach)+'đ'],['c2','qua','Phiếu chưa trao',VQ?pend.length:'–',VQ?fmtN(pend.reduce((a,v)=>a+(+v.val||0),0))+'đ cần trao':'bấm "Tải lại phiếu lì xì"'],['c5','vong-quay','Lượt quay tuần này',VQ?VQ.spins:'–','cả lớp'],['c4','trom','Vụ trộm hôm nay',evT.length,evT.filter(e=>e.res==='caught').length+' lần bị chó cắn'],['c1','vuongmien','Địa chủ · Phú nông',lvN[3]+' · '+lvN[2],'Trung nông '+lvN[1]+' · Bần nông '+lvN[0]]];
+  $('vqKpi').innerHTML=k.map(x=>`<div class="st kp ${x[0]}"><b>${esc(x[3])}</b><span>${im(x[1])}${x[2]}</span><small>${esc(x[4])}</small></div>`).join('');
+  $('vqList').innerHTML=!SHEET?'<div class="muted">Cần kết nối Google Sheet.</div>':!VQ?'<div class="muted">Bấm "Tải lại phiếu lì xì" để xem danh sách (cần mật khẩu giáo viên).</div>':list.length?`<div class="tblw" style="max-height:480px"><table class="tbl"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Mệnh giá</th><th>Mã</th><th></th></tr></thead><tbody>${list.map(v=>`<tr><td>${esc(vnDate(v.day||'').slice(0,5))}</td><td><b>${esc(v.name)}</b><br><small class="muted">Lớp ${esc(v.cls)}</small></td><td class="n"><b>${fmtN(v.val)}đ</b></td><td><b>${esc(v.code)}</b></td><td>${/^Đã trao/.test(v.status||'')?`<span class="tag2 g">${esc(v.status)}</span>`:`<div class="act"><button data-give="${esc(v.row)}" data-code="${esc(v.code)}">Đã trao</button></div>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Chưa em nào trúng lì xì.</div>';
+  $('vqList').querySelectorAll('[data-give]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await gvAct('giveVQ',{row:+b.dataset.give,code:b.dataset.code},'Đã ghi nhận trao phiếu '+b.dataset.code)){vqT=0;loadVQ()}});
+  const cfK=JSON.stringify([c.trom,c.ngansach,c.p5,c.p10,c.p20]);if($('vqCfg').dataset.v!==cfK){$('vqCfg').dataset.v=cfK;
+    $('vqCfg').innerHTML=`<form id="cfgF"><label style="display:flex;gap:10px;align-items:center;font-weight:700;margin:0"><input type="checkbox" id="cfTrom" ${+c.trom?'checked':''} style="width:24px;height:24px;margin:0;min-height:0">Cho phép học sinh đi trộm</label><label>Quỹ lì xì mỗi tuần (đồng)<input id="cfBud" type="number" min="0" step="5000" value="${+c.ngansach}"></label><div class="grid3"><label>Tỉ lệ 5.000đ (%)<input id="cfP5" type="number" min="0" max="50" step="0.1" value="${+c.p5}"></label><label>Tỉ lệ 10.000đ (%)<input id="cfP10" type="number" min="0" max="50" step="0.1" value="${+c.p10}"></label><label>Tỉ lệ 20.000đ (%)<input id="cfP20" type="number" min="0" max="50" step="0.1" value="${+c.p20}"></label></div><p class="muted" style="font-size:13px">Tuần tính từ thứ Hai. Hết quỹ thì ô lì xì tự đổi thành 100 xu. Mỗi em tối đa 1 phiếu/tuần.</p><div class="actions" style="margin:6px 0 0"><button class="btn" type="submit">Lưu cài đặt</button></div></form>`;
+    $('cfgF').onsubmit=async e=>{e.preventDefault();await gvAct('setCfg',{cfg:{trom:$('cfTrom').checked?1:0,ngansach:+$('cfBud').value||0,p5:+$('cfP5').value||0,p10:+$('cfP10').value||0,p20:+$('cfP20').value||0}},'Đã lưu cài đặt vòng quay & trộm')}}
+  const ev=THEFTS.slice().sort((a,b)=>b.id-a.id);$('vqTrom').innerHTML=ev.length?ev.slice(0,150).map(e=>evLine(e,true)).join(''):'<div class="muted">7 ngày qua chưa có vụ trộm nào.</div>';
+  $('vqLv').innerHTML=`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${[3,2,1,0].map(i=>{const rs=rows.filter(r=>(r.lv||0)===i).sort((a,b)=>(b.sum&&+b.sum.tv||0)-(a.sum&&+a.sum.tv||0));return`<div><h4 style="margin:0 0 6px">${lvBadge(i)} <span class="muted">(${rs.length})</span></h4>${i===0?`<div class="muted" style="font-size:14px">${rs.length} em</div>`:rs.map(r=>`<div style="font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc(r.name)}</b> <span class="muted">· ${fmtN(r.sum&&r.sum.tv)} xu</span></div>`).join('')||'<div class="muted" style="font-size:14px">Chưa có ai</div>'}</div>`}).join('')}</div>`}
+$('vqReload').onclick=()=>{vqT=0;loadVQ(false)};
+
+function renderAll(){checkLevel();renderHead();renderGV();renderHistory();renderWB();renderGifts();renderLevel();renderFarm();renderTractor();renderAnimals();renderPond();renderBarn();renderWheel();renderVillage();renderAdvice();renderExamAll();renderBoard()}
 $('wrongBook').onclick=e=>{const b=e.target.closest('[data-wb]');if(b)openReview(b.dataset.wb)};
 $('openShop').onclick=openShop;$('editProfile').onclick=openProfile;$('pvBack').onclick=()=>{S.gvPreview=false;save();renderAll();window.scrollTo({top:0})};
 $('goStudy').onclick=()=>$('lam-de').scrollIntoView({behavior:'smooth'});
