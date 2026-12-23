@@ -10,9 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#174f2c">
-<link rel="icon" type="image/webp" href="img/nha.webp">
-<meta name="theme-color" content="#174f2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e2,#0d1710);--card:light-dark(#fffdf6,#15231a);--ink:light-dark(#1d2a1f,#eef4ec);--mut:light-dark(#5b6a5d,#a7b8aa);--line:light-dark(#ecdfc0,#2a3d30);--g1:#174f2c;--g2:#2c8547;--acc:#e8711a;--gold:#f4b515;--red:light-dark(#c2361c,#ff7a5c);--ok:light-dark(#1f8a43,#5fd38a);--soft:light-dark(#f3ecd8,#1b2c21)}
@@ -159,6 +157,10 @@ main{padding:22px 0 40px}main section{margin-top:22px;scroll-margin-top:70px}
 .feedx{display:grid;gap:6px}.fx{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;font-size:15px;font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}.fx:last-child{border-bottom:0}.fx img{width:32px;height:32px;object-fit:contain}.fx small{display:block;color:var(--mut);font-size:12px}
 .wanted{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wanted span{display:inline-flex;gap:4px;align-items:center;font-weight:800;font-size:14px;border:2px solid #d9483b;color:#c0392b;border-radius:10px;padding:2px 8px;background:light-dark(#fff1ec,#2c1612)}.wanted img{width:20px}
 #vqCfg label{display:block;font-weight:700;font-size:14px;margin-top:10px}#vqCfg input[type=number]{width:100%;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}
+.qimg{display:block;max-width:min(100%,560px);height:auto;margin:8px 0;border-radius:10px;background:#fff;border:1px solid var(--line)}.op .qimg,.stm .qimg{max-width:min(100%,260px);margin:4px 0}
+.qtab{border-collapse:collapse;margin:8px 0;font-size:15px;max-width:100%;display:block;overflow-x:auto}.qtab td,.qtab th{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.ch.xs{grid-column:1/-1;background:linear-gradient(90deg,rgba(255,228,138,.25),rgba(255,255,255,.08));border-color:#ffe48a}.ch.xs b{font-size:20px}.ch.xs.on{background:#fff}
+.xprev h4{margin:14px 0 6px}.xprev .gq{padding:10px}
 .tgt{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;margin-top:6px;font:inherit;color:inherit}.tgt:disabled{opacity:.5}.tgt b{font-size:16px}.tgt small{display:block;color:var(--mut);font-weight:600;font-size:13px}
 .advice{border:3px solid #f2a53a;background:light-dark(#fff7e6,#241c10);border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
 .advice h2{font-size:clamp(26px,3.5vw,34px);color:var(--red);font-weight:800;margin-bottom:10px}
@@ -386,7 +388,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;b
     <p>Xem từng đề đúng như học sinh thấy, kèm đáp án và lời giải. Bấm <b>Sửa</b> để chỉnh câu hỏi, phương án, đáp án; thay đổi đến máy học sinh ở lần tải trang sau. <span id="gvEdN"></span></p>
     <div class="chs" id="gvChs"></div>
     <div class="exs" id="gvExs"></div>
+    <div class="row" style="margin-top:14px"><button class="btn o" id="gvUp"><img class="ic" src="img/vietbai.webp" alt="">Tải đề từ file Word</button><a class="btn l" href="mau-de-thi.docx" download style="text-decoration:none;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)"><img class="ic" src="img/sach.webp" alt="">Tải file Word mẫu</a></div>
   </div>
+  <div id="gvXbar" style="margin-top:14px"></div>
   <div class="tabs" id="gvTabs"></div>
   <div id="gvQs"></div>
 </section>
@@ -466,8 +470,8 @@ function gain(n){S.points+=n;S.dayPts=S.dayPts||{};const t=today();S.dayPts[t]=(
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave();if(typeof cloudBackup==='function')cloudBackup()}
 
 function emptyEx(){return{answers:{part1:{},part2:{},part3:{}},checked:{part1:false,part2:false,part3:false},lockedCorrect:{part1:{},part2:{},part3:{}},bookmarks:{},firstAttempt:{part1:null,part2:null,part3:null},latestAttempt:{part1:null,part2:null,part3:null},timeSpent:{part1:0,part2:0,part3:0},hintsOpen:{}}}
-const exId=()=>S.cur.ch+'_de'+S.cur.ex;
-const getExam=()=>buildExam(S.cur.ch,S.cur.ex);
+const exId=()=>isX(S.cur.ch)?String(S.cur.ex):S.cur.ch+'_de'+S.cur.ex;
+const getExam=()=>{if(isX(S.cur.ch)){const e=xExam(S.cur.ex);if(e)return e;if(!xReady)return xStub(String(S.cur.ex));fixCur();if(isX(S.cur.ch))return xExam(S.cur.ex)||xStub(String(S.cur.ex))}return buildExam(S.cur.ch,S.cur.ex)};
 function est(id=exId()){if(!S.exams[id])S.exams[id]=emptyEx();return S.exams[id]}
 const effAns=q=>S.teacherOverrides[q.id]!==undefined?S.teacherOverrides[q.id]:q.ans;
 const norm=s=>String(s||'').trim().replace(/\s+/g,'').replace(/,/g,'.');
@@ -505,10 +509,10 @@ function renderHistory(){const ds=Object.keys(S.days).sort();if(!ds.length){$('h
   $('history').innerHTML=ds.slice(-6).reverse().map(d=>{const n=ds.indexOf(d)+1,x=S.days[d];return`<div class="pill">${d===today()?'Hôm nay':vnDate(d)} · Ngày ${n}: đúng ${x.correct}/${x.total}</div>`}).join('')}
 
 // ---------- wrong book
-function findUnit(key){const m=key.match(/^(ch\d)_de(\d)_(p\d)_(\d+)(?:_([a-d]))?$/);if(!m)return null;const ex=buildExam(m[1],+m[2]);const part='part'+m[3][1];const q=ex[part].find(x=>x.id===`${m[1]}_de${m[2]}_${m[3]}_${m[4]}`);if(!q)return null;return{ex,part,q,s:m[5]?q.stmts.find(z=>z.id===m[5]):null}}
+function findUnit(key){const m=String(key).match(/^(.+)_(p\d)_(\d+)(?:_([a-d]))?$/);if(!m)return null;const ex=examById(m[1]);if(!ex)return null;const part='part'+m[2][1];const q=(ex[part]||[]).find(x=>x.id===`${m[1]}_${m[2]}_${m[3]}`);if(!q)return null;return{ex,part,q,s:m[4]?q.stmts.find(z=>z.id===m[4]):null}}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
-function dueWB(){return Object.entries(S.wrongBook).filter(([k,v])=>v.last!==today())}
-function renderWB(){const all=Object.entries(S.wrongBook);$('wbCount').textContent=all.length;
+function dueWB(){return Object.entries(S.wrongBook).filter(([k,v])=>v.last!==today()&&findUnit(k))}
+function renderWB(){const all=Object.entries(S.wrongBook).filter(([k])=>findUnit(k));$('wbCount').textContent=all.length;
   if(!all.length){$('wrongBook').innerHTML='<div class="muted">Sổ trống – tuyệt vời! Câu nào làm sai sẽ được ghi vào đây để ôn lại.</div>';return}
   $('wrongBook').innerHTML=all.slice(0,5).map(([k,v])=>{const u=findUnit(k);if(!u)return'';const t=plain(u.s?u.s.text:u.q.q);const done=v.last===today();
     return`<button class="wb ${done?'done':''}" data-wb="${esc(k)}"><span class="t">${esc(t)}</span><span class="m">${done?'Mai ôn tiếp':'Sai '+v.miss+' lần'}</span></button>`}).join('')+(all.length>5?`<div class="muted" style="margin-top:8px;font-size:14px">… và ${all.length-5} câu nữa</div>`:'')}
@@ -599,15 +603,18 @@ function renderAdvice(){const tips=[],t=today(),due=dueWB().length,empty=S.plots
   if(spinsLeft()&&SHEET)tips.unshift(`Em đang có ${spinsLeft()} lượt quay may mắn – kéo xuống mục "Vòng quay may mắn" để quay nhé!`);
   if(!S.profile.name)tips.unshift('Em bấm "Hồ sơ" ở trên để nhập họ tên, lớp và tổ trước khi thi đua nhé.');
   $('advice').innerHTML=tips.slice(0,3).map((x,i)=>`<li><i>${i+1}</i><span>${esc(x)}</span></li>`).join('')}
-function nextTask(){for(const c of CHAPTERS)for(let n=1;n<=5;n++){const s=S.exams[c.id+'_de'+n];for(const p of['part1','part2','part3'])if(!s||!s.checked[p]&&!s.firstAttempt[p])return`${P[p].n} – ${c.code} Đề ${n}`}return''}
+function nextTask(){for(const set of XSETS())for(const e of set.exams){const s=S.exams[e.id];for(const p of['part1','part2','part3'])if(!s||!s.checked[p]&&!s.firstAttempt[p])return`${P[p].n} – ${set.name} ${e.name}`}for(const c of CHAPTERS)for(let n=1;n<=5;n++){const s=S.exams[c.id+'_de'+n];for(const p of['part1','part2','part3'])if(!s||!s.checked[p]&&!s.firstAttempt[p])return`${P[p].n} – ${c.code} Đề ${n}`}return''}
 
 // ---------- exam picker
 function examDone(id){const s=S.exams[id];return s&&['part1','part2','part3'].every(p=>s.firstAttempt[p])}
-function stars(id){const s=S.exams[id];if(!examDone(id))return'';const ex=buildExam(id.split('_')[0],+id.slice(-1));let c=0,t=0;['part1','part2','part3'].forEach(p=>{const x=stats(p,ex);c+=x.correct;t+=x.total});const sc=c/t*10;return sc>=9?'★★★':sc>=7.5?'★★☆':sc>=5?'★☆☆':'☆☆☆'}
-function renderPicker(){$('chapters').innerHTML=CHAPTERS.map(c=>{const d=[1,2,3,4,5].filter(n=>examDone(c.id+'_de'+n)).length;return`<button class="ch ${c.id===S.cur.ch?'on':''}" data-ch="${c.id}"><em>${d}/5 đề</em><small>${c.code}</small><b>${c.shortTitle}</b></button>`}).join('');
-  $('examsPick').innerHTML=[1,2,3,4,5].map(n=>{const id=S.cur.ch+'_de'+n,s=S.exams[id];const st=stars(id);return`<button class="ex ${n===S.cur.ex?'on':''}" data-ex="${n}">Đề số ${n}<small>${st||(s&&Object.values(s.answers).some(o=>Object.keys(o).length)?'Đang làm':'Chưa làm')}</small></button>`}).join('');
-  $('chapters').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.cur.ch=b.dataset.ch;S.cur.ex=1;S.cur.part='part1';save();renderExamAll()});
+function stars(id){const s=S.exams[id];if(!examDone(id))return'';const ex=examById(id);if(!ex||ex.loading)return'';let c=0,t=0;['part1','part2','part3'].forEach(p=>{const x=stats(p,ex);c+=x.correct;t+=x.total});const sc=c/t*10;return sc>=9?'★★★':sc>=7.5?'★★☆':sc>=5?'★☆☆':'☆☆☆'}
+function renderPicker(){const xs=XSETS();
+  $('chapters').innerHTML=xs.map(s=>{const d=s.exams.filter(e=>examDone(e.id)).length;return`<button class="ch xs ${s.id===S.cur.ch?'on':''}" data-ch="${s.id}"><em>${d}/${s.exams.length} đề</em><small>${im('cup')} Bộ đề tổng hợp</small><b>${esc(s.name)}</b></button>`}).join('')+CHAPTERS.map(c=>{const d=[1,2,3,4,5].filter(n=>examDone(c.id+'_de'+n)).length;return`<button class="ch ${c.id===S.cur.ch?'on':''}" data-ch="${c.id}"><em>${d}/5 đề</em><small>${c.code}</small><b>${c.shortTitle}</b></button>`}).join('');
+  if(isX(S.cur.ch)){const set=xs.find(x=>x.id===S.cur.ch);$('examsPick').innerHTML=(set?set.exams:[]).map((e,i)=>{const s=S.exams[e.id],st=stars(e.id);return`<button class="ex ${e.id===String(S.cur.ex)?'on':''}" data-xex="${esc(e.id)}" title="${esc(e.name)}">Đề ${i+1}<small>${st||(s&&Object.values(s.answers).some(o=>Object.keys(o).length)?'Đang làm':'Chưa làm')}</small></button>`}).join('')||`<div class="muted" style="grid-column:1/-1;color:#fff">Đang tải danh sách đề…</div>`}
+  else $('examsPick').innerHTML=[1,2,3,4,5].map(n=>{const id=S.cur.ch+'_de'+n,s=S.exams[id];const st=stars(id);return`<button class="ex ${n===S.cur.ex?'on':''}" data-ex="${n}">Đề số ${n}<small>${st||(s&&Object.values(s.answers).some(o=>Object.keys(o).length)?'Đang làm':'Chưa làm')}</small></button>`}).join('');
+  $('chapters').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const ch=b.dataset.ch;S.cur.ch=ch;if(isX(ch)){const set=xs.find(x=>x.id===ch);S.cur.ex=set&&set.exams[0]?set.exams[0].id:''}else S.cur.ex=1;S.cur.part='part1';save();renderExamAll()});
   $('examsPick').querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{S.cur.ex=+b.dataset.ex;S.cur.part='part1';save();renderExamAll()});
+  $('examsPick').querySelectorAll('[data-xex]').forEach(b=>b.onclick=()=>{S.cur.ex=b.dataset.xex;S.cur.part='part1';save();renderExamAll()});
   const ex=getExam();let a=0,t=0;['part1','part2','part3'].forEach(p=>{const x=stats(p,ex);a+=x.answered;t+=x.total});const pc=Math.round(a/t*100);
   $('topicLabel').textContent=ex.topic;$('pBar').style.width=pc+'%';$('pText').textContent=`Đã làm ${a}/${t} (${pc}%)`}
 function renderTabs(){const ex=getExam(),st=est();const T=[['part1','Phần I',ex.part1.length+' câu'],['part2','Phần II',ex.part2.length+' câu'],['part3','Phần III',ex.part3.length+' câu'],['summary','Tổng kết','']];
@@ -622,7 +629,7 @@ function helpHtml(id,q,sol){const st=est();const o=n=>!!st.hintsOpen[id+'_'+n];
 function head(q,i){const st=est();const b=!!st.bookmarks[q.id];return`<div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div><button class="bm ${b?'on':''}" data-bm="${q.id}" title="Đánh dấu câu khó" aria-label="Đánh dấu câu khó">${b?'★':'☆'}</button></div><span class="topic">${esc(q.topic)}</span>`}
 function statusOf(v,ok){return v?ok?['good','✓ Chính xác!']:['wrong','✗ Chưa chính xác. Em xem gợi ý và thử lại nhé!']:['miss','⚠ Em chưa trả lời câu này']}
 
-function renderPart(){const ex=getExam(),st=est(),part=S.cur.part,chk=st.checked[part];let html='';
+function renderPart(){const ex=getExam(),st=est(),part=S.cur.part,chk=st.checked[part];let html='';if(ex.loading){$('partBox').innerHTML=`<div class="panel"><p style="margin:0;font-weight:700">${im('dongho')} Đang tải đề từ Google Sheet… Nếu chờ lâu, em kiểm tra mạng rồi tải lại trang nhé.</p></div>`;return}
   const list=ex[part].map((q,i)=>({q,i})).filter(x=>!showBm||st.bookmarks[x.q.id]);
   html+=`<div class="panel" style="background:linear-gradient(135deg,light-dark(#fff8e3,#221d10),var(--card))"><h3 style="font-size:22px;font-weight:800">${P[part].full}</h3><div class="muted" style="margin-top:6px">${part==='part1'?'Chọn một đáp án đúng A, B, C hoặc D cho mỗi câu.':part==='part2'?'Ở mỗi ý a), b), c), d) chọn Đúng hoặc Sai. Mỗi ý được chấm riêng.':'Nhập đáp số vào ô (dùng dấu phẩy cho số thập phân, VD: 6,6). Câu sắp xếp ghi dãy số liền nhau.'} Đúng lần đầu: <b>+${P[part].pt} điểm, +${P[part].xu} xu</b> mỗi ${part==='part2'?'ý':'câu'}.</div></div>`;
   if(chk)html+=statsPanel(part);
@@ -632,7 +639,7 @@ function renderPart(){const ex=getExam(),st=est(),part=S.cur.part,chk=st.checked
       html+=`<div class="cauhoi ${show?(v==null?'miss':ok?'ok':'bad'):''}" id="cau-${q.id}">${head(q,i)}<div class="opts">${q.opts.map((o,j)=>{let c=v===j?'sel':'';if(show&&v===j)c=ok?'good':'wrong';return`<button class="op ${c}" data-p1="${q.id}" data-v="${j}" ${lk||chk?'disabled':''}><span class="L">${L[j]}</span><span>${o}</span></button>`}).join('')}</div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</div>`}
     if(part==='part2'){let bad=false;const rows=q.stmts.map(s=>{const k=q.id+'_'+s.id,v=st.answers.part2[k],lk=!!st.lockedCorrect.part2[k],ok=v!=null&&v===s.ans,show=chk||lk;if(show&&!ok)bad=true;const cls=show?(v==null?'miss':ok?'good':'wrong'):'';
         return`<div class="stm ${cls}"><div><b>${s.id})</b> ${s.text}${show?`<div class="status ${cls}">${statusOf(v!=null,ok)[1]}</div>`:''}</div><div class="tf"><button class="${v===true?'sel':''}" data-p2="${k}" data-v="1" ${lk||chk?'disabled':''}>Đúng</button><button class="${v===false?'sel':''}" data-p2="${k}" data-v="0" ${lk||chk?'disabled':''}>Sai</button></div></div>`}).join('');
-      const sol=q.stmts.map(s=>`<div><b>${s.id}) ${s.ans?'Đúng':'Sai'}:</b> ${s.exp}</div>`).join('');
+      const sol=q.stmts.map(s=>`<div><b>${s.id}) ${s.ans?'Đúng':'Sai'}:</b> ${s.exp}</div>`).join('')+(q.sol?`<div style="margin-top:6px">${q.sol}</div>`:'');
       html+=`<div class="cauhoi" id="cau-${q.id}">${head(q,i)}${rows}${chk&&bad?helpHtml(q.id,q,sol):''}</div>`}
     if(part==='part3'){const v=st.answers.part3[q.id]||'',lk=!!st.lockedCorrect.part3[q.id],ok=checkShort(v,q.ans,q.tol),show=chk||lk;const[sc,stx]=statusOf(!!v.trim(),ok);
       html+=`<div class="cauhoi ${show?(!v.trim()?'miss':ok?'ok':'bad'):''}" id="cau-${q.id}">${head(q,i)}<div class="sa"><input data-p3="${q.id}" value="${esc(v)}" placeholder="Nhập đáp số" inputmode="decimal" ${lk||chk?'disabled':''} aria-label="Đáp số câu ${i+1}"></div>${show?`<div class="status ${sc}">${stx}</div>`:''}${chk&&!ok?helpHtml(q.id,q,q.sol):''}</div>`}});
@@ -746,7 +753,7 @@ function renderBoard(){const t=today(),me=myId();
   const tm={};list.forEach(r=>{const k=(r.cls?r.cls+' · ':'')+'Tổ '+(r.team||'?');(tm[k]=tm[k]||{p:0,n:0});tm[k].p+=val(r);tm[k].n++});
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),mx=Math.max(1,...te.map(x=>x[1].p));
   $('teams').innerHTML=te.length?te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm${bView==='day'?' hôm nay':''}</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join(''):'<div class="muted">Chưa có tổ nào ghi điểm.</div>'}
-async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];THEFTS=Array.isArray(j.thefts)?j.thefts:[];CFGS=Object.assign({},CFG_DEF,j.cfg||{});applyThefts();if(isGV()&&GVPASS)loadVQ(true);if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
+async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];THEFTS=Array.isArray(j.thefts)?j.thefts:[];if(Array.isArray(j.xm))syncX(j.xm);CFGS=Object.assign({},CFG_DEF,j.cfg||{});applyThefts();if(isGV()&&GVPASS)loadVQ(true);if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
 function cloudSave(){if(!SHEET&&!(DB&&UID))return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
   try{if(SHEET){if(js!==lastPush&&!isGV()&&S.profile.name){await fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({uid:S.uid,...row})});lastPush=js;setTimeout(sheetLoad,3000)}}
     else{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}}catch(e){}pushing=false},2500)}
@@ -897,21 +904,25 @@ function gvCopyTable(){const rows=gvRows().filter(r=>!gvCls||r.cls===gvCls).sort
 function gvCur(){S.gvCur=S.gvCur||{ch:'ch1',ex:1,part:'part1'};return S.gvCur}
 function curRaw(key,chId,n,part){const ch=CHAPTERS.find(c=>c.id===chId);if(part!=='part3'){const pool=part==='part1'?ch.part1Pool:ch.part2Pool;const it=pool.find(x=>x.key===key);if(it)return{item:it,pool:true}}
   const gen=part==='part1'?ch.part1Dynamic(n):ch.part3Builder(n);const it=gen.find(x=>x.key===key);return it?{item:ovItem(it),pool:false}:null}
-function renderGVBank(){const c=gvCur(),ex=buildExam(c.ch,c.ex);const nEd=Object.keys(OVR).length;
+function renderGVBank(){const c=gvCur();if(isX(c.ch)&&!XDATA[c.ex])fixCur();const X=isX(c.ch),ex=(X?xExam(c.ex):buildExam(c.ch,c.ex))||buildExam('ch1',1),xs=XSETS();const nEd=Object.keys(OVR).length;
   $('gvEdN').innerHTML=nEd?`<b style="color:#ffe48a">Đã sửa ${nEd} câu.</b>`:'';
-  $('gvChs').innerHTML=CHAPTERS.map(x=>{const n=Object.keys(OVR).filter(k=>k.startsWith(x.id.replace('ch','c')+'_')).length;return`<button class="ch ${x.id===c.ch?'on':''}" data-gch="${x.id}">${n?`<em>sửa ${n}</em>`:''}<small>${x.code}</small><b>${x.shortTitle}</b></button>`}).join('');
-  $('gvExs').innerHTML=[1,2,3,4,5].map(n=>`<button class="ex ${n===c.ex?'on':''}" data-gex="${n}">Đề số ${n}<small>12 · 4 · 4 câu</small></button>`).join('');
-  $('gvTabs').innerHTML=[['part1','Phần I','12 câu'],['part2','Phần II','4 câu'],['part3','Phần III','4 câu']].map(t=>`<button class="tab ${c.part===t[0]?'on':''}" data-gtab="${t[0]}">${t[1]}<em>${t[2]}</em></button>`).join('');
-  $('gvChs').querySelectorAll('[data-gch]').forEach(b=>b.onclick=()=>{c.ch=b.dataset.gch;c.ex=1;save();renderGVBank()});
+  $('gvChs').innerHTML=xs.map(x=>`<button class="ch xs ${x.id===c.ch?'on':''}" data-gch="${x.id}"><em>${x.exams.length} đề</em><small>${im('cup')} Bộ đề tải từ Word</small><b>${esc(x.name)}</b></button>`).join('')+CHAPTERS.map(x=>{const n=Object.keys(OVR).filter(k=>k.startsWith(x.id.replace('ch','c')+'_')).length;return`<button class="ch ${x.id===c.ch?'on':''}" data-gch="${x.id}">${n?`<em>sửa ${n}</em>`:''}<small>${x.code}</small><b>${x.shortTitle}</b></button>`}).join('');
+  $('gvExs').innerHTML=X?((xs.find(x=>x.id===c.ch)||{exams:[]}).exams.map((e,i)=>{const d=XDATA[e.id]||{};return`<button class="ex ${e.id===c.ex?'on':''}" data-gxex="${esc(e.id)}" title="${esc(e.name)}">Đề ${i+1}<small>${(d.part1||[]).length} · ${(d.part2||[]).length} · ${(d.part3||[]).length} câu</small></button>`}).join('')):[1,2,3,4,5].map(n=>`<button class="ex ${n===c.ex?'on':''}" data-gex="${n}">Đề số ${n}<small>12 · 4 · 4 câu</small></button>`).join('');
+  $('gvTabs').innerHTML=[['part1','Phần I',ex.part1.length+' câu'],['part2','Phần II',ex.part2.length+' câu'],['part3','Phần III',ex.part3.length+' câu']].map(t=>`<button class="tab ${c.part===t[0]?'on':''}" data-gtab="${t[0]}">${t[1]}<em>${t[2]}</em></button>`).join('');
+  $('gvChs').querySelectorAll('[data-gch]').forEach(b=>b.onclick=()=>{c.ch=b.dataset.gch;if(isX(c.ch)){const st=xs.find(x=>x.id===c.ch);c.ex=st&&st.exams[0]?st.exams[0].id:''}else c.ex=1;c.part='part1';save();renderGVBank()});
+  $('gvExs').querySelectorAll('[data-gxex]').forEach(b=>b.onclick=()=>{c.ex=b.dataset.gxex;save();renderGVBank()});
   $('gvExs').querySelectorAll('[data-gex]').forEach(b=>b.onclick=()=>{c.ex=+b.dataset.gex;save();renderGVBank()});
   $('gvTabs').querySelectorAll('[data-gtab]').forEach(b=>b.onclick=()=>{c.part=b.dataset.gtab;save();renderGVBank()});
-  const items=ex[c.part];
-  $('gvQs').innerHTML=items.map((q,i)=>{const ed=!!OVR[q.key];const shared=c.part!=='part3'&&!/_dyn/.test(q.key);
+  const items=ex[c.part]||[];
+  const xd=X?XDATA[c.ex]:null;$('gvXbar').innerHTML=xd?`<div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b style="flex:1 1 240px">${esc(xd.name)} <span class="tag2">${esc(xd.set)}</span></b><span class="muted" style="font-size:14px">Muốn sửa câu: sửa trong file Word rồi tải lại, chọn "Thay thế".</span><button class="hb" id="xRen" style="margin:0">${im('vietbai')}Đổi tên / thứ tự</button><button class="hb" id="xDel" style="margin:0;color:var(--red)">${im('sai')}Xoá đề này</button></div>`:'';
+  if($('xRen'))$('xRen').onclick=()=>{modal(`<h3>${im('vietbai')}Đổi tên đề</h3><form id="xrf"><label>Tên đề<input id="xrN" required maxlength="80" value="${esc(xd.name)}"></label><label>Bộ đề<input id="xrS" required maxlength="60" value="${esc(xd.set)}"></label><label>Thứ tự trong bộ đề<input id="xrO" type="number" min="0" value="${+xd.ord||0}"></label><div class="actions"><button class="btn l" type="button" data-close>Huỷ</button><button class="btn" type="submit">Lưu</button></div></form>`);$('xrf').onsubmit=async e=>{e.preventDefault();const nm=$('xrN').value.trim(),st=$('xrS').value.trim(),od=+$('xrO').value||0;closeModal();if(await gvAct('metaExam',{id:xd.id,name:nm,set:st,ord:od},'Đã cập nhật tên đề')){xSig=''}}};
+  if($('xDel'))$('xDel').onclick=()=>confirmBox('Xoá đề "'+xd.name+'"?','Học sinh sẽ không thấy đề này nữa. Điểm các em đã kiếm từ đề này vẫn giữ nguyên.','Xoá đề',async()=>{if(await gvAct('delExam',{id:xd.id},'Đã xoá đề '+xd.name)){xSig=''}});
+  $('gvQs').innerHTML=items.map((q,i)=>{const ed=!X&&!!OVR[q.key];const shared=!X&&c.part!=='part3'&&!/_dyn/.test(q.key);
     let body='';
     if(c.part==='part1')body=`<div class="opts">${q.opts.map((o,j)=>`<div class="op ${j===q.ans?'good':''}"><span class="L">${L[j]}</span><span>${o}${j===q.ans?' <b style="color:var(--ok)">✓ đáp án</b>':''}</span></div>`).join('')}</div><div class="exp">${q.sol}</div>`;
     if(c.part==='part2')body=q.stmts.map(s=>`<div class="stm ${s.ans?'good':'wrong'}"><div><b>${s.id})</b> ${s.text}<div class="muted" style="font-size:14px;margin-top:4px">${s.exp}</div></div><b style="color:${s.ans?'var(--ok)':'var(--red)'}">${s.ans?'Đúng':'Sai'}</b></div>`).join('');
     if(c.part==='part3')body=`<div class="exp">Đáp án: <b>${esc(q.ans)}</b> <span class="muted">(sai số cho phép ±${esc(q.tol)})</span><br>${q.sol}</div>`;
-    return`<div class="gq ${ed?'ed':''}"><div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div></div><span class="topic">${esc(q.topic)}</span> <span class="tag2">${esc(q.key)}</span>${shared?'<span class="tag2">dùng chung nhiều đề</span>':''}${ed?'<span class="tag2 y">đã sửa</span>':''}${body}<div class="row tools"><button class="btn l" data-ged="${i}">${im('vietbai')}Sửa câu này</button>${ed?`<button class="btn l" data-grs="${esc(q.key)}">Khôi phục bản gốc</button>`:''}</div></div>`}).join('');
+    return`<div class="gq ${ed?'ed':''}"><div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div></div><span class="topic">${esc(q.topic)}</span> <span class="tag2">${esc(q.key)}</span>${shared?'<span class="tag2">dùng chung nhiều đề</span>':''}${ed?'<span class="tag2 y">đã sửa</span>':''}${body}${X?'':`<div class="row tools"><button class="btn l" data-ged="${i}">${im('vietbai')}Sửa câu này</button>${ed?`<button class="btn l" data-grs="${esc(q.key)}">Khôi phục bản gốc</button>`:''}</div>`}</div>`}).join('');
   $('gvQs').querySelectorAll('[data-ged]').forEach(b=>b.onclick=()=>openEditor(items[+b.dataset.ged]));
   $('gvQs').querySelectorAll('[data-grs]').forEach(b=>b.onclick=()=>confirmBox('Khôi phục câu '+b.dataset.grs+'?','Câu này trở lại nội dung và đáp án gốc của ngân hàng đề.','Khôi phục',async()=>{if(await gvAct('setOverride',{key:b.dataset.grs,data:null},'Đã khôi phục câu gốc')){const o={...OVR};delete o[b.dataset.grs];useOverrides(o);renderAll()}}))}
 function openEditor(q){const c=gvCur(),part=c.part,raw=curRaw(q.key,c.ch,c.ex,part);if(!raw){toast('Không tìm thấy câu gốc','canhbao');return}const it=raw.item;
@@ -934,6 +945,7 @@ function renderSetup(){$('gvSetup').innerHTML=SHEET?`<p style="margin-top:0"><sp
   :`<p style="margin-top:0"><span class="tag2 r">Chưa kết nối</span></p><p>Chưa có nơi lưu chung nên bảng điều khiển chưa thấy học sinh, và câu sửa chỉ có tác dụng trên máy này. Làm theo mục <b>"BẬT BẢNG XẾP HẠNG CHUNG"</b> trong HUONG-DAN.txt: tạo Google Sheet, dán mã google-apps-script.gs, triển khai Ứng dụng web, rồi dán đường link vào config.js.</p>`;
   if($('gvTest'))$('gvTest').onclick=()=>gvAct('check',{},'Google Sheet đã nhận đúng mật khẩu giáo viên.')}
 $('gvCls').onchange=e=>{gvCls=e.target.value;renderGV()};$('gvQ').oninput=()=>renderGV();$('gvSort').onchange=()=>renderGV();$('gvCopy').onclick=gvCopyTable;
+$('gvUp').onclick=openUpload;
 $('gvRefresh').onclick=async()=>{if(SHEET){await sheetLoad();toast('Đã làm mới dữ liệu','dongho')}else renderGV()};
 $('gvPreview').onclick=()=>{S.gvPreview=true;save();renderAll();window.scrollTo({top:0})};
 $('gvLogout').onclick=()=>confirmBox('Thoát chế độ giáo viên?','Máy này sẽ quay về màn hình chọn vai trò.','Thoát',()=>{S.profile=fresh().profile;S.gvPreview=false;GVPASS='';try{sessionStorage.removeItem('nndt_gvp')}catch(e){}save();renderAll();openProfile()});
@@ -1118,6 +1130,189 @@ function renderVQ(rows){if(!$('vqKpi')||!isGV())return;const t=today(),c=CFGS,ev
   const ev=THEFTS.slice().sort((a,b)=>b.id-a.id);$('vqTrom').innerHTML=ev.length?ev.slice(0,150).map(e=>evLine(e,true)).join(''):'<div class="muted">7 ngày qua chưa có vụ trộm nào.</div>';
   $('vqLv').innerHTML=`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">${[3,2,1,0].map(i=>{const rs=rows.filter(r=>(r.lv||0)===i).sort((a,b)=>(rowTv(b)||0)-(rowTv(a)||0));return`<div><h4 style="margin:0 0 6px">${lvBadge(i)} <span class="muted">(${rs.length})</span></h4>${i===0?`<div class="muted" style="font-size:14px">${rs.length} em</div>`:rs.map(r=>`<div style="font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc(r.name)}</b> <span class="muted">· ${fmtN(rowTv(r))} xu${r.sum&&r.sum.tv==null?' (ước tính)':''}</span></div>`).join('')||'<div class="muted" style="font-size:14px">Chưa có ai</div>'}</div>`}).join('')}</div>`}
 $('vqReload').onclick=()=>{vqT=0;loadVQ(false)};
+
+// ---------- ĐỀ TẢI TỪ WORD (bộ đề tổng hợp, VD: Thi thử HK1)
+const XKEY='nndt_xde';let XMETA=[],XDATA={},XCACHE={},xSig='',xBusy=false,xReady=false;
+const isX=ch=>/^x[0-9a-z]+$/.test(String(ch||''));
+const setId=s=>'x'+hashSeed(String(s||'').trim().toLowerCase()).toString(36);
+const metaOf=d=>({id:d.id,set:d.set||'Thi thử HK1',name:d.name||'Đề',ord:+d.ord||0,ver:String(d.ver||'')});
+const sigOf=m=>m.map(x=>x.id+':'+x.ver).sort().join('|');
+try{const c=JSON.parse(localStorage.getItem(XKEY)||'null');if(c&&c.data){XDATA=c.data;XMETA=Object.values(XDATA).map(metaOf);xSig=c.sig||sigOf(XMETA)}}catch(e){}
+function saveXCache(){try{const s=JSON.stringify({sig:xSig,data:XDATA});if(s.length<700000)localStorage.setItem(XKEY,s);else localStorage.removeItem(XKEY)}catch(e){try{localStorage.removeItem(XKEY)}catch(_){}}}
+function XSETS(){const m={};XMETA.forEach(e=>{const sid=setId(e.set);(m[sid]=m[sid]||{id:sid,name:e.set,exams:[]}).exams.push(e)});const out=Object.values(m);out.forEach(s=>s.exams.sort((a,b)=>(a.ord-b.ord)||String(a.name).localeCompare(String(b.name),'vi')));return out.sort((a,b)=>String(a.name).localeCompare(String(b.name),'vi'))}
+const DEF_HINT='Đọc kĩ đề, gạch chân dữ kiện quan trọng và loại trừ các phương án chắc chắn sai.',DEF_GUIDE='Xem lại phần kiến thức tương ứng trong SGK hoặc vở ghi rồi làm lại.';
+function xExam(id){const d=XDATA[id];if(!d)return null;if(XCACHE[id]&&XCACHE[id].v===d.ver)return XCACHE[id].e;const LL=['A','B','C','D'];
+  const e={id,chapterId:setId(d.set),chapterCode:d.set,examNum:0,name:d.name,shortTitle:d.set,topic:d.set+' – '+d.name,x:true,
+    part1:(d.part1||[]).map((q,i)=>({id:`${id}_p1_${i+1}`,key:`${id}_p1_${i+1}`,ord:[0,1,2,3],topic:q.topic||d.set,q:q.q,opts:q.opts,ans:q.ans,hint:q.hint||DEF_HINT,guide:q.guide||DEF_GUIDE,sol:`Đáp án đúng: <strong>${LL[q.ans]}. ${q.opts[q.ans]}</strong>${q.exp?'<br>Giải thích: '+q.exp:''}`})),
+    part2:(d.part2||[]).map((q,i)=>({id:`${id}_p2_${i+1}`,key:`${id}_p2_${i+1}`,topic:q.topic||d.set,q:q.q,stmts:q.stmts.map(s=>({id:s.id,text:s.text,ans:!!s.ans,exp:s.exp||''})),hint:q.hint||DEF_HINT,guide:q.guide||DEF_GUIDE,sol:q.sol||''})),
+    part3:(d.part3||[]).map((q,i)=>({id:`${id}_p3_${i+1}`,key:`${id}_p3_${i+1}`,topic:q.topic||d.set,q:q.q,ans:String(q.ans),tol:+q.tol||0,hint:q.hint||DEF_HINT,guide:q.guide||DEF_GUIDE,sol:q.sol?`Đáp số: <b>${esc(q.ans)}</b><br>${q.sol}`:`Đáp số: <b>${esc(q.ans)}</b>`}))};
+  XCACHE[id]={v:d.ver,e};return e}
+function examOf(ch,ex){return isX(ch)?xExam(ex):buildExam(ch,ex)}
+function examById(id){const m=String(id).match(/^(ch\d)_de(\d+)$/);return m?buildExam(m[1],+m[2]):xExam(id)}
+function xStub(id){return{id,chapterId:S.cur.ch,chapterCode:'',examNum:0,name:'Đang tải đề…',shortTitle:'',topic:'Đang tải đề từ Google Sheet…',x:true,loading:true,part1:[],part2:[],part3:[]}}
+function fixCur(){if(isX(S.cur.ch)&&!XDATA[S.cur.ex]){const s=XSETS().find(x=>x.id===S.cur.ch);if(s&&s.exams.length)S.cur.ex=s.exams[0].id;else S.cur={ch:'ch1',ex:1,part:'part1'}}
+  const g=S.gvCur;if(g&&isX(g.ch)&&!XDATA[g.ex]){const s=XSETS().find(x=>x.id===g.ch);if(s&&s.exams.length)g.ex=s.exams[0].id;else S.gvCur={ch:'ch1',ex:1,part:'part1'}}}
+async function syncX(meta){if(!Array.isArray(meta)||!SHEET)return;xReady=true;const sig=sigOf(meta.map(metaOf));if(sig===xSig&&meta.every(m=>XDATA[m.id])){XMETA=meta.map(metaOf);return}if(xBusy)return;xBusy=true;
+  try{if(!meta.length){XDATA={};XMETA=[];XCACHE={};xSig=sig;saveXCache();fixCur();renderAll();return}
+    const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'de=all&t='+Date.now());const j=await r.json();
+    if(j&&j.ok&&Array.isArray(j.exams)){XDATA={};j.exams.forEach(d=>{if(d&&d.id)XDATA[d.id]=d});XMETA=j.exams.map(metaOf);xSig=sigOf(XMETA);XCACHE={};saveXCache();fixCur();renderAll()}}catch(e){}finally{xBusy=false}}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.fb){const m=String(t.src).match(/lh3\.googleusercontent\.com\/d\/([\w-]+)/);if(m){t.dataset.fb=1;t.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1600'}}},true);
+
+// --- định dạng công thức hoá học tự động
+const ELEM=new Set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu'.split(' '));
+function fParse(tok){let i=0,out='',depth=0,els=0,sub=false;
+  while(i<tok.length){const c=tok[i];
+    if(c==='('||c==='['){out+=c;depth++;i++;continue}
+    if(c===')'||c===']'){if(!depth)return null;out+=c;depth--;i++;let d='';while(i<tok.length&&/\d/.test(tok[i]))d+=tok[i++];if(d){out+='<sub>'+d+'</sub>';sub=true}continue}
+    if(c==='.'||c==='·'){let j=i+1,d='';while(j<tok.length&&/\d/.test(tok[j]))d+=tok[j++];if(j<tok.length&&/[A-Z(]/.test(tok[j])&&els){out+='·'+d;i=j;continue}return null}
+    if(/[A-Z]/.test(c)){let sym=c;if(i+1<tok.length&&/[a-z]/.test(tok[i+1])&&ELEM.has(c+tok[i+1]))sym=c+tok[i+1];if(!ELEM.has(sym))return null;out+=sym;i+=sym.length;els++;let d='';while(i<tok.length&&/\d/.test(tok[i]))d+=tok[i++];if(d){out+='<sub>'+d+'</sub>';sub=true}continue}
+    return null}
+  if(depth||!els)return null;return{html:out,sub,els}}
+function chemText(raw){let s=String(raw).replace(/<-{1,2}>|<={1,2}>|⇄/g,'⇌').replace(/-{1,2}>/g,'→');s=esc(s);
+  s=s.replace(/\^\s*\{([^}]*)\}|\^\s*([+\-−]?\d+[+\-−]?|[+\-−]|o\b)/g,(m,a,b)=>'<sup>'+(a!=null?a:b)+'</sup>');
+  s=s.replace(/([A-Za-z\)])_\{([^}]*)\}|([A-Za-z\)])_([A-Za-z0-9]+)/g,(m,a,b,c2,d)=>(a||c2)+'<sub>'+(b!=null?b:d)+'</sub>');
+  s=s.replace(/(\d)\s?(?:o|º)\s?C\b/g,'$1 °C').replace(/(^|[\s(,;])t0(?=[\s),;:.]|$)/g,'$1t°').replace(/(^|[\s\d(\/])(cm|dm)3\b/g,'$1$2<sup>3</sup>');
+  return s.replace(/(?<![\p{L}\p{N}&#])(\d*)([(\[]*[A-Z][A-Za-z0-9()\[\]·.]*)([+\-−]?)/gu,(m,coef,tok,sign,off,str)=>{
+    const after=str[off+m.length]||'';let pre='',suf='';
+    while(/[.,]$/.test(tok)){suf=tok.slice(-1)+suf;tok=tok.slice(0,-1)}
+    const bal=t=>(t.match(/[(\[]/g)||[]).length-(t.match(/[)\]]/g)||[]).length;
+    while(bal(tok)<0&&/[)\]]$/.test(tok)){suf=tok.slice(-1)+suf;tok=tok.slice(0,-1)}
+    while(bal(tok)>0&&/^[(\[]/.test(tok)){pre+=tok[0];tok=tok.slice(1)}
+    let back='';if(sign&&(suf||/[\p{L}\p{N}(>]/u.test(after))){back=sign;sign=''}
+    if(!tok)return m;
+    if(!sign&&!suf&&!back&&/\p{L}/u.test(after))return m;
+    let core=tok,chg='';
+    if(sign){const d=(tok.match(/(\d*)$/)||['',''])[1];core=tok.slice(0,tok.length-d.length);
+      if(d){if(/\]$/.test(core)||(/^[A-Z][a-z]?$/.test(core)&&ELEM.has(core)))chg=d;else if(d.length>=2){core+=d.slice(0,-1);chg=d.slice(-1)}else core+=d}
+      chg+=sign==='+'?'+':'−'}
+    const f=fParse(core);if(!f)return m;if(!f.sub&&!chg&&!/·/.test(f.html))return m;
+    return coef+pre+f.html+(chg?'<sup>'+chg+'</sup>':'')+suf+back})}
+function chemFmt(html){const box=document.createElement('div');box.innerHTML=html;const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(n.parentElement.closest('sub,sup'))return;const t=n.data;if(!/[A-Z(\[^>\-_º°]|\d\s?o\s?C|t0/.test(t))return;const h=chemText(t);if(h===esc(t))return;const sp=document.createElement('span');sp.innerHTML=h;n.replaceWith(...sp.childNodes)});return box.innerHTML}
+const XTAGS=new Set(['B','STRONG','I','EM','U','SUB','SUP','BR','IMG','TABLE','THEAD','TBODY','TR','TD','TH']);
+function xClean(html,warn){const box=document.createElement('div');box.innerHTML=html;
+  const walk=el=>{Array.from(el.children).forEach(c=>{walk(c);if(!XTAGS.has(c.tagName)){c.replaceWith(...c.childNodes);return}
+    const keep={IMG:['src'],TD:['colspan','rowspan'],TH:['colspan','rowspan']}[c.tagName]||[];Array.from(c.attributes).forEach(a=>{if(!keep.includes(a.name))c.removeAttribute(a.name)});
+    if(c.tagName==='IMG'){const src=c.getAttribute('src')||'';if(!/^data:image\/(png|jpe?g|gif|webp|bmp)/i.test(src)&&!/^@@IMG_\d+@@$/.test(src)&&!/^https:\/\//.test(src)){warn&&warn('có hình/công thức dạng '+((src.match(/^data:image\/([\w.+-]+)/)||[])[1]||'lạ')+' (thường là MathType) – trang không hiển thị được, hãy gõ lại bằng chữ hoặc chụp thành ảnh PNG');c.remove();return}c.setAttribute('class','qimg')}
+    if(c.tagName==='TABLE')c.setAttribute('class','qtab')})};
+  walk(box);box.querySelectorAll('b,strong,i,em,u,sub,sup').forEach(el=>{if(!el.textContent.trim()&&!el.querySelector('img'))el.replaceWith(...el.childNodes)});return box.innerHTML.replace(/^(\s|<br>)+/,'').replace(/(<br>\s*)+$/,'').trim()}
+
+// --- đọc file Word
+const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main',M_NS='http://schemas.openxmlformats.org/officeDocument/2006/math';
+function loadScript(srcs){return new Promise((res,rej)=>{const go=i=>{if(i>=srcs.length)return rej(new Error('Không tải được thư viện đọc file Word. Kiểm tra mạng rồi thử lại.'));const s=document.createElement('script');s.src=srcs[i];s.onload=()=>res();s.onerror=()=>{s.remove();go(i+1)};document.head.appendChild(s)};go(0)})}
+async function wordLibs(){if(!window.mammoth)await loadScript(['lib/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js']);if(!window.JSZip)await loadScript(['lib/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'])}
+function ommlRuns(node){const out=[],kids=n=>Array.from(n.childNodes).filter(c=>c.nodeType===1),ch=(n,nm)=>n&&kids(n).find(c=>c.localName===nm),val=(n,d)=>n?(n.getAttributeNS(M_NS,'val')||n.getAttribute('m:val')||d):d;
+  const add=(t,va)=>{if(t)out.push({t,va})},w2=(n,va)=>{if(n)kids(n).forEach(c=>w(c,va))};
+  const w=(n,va)=>{const ln=n.localName;
+    if(ln==='r'){add(kids(n).filter(c=>c.localName==='t').map(c=>c.textContent).join(''),va);return}
+    if(/Pr$/.test(ln))return;
+    if(ln==='sSub'||ln==='sSup'||ln==='sSubSup'){w2(ch(n,'e'),va);w2(ch(n,'sub'),'subscript');w2(ch(n,'sup'),'superscript');return}
+    if(ln==='sPre'){w2(ch(n,'sub'),'subscript');w2(ch(n,'sup'),'superscript');w2(ch(n,'e'),va);return}
+    if(ln==='f'){add('(',va);w2(ch(n,'num'),va);add(')/(',va);w2(ch(n,'den'),va);add(')',va);return}
+    if(ln==='d'){const pr=ch(n,'dPr');add(val(ch(pr,'begChr'),'('),va);kids(n).filter(c=>c.localName==='e').forEach((e,i)=>{if(i)add(val(ch(pr,'sepChr'),','),va);w2(e,va)});add(val(ch(pr,'endChr'),')'),va);return}
+    if(ln==='rad'){add('√(',va);w2(ch(n,'e'),va);add(')',va);return}
+    if(ln==='limUpp'||ln==='limLow'){w2(ch(n,'e'),va);w2(ch(n,'lim'),ln==='limUpp'?'superscript':'subscript');return}
+    if(ln==='groupChr'){const e=ch(n,'e'),c=val(ch(ch(n,'groupChrPr'),'chr'),'⏟');if(e&&e.textContent.trim()){add(c,va);w2(e,'superscript')}else add(c,va);return}
+    if(ln==='nary'){add(val(ch(ch(n,'naryPr'),'chr'),'∫'),va);w2(ch(n,'sub'),'subscript');w2(ch(n,'sup'),'superscript');w2(ch(n,'e'),va);return}
+    if(ln==='eqArr'){kids(n).filter(c=>c.localName==='e').forEach((e,i)=>{if(i)add('; ',va);w2(e,va)});return}
+    w2(n,va)};
+  w2(node,null);return out}
+async function prepDocx(buf){const zip=await JSZip.loadAsync(buf);const f=zip.file('word/document.xml');if(!f)throw new Error('File không phải Word .docx hợp lệ.');const xml=await f.async('string');const info={eq:0,ole:(xml.match(/<w:object\b/g)||[]).length,list:/<w:numPr>/.test(xml)};
+  if(!/<m:oMath/.test(xml))return{buf,info};
+  const doc=new DOMParser().parseFromString(xml,'application/xml');
+  Array.from(doc.getElementsByTagNameNS(M_NS,'oMathPara')).forEach(p=>{const par=p.parentNode;Array.from(p.getElementsByTagNameNS(M_NS,'oMath')).forEach(m=>par.insertBefore(m,p));par.removeChild(p)});
+  Array.from(doc.getElementsByTagNameNS(M_NS,'oMath')).forEach(m=>{info.eq++;const par=m.parentNode;ommlRuns(m).forEach(r=>{const wr=doc.createElementNS(W_NS,'w:r');if(r.va){const rp=doc.createElementNS(W_NS,'w:rPr'),v=doc.createElementNS(W_NS,'w:vertAlign');v.setAttributeNS(W_NS,'w:val',r.va);rp.appendChild(v);wr.appendChild(rp)}const t=doc.createElementNS(W_NS,'w:t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=r.t;wr.appendChild(t);par.insertBefore(wr,m)});par.removeChild(m)});
+  zip.file('word/document.xml',new XMLSerializer().serializeToString(doc));return{buf:await zip.generateAsync({type:'arraybuffer'}),info}}
+const plainOf=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\u00a0/g,' ')};
+function cutHtml(html,n){const box=document.createElement('div');box.innerHTML=html;const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let left=n;while(left>0&&w.nextNode()){const t=w.currentNode,k=Math.min(left,t.data.length);t.data=t.data.slice(k);left-=k}return box.innerHTML.replace(/^(\s|&nbsp;)+/,'')}
+function htmlLines(html){const box=document.createElement('div');box.innerHTML=html;const out=[];
+  const push=(h,li)=>String(h).split(/<br\s*\/?>/i).forEach(x=>{const t=plainOf(x).trim();if(t||/<img/i.test(x))out.push({html:x.trim(),text:t,li})});
+  Array.from(box.children).forEach(el=>{const tn=el.tagName;
+    if(tn==='TABLE'){const cells=Array.from(el.querySelectorAll('td,th')),txt=cells.map(c=>plainOf(c.innerHTML).trim()).filter(Boolean);
+      if(txt.length&&txt.every(t=>/^([A-D]|[a-d])[.)]/.test(t))){cells.forEach(c=>{const ps=c.querySelectorAll('p');if(ps.length)ps.forEach(p=>push(p.innerHTML));else push(c.innerHTML)})}
+      else{el.querySelectorAll('p').forEach(p=>{p.insertAdjacentHTML('afterend','<br>');p.replaceWith(...p.childNodes)});out.push({html:el.outerHTML.replace(/(<br>\s*)+(<\/t[dh]>)/g,'$2'),text:'[bảng]',table:true})}return}
+    if(tn==='UL'||tn==='OL'){el.querySelectorAll(':scope > li').forEach(li=>push(li.innerHTML,true));return}
+    push(el.innerHTML)});
+  return out}
+function splitOpts(html,text){const re=/(^|\s)([A-D])[.)]\s*/g,hits=[];let m;while((m=re.exec(text))){const L=m[2];if(!hits.length?m.index===0:L.charCodeAt(0)===hits[hits.length-1].L.charCodeAt(0)+1)hits.push({L,at:m.index+m[1].length,len:m[0].length-m[1].length})}
+  if(!hits.length)return null;if(hits.length===1)return[{L:hits[0].L,html:cutHtml(html,hits[0].len)}];
+  const pieces=[];for(let i=0;i<hits.length;i++){const st=hits[i].at,en=i+1<hits.length?hits[i+1].at:text.length;pieces.push({L:hits[i].L,s:st+hits[i].len,e:en})}
+  const box=document.createElement('div');box.innerHTML=html;const fullLen=box.textContent.replace(/\u00a0/g,' ').length;
+  return pieces.map(p=>({L:p.L,html:sliceHtml(html,p.s,Math.min(p.e,fullLen)).trim()}))}
+function sliceHtml(html,s,e){const box=document.createElement('div');box.innerHTML=html;const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let pos=0;const kill=[];while(w.nextNode()){const t=w.currentNode,a=pos,b=pos+t.data.length;pos=b;const ks=Math.max(s,a)-a,ke=Math.min(e,b)-a;if(ke<=0||ks>=t.data.length){kill.push(t);continue}t.data=t.data.slice(ks,ke)}kill.forEach(t=>t.data='');
+  box.querySelectorAll('*').forEach(el=>{if(!el.textContent&&!/^(IMG|BR)$/.test(el.tagName)&&!el.querySelector('img'))el.remove()});return box.innerHTML}
+function parseExamDoc(lines){const exams=[];let set='',cur=null,part=null,q=null,field=null,lastTag='';
+  const RX={set:/^B[ỘO]\s*Đ[ỀE]\s*[:：]\s*/i,name:/^T[ÊE]N\s*Đ[ỀE]\s*[:：]\s*/i,ord:/^TH[ỨU]\s*T[ỰU]\s*[:：]\s*/i,part:/^PH[ẦA]N\s+(III|II|I|3|2|1)(?![A-Za-z])/i,q:/^C[âa]u\s*(\d+)\s*[.:)]?\s*/i,
+    ans:/^(Đáp án|ĐA|Đáp số)\s*[:：]\s*/i,exp:/^(Lời giải|Giải thích|Hướng dẫn giải|HDG)\s*[:：]\s*/i,expS:/^Giải thích\s*(?:ý\s*)?([a-d])\s*[:：)]\s*/i,hint:/^Gợi ý\s*[:：]\s*/i,guide:/^Hướng dẫn\s*[:：]\s*/i,topic:/^Chủ đề\s*[:：]\s*/i,tol:/^Sai số\s*[:：]\s*/i};
+  const mk=n=>part==='part1'?{n,q:'',opts:[],ans:null,ul:null,exp:'',hint:'',guide:'',topic:''}:part==='part2'?{n,q:'',stmts:[],sol:'',hint:'',guide:'',topic:''}:{n,q:'',ans:'',tol:null,sol:'',hint:'',guide:'',topic:''};
+  const app=(obj,k,h)=>{obj[k]=obj[k]?obj[k]+'<br>'+h:h};
+  const setField=(h)=>{if(!q)return;if(field==='q')app(q,'q',h);else if(/^opt\d$/.test(field)){const i=+field[3];app(q.opts,i,h)}else if(/^st\d$/.test(field))app(q.stmts[+field[2]],'text',h);else if(/^sx\d$/.test(field))app(q.stmts[+field[2]],'exp',h);else if(field)app(q,field,h)};
+  for(const ln of lines){const t=ln.text,h=ln.html;let m;
+    if(ln.table){if(cur&&q)setField(h);continue}
+    if((m=t.match(RX.set))){set=t.slice(m[0].length).trim();if(cur&&!cur.part1.length&&!cur.part2.length&&!cur.part3.length)cur.set=set;continue}
+    if((m=t.match(RX.name))){cur={set:set||'Thi thử HK1',name:t.slice(m[0].length).trim()||('Đề '+(exams.length+1)),ord:exams.length+1,part1:[],part2:[],part3:[],warn:[],err:[],li:false};exams.push(cur);part=null;q=null;field=null;continue}
+    if(!cur)continue;if(ln.li)cur.li=true;
+    if((m=t.match(RX.ord))){cur.ord=+(t.slice(m[0].length).match(/\d+/)||[cur.ord])[0];continue}
+    if((m=t.match(RX.part))&&t.length<200){part='part'+({I:1,II:2,III:3,1:1,2:2,3:3}[m[1].toUpperCase()]);q=null;field=null;continue}
+    if((m=t.match(RX.q))){if(!part){part='part1';cur.warn.push('Thiếu dòng "PHẦN I" – các câu đầu được tính là Phần I')}q=mk(+m[1]);cur[part].push(q);field='q';const rest=cutHtml(h,m[0].length);if(plainOf(rest).trim()||/<img/i.test(rest))q.q=rest;continue}
+    if(!q)continue;
+    if((m=t.match(RX.ans))){const v=t.slice(m[0].length).trim();field=null;
+      if(part==='part1'){const L=v.match(/[A-D]/i);if(L)q.ans='ABCD'.indexOf(L[0].toUpperCase())}
+      else if(part==='part2'){const tk=(v.toLowerCase().match(/đúng|sai|đ|s/g)||[]).map(x=>x[0]==='đ');if(tk.length===4)q.stmts.forEach((s,i)=>{if(i<4)s.ans=tk[i]});else q.badAns=v}
+      else{const num=v.match(/^[-–]?\s*\d+(?:[.,]\d+)?/);q.ans=num?num[0].replace(/[–\s]/g,m=>m==='–'?'-':'').replace('.',','):v.split(/\s+/)[0]||''}
+      continue}
+    if((m=t.match(RX.tol))){q.tol=Math.abs(+(t.slice(m[0].length).match(/\d+(?:[.,]\d+)?/)||['0'])[0].replace(',','.'))||0;field=null;continue}
+    if(part==='part2'&&(m=t.match(RX.expS))){const i='abcd'.indexOf(m[1].toLowerCase());if(q.stmts[i]){field='sx'+i;q.stmts[i].exp=cutHtml(h,m[0].length)}continue}
+    if((m=t.match(RX.exp))){field=part==='part1'?'exp':'sol';q[field]=cutHtml(h,m[0].length);continue}
+    if((m=t.match(RX.hint))){field='hint';q.hint=cutHtml(h,m[0].length);continue}
+    if((m=t.match(RX.guide))){field='guide';q.guide=cutHtml(h,m[0].length);continue}
+    if((m=t.match(RX.topic))){field=null;q.topic=t.slice(m[0].length).trim();continue}
+    if(part==='part1'&&/^[A-D][.)]/.test(t)){const ps=splitOpts(h,t);if(ps){ps.forEach(p=>{const i='ABCD'.indexOf(p.L);let hh=p.html;q.opts[i]=hh;field='opt'+i});
+        const ul=h.match(/<u>([\s\S]*?)<\/u>/g);if(ul){const ut=ul.map(x=>plainOf(x)).join(' ').trim();const k=ps.findIndex(p=>{const pt=plainOf(p.html).trim();return(ut&&pt&&(pt===ut||ut.includes(pt)))||new RegExp('(^|\\s)'+p.L+'[.)]?$').test(ut)});if(k>=0)q.ul='ABCD'.indexOf(ps[k].L)}continue}}
+    if(part==='part2'&&(m=t.match(/^([a-d])[.)]\s*/))){const i='abcd'.indexOf(m[1]);let hh=cutHtml(h,m[0].length),ans=null;const tm=plainOf(hh).match(/\(\s*(Đúng|Sai|Đ|S)\s*\)\s*$/i);if(tm){ans=tm[1][0].toLowerCase()==='đ';hh=hh.replace(/\(\s*(Đúng|Sai|Đ|S)\s*\)\s*$/i,'').trim()}q.stmts[i]={id:m[1],text:hh,ans,exp:''};field='st'+i;continue}
+    setField(h)}
+  // kiểm tra
+  exams.forEach(ex=>{const E=(p,i,msg)=>ex.err.push(`${({part1:'Phần I',part2:'Phần II',part3:'Phần III'})[p]} câu ${i}: ${msg}`);
+    ex.part1.forEach(q=>{if(q.ans==null&&q.ul!=null)q.ans=q.ul;const miss=[0,1,2,3].filter(i=>!q.opts[i]||!plainOf(q.opts[i]).trim()&&!/<img/.test(q.opts[i]||''));if(!plainOf(q.q).trim()&&!/<img/.test(q.q))E('part1',q.n,'thiếu nội dung câu hỏi');if(miss.length)E('part1',q.n,'thiếu phương án '+miss.map(i=>'ABCD'[i]).join(', '));if(!(q.ans>=0&&q.ans<4))E('part1',q.n,'chưa có đáp án (thêm dòng "Đáp án: B" hoặc gạch chân phương án đúng)')});
+    ex.part2.forEach(q=>{const ids=q.stmts.filter(Boolean).map(s=>s.id).join('');if(ids!=='abcd')E('part2',q.n,'cần đủ 4 ý a), b), c), d) (đang có: '+(ids||'không có')+')');if(q.badAns)E('part2',q.n,'đáp án "'+q.badAns+'" chưa đọc được – ghi dạng "Đáp án: Đ S Đ S"');else if(q.stmts.some(s=>s&&s.ans==null))E('part2',q.n,'chưa có đáp án Đúng/Sai cho đủ 4 ý')});
+    ex.part3.forEach(q=>{if(!String(q.ans).trim())E('part3',q.n,'chưa có dòng "Đáp án: ..."');if(!plainOf(q.q).trim()&&!/<img/.test(q.q))E('part3',q.n,'thiếu nội dung câu hỏi')});
+    const cnt=[ex.part1.length,ex.part2.length,ex.part3.length];if(cnt.join()!=='12,4,4')ex.warn.push(`Cấu trúc ${cnt.join(' – ')} (chuẩn đang dùng 12 – 4 – 4)`);
+    ['part1','part2','part3'].forEach(p=>{const ns=ex[p].map(q=>q.n);ns.forEach((n,i)=>{if(n!==i+1&&!ex.warn.some(w=>w.includes(p)))ex.warn.push(`${({part1:'Phần I',part2:'Phần II',part3:'Phần III'})[p]}: số câu không liên tục (câu ${n} ở vị trí ${i+1}) – kiểm tra xem có bị gộp/thiếu câu không`)})});
+    if(ex.li&&ex.err.length)ex.warn.push('File có dùng đánh số tự động (Numbering) – hãy gõ tay "Câu 1.", "A.", "a)" thay vì để Word tự đánh số');
+    // định dạng + làm sạch
+    const wv=msg=>{if(!ex.warn.includes(msg))ex.warn.push(msg)},F=h=>xClean(chemFmt(h||''),wv);
+    ex.part1.forEach(q=>{q.q=F(q.q);q.opts=[0,1,2,3].map(i=>F(String(q.opts[i]||'').replace(/<\/?u>/g,'')));q.exp=F(q.exp);q.hint=F(q.hint);q.guide=F(q.guide)});
+    ex.part2.forEach(q=>{q.q=F(q.q);q.stmts=q.stmts.filter(Boolean).slice(0,4).map(s=>({id:s.id,text:F(s.text),ans:!!s.ans,exp:F(s.exp)}));q.sol=F(q.sol);q.hint=F(q.hint);q.guide=F(q.guide)});
+    ex.part3.forEach(q=>{q.q=F(q.q);q.sol=F(q.sol);q.hint=F(q.hint);q.guide=F(q.guide);q.tol=q.tol==null?0:q.tol})});
+  return exams}
+async function readWordExams(file){if(!/\.docx$/i.test(file.name))throw new Error('Chỉ nhận file .docx. Nếu là file .doc cũ: mở bằng Word → Lưu thành (Save As) → chọn "Word Document (.docx)".');
+  const buf=await file.arrayBuffer();const p=await prepDocx(buf);const r=await mammoth.convertToHtml({arrayBuffer:p.buf},{styleMap:['u => u']});
+  const exams=parseExamDoc(htmlLines(r.value));exams.forEach(e=>{if(p.info.eq)e.note=(e.note||'')+`Đã chuyển ${p.info.eq} công thức Equation của Word sang chữ. `});return{exams,info:p.info}}
+function shrinkImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const nw=im.naturalWidth||1,nh=im.naturalHeight||1,W=Math.min(1000,nw),H=Math.max(1,Math.round(nh*W/nw));const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);let d=c.toDataURL('image/webp',0.85);if(!/^data:image\/webp/.test(d))d=c.toDataURL('image/png');if(d.length>src.length)d=src;res(d)};im.onerror=()=>res(null);im.src=src})}
+function xPreviewHtml(ex){const LL=['A','B','C','D'];
+  return`<div class="xprev">${ex.part1.length?'<h4>Phần I</h4>':''}${ex.part1.map((q,i)=>`<div class="gq"><div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div></div><div class="opts">${q.opts.map((o,j)=>`<div class="op ${j===q.ans?'good':''}"><span class="L">${LL[j]}</span><span>${o}</span></div>`).join('')}</div>${q.exp?`<div class="exp">${q.exp}</div>`:''}</div>`).join('')}
+  ${ex.part2.length?'<h4>Phần II</h4>':''}${ex.part2.map((q,i)=>`<div class="gq"><div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div></div>${q.stmts.map(s=>`<div class="stm ${s.ans?'good':'wrong'}"><div><b>${s.id})</b> ${s.text}${s.exp?`<div class="muted" style="font-size:14px">${s.exp}</div>`:''}</div><b style="color:${s.ans?'var(--ok)':'var(--red)'}">${s.ans?'Đúng':'Sai'}</b></div>`).join('')}${q.sol?`<div class="exp">${q.sol}</div>`:''}</div>`).join('')}
+  ${ex.part3.length?'<h4>Phần III</h4>':''}${ex.part3.map((q,i)=>`<div class="gq"><div class="qh"><span class="qn">Câu ${i+1}</span><div class="qt">${q.q}</div></div><div class="exp">Đáp án: <b>${esc(q.ans)}</b>${q.tol?` <span class="muted">(±${esc(q.tol)})</span>`:''}${q.sol?'<br>'+q.sol:''}</div></div>`).join('')}</div>`}
+function openUpload(){if(!SHEET){toast('Cần kết nối Google Sheet để lưu đề cho cả lớp (xem mục Cài đặt).','canhbao');return}
+  modal(`<h3>${im('vietbai')}Tải đề từ file Word</h3><p class="muted" style="margin-top:-6px">Soạn đề theo <a href="mau-de-thi.docx" download>file Word mẫu</a>; một file có thể chứa nhiều đề. Trang tự nhận diện câu hỏi, đáp án, hình ảnh và tự định dạng công thức hoá học (H2SO4 → H<sub>2</sub>SO<sub>4</sub>, Fe3+ → Fe<sup>3+</sup>).</p><label>Chọn file .docx<input type="file" id="upF" accept=".docx"></label><div id="upR" style="margin-top:12px"></div><div class="actions"><button class="btn l" data-close>Đóng</button></div>`);
+  $('md').style.maxWidth='1000px';
+  $('upF').onchange=async()=>{const f=$('upF').files[0];if(!f)return;$('upR').innerHTML='<p class="pill">Đang đọc file…</p>';try{await wordLibs();const r=await readWordExams(f);showParsed(r)}catch(e){$('upR').innerHTML=`<div class="status wrong">${esc(e.message||String(e))}</div>`}}}
+function showParsed(r){const ex=r.exams,sets=XSETS();
+  if(!ex.length){$('upR').innerHTML=`<div class="status wrong">Không tìm thấy đề nào. Mỗi đề phải bắt đầu bằng dòng <b>TÊN ĐỀ: ...</b> (xem file mẫu).</div>`;return}
+  $('upR').innerHTML=(r.info.ole?`<div class="lvw r">File có ${r.info.ole} đối tượng nhúng (thường là công thức MathType). Trang không đọc được MathType – hãy gõ công thức bằng chữ thường (trang tự định dạng) hoặc dùng Equation của Word.</div>`:'')+ex.map((e,i)=>{const same=(sets.find(s=>s.name===e.set)||{exams:[]}).exams;const dup=same.find(x=>x.name===e.name);
+    return`<div class="panel" style="margin:10px 0"><div class="row" style="justify-content:space-between"><label style="display:flex;gap:8px;align-items:center;margin:0;font-size:17px"><input type="checkbox" data-up="${i}" ${e.err.length?'disabled':'checked'} style="width:22px;height:22px;min-height:0;margin:0"><b>${esc(e.name)}</b></label><span class="tag2">${esc(e.set)}</span></div>
+    <div class="muted" style="margin:6px 0;font-weight:600">Phần I: ${e.part1.length} câu · Phần II: ${e.part2.length} câu · Phần III: ${e.part3.length} câu${e.note?' · '+esc(e.note):''}</div>
+    ${e.err.length?`<div class="lvw r"><b>Cần sửa trong file Word (${e.err.length}):</b><br>${e.err.map(esc).join('<br>')}</div>`:''}${e.warn.length?`<div class="lvw">${e.warn.map(esc).join('<br>')}</div>`:''}
+    <div class="row" style="margin-top:8px"><label style="margin:0;font-size:14px">Lưu thành <select data-upm="${i}" style="min-height:40px;font-size:15px;border-radius:10px;border:2px solid var(--line);padding:4px 8px"><option value="">Đề mới</option>${same.map(x=>`<option value="${esc(x.id)}" ${dup&&dup.id===x.id?'selected':''}>Thay thế: ${esc(x.name)}</option>`).join('')}</select></label><button class="hb" data-upv="${i}" style="margin:0">Xem trước đề</button></div><div id="upv${i}"></div></div>`}).join('')+`<div class="actions"><button class="btn o" id="upGo">${im('dung')}Đăng các đề đã chọn cho học sinh</button></div><div id="upS"></div>`;
+  $('upR').querySelectorAll('[data-upv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.upv,box=$('upv'+i);box.innerHTML=box.innerHTML?'':xPreviewHtml(ex[i])});
+  $('upGo').onclick=async()=>{const pick=[...$('upR').querySelectorAll('[data-up]:checked')].map(c=>+c.dataset.up);if(!pick.length){toast('Chưa chọn đề nào để đăng.','canhbao');return}
+    $('upGo').disabled=true;let ok=0;
+    for(const i of pick){const e=ex[i],rep=$('upR').querySelector(`[data-upm="${i}"]`).value;$('upS').innerHTML=`<p class="pill">Đang xử lý ảnh và đăng "${esc(e.name)}"…</p>`;
+      const data={set:e.set,name:e.name,ord:e.ord,part1:e.part1.map(q=>({q:q.q,opts:q.opts,ans:q.ans,exp:q.exp,hint:q.hint,guide:q.guide,topic:q.topic})),part2:e.part2.map(q=>({q:q.q,stmts:q.stmts,sol:q.sol,hint:q.hint,guide:q.guide,topic:q.topic})),part3:e.part3.map(q=>({q:q.q,ans:q.ans,tol:q.tol,sol:q.sol,hint:q.hint,guide:q.guide,topic:q.topic}))};
+      let js=JSON.stringify(data);const imgs={};let k=0;const found=js.match(/data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+/g)||[];
+      for(const src of [...new Set(found)]){const s2=await shrinkImg(src);if(!s2)continue;const mm=s2.match(/^data:(image\/[\w+.-]+);base64,(.*)$/);imgs[k]={mime:mm[1],b64:mm[2]};js=js.split(src).join('@@IMG_'+k+'@@');k++}
+      try{const j=await api('saveExam',{exam:JSON.parse(js),images:imgs,replace:rep||''});ok++;if(j.mode==='sheet')toast('Ảnh của "'+e.name+'" được lưu thẳng trong Google Sheet (Drive chưa được cấp quyền).','canhbao')}catch(err){$('upS').innerHTML=`<div class="status wrong">Lỗi khi đăng "${esc(e.name)}": ${esc(err.message)}</div>`;$('upGo').disabled=false;return}}
+    $('upS').innerHTML=`<div class="status good">${im('dung')} Đã đăng ${ok} đề. Học sinh thấy đề mới ở lần tải trang tiếp theo.</div>`;xSig='';await sheetLoad();toast(`Đã đăng ${ok} đề lên cho học sinh!`,'dung')}}
 
 function renderAll(){checkLevel();renderHead();renderGV();renderHistory();renderWB();renderGifts();renderLevel();renderFarm();renderTractor();renderAnimals();renderPond();renderBarn();renderWheel();renderVillage();renderAdvice();renderExamAll();renderBoard()}
 $('wrongBook').onclick=e=>{const b=e.target.closest('[data-wb]');if(b)openReview(b.dataset.wb)};
