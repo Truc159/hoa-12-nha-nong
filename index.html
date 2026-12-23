@@ -10,9 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#174f2c">
-<link rel="icon" type="image/webp" href="img/nha.webp">
-<meta name="theme-color" content="#174f2c">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -451,6 +449,10 @@ footer{background:var(--g1);color:#e9f6ea;padding:22px 0;font-size:14px}
 .plot .hb{display:none}
 @media(max-width:560px){.plot .hm{display:none}.plot .hb{display:inline}.plot img{width:46%}.plot .lb{font-size:11.5px}.plot.ready .lb::before{content:'✓ ';color:#bff3a8}}
 @media(max-width:560px){.sg span{font-size:10px;width:52px;margin-top:6%}.sg img{width:24px;height:24px}#xom .btn{width:100%;justify-content:center}}
+.dogwarn{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 12px;padding:10px 12px;border-radius:14px;background:#c62828;color:#fff;font-size:20px;letter-spacing:.5px;border:3px dashed #ffd54f;animation:dwShake 1.6s ease-in-out infinite}
+.dogwarn img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+@keyframes dwShake{0%,80%,100%{transform:none}84%{transform:rotate(-2deg) scale(1.03)}88%{transform:rotate(2deg) scale(1.03)}92%{transform:rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.dogwarn{animation:none}}
 </style>
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
@@ -784,11 +786,12 @@ function renderBoard(){const t=today(),me=myId();
   const tm={};list.forEach(r=>{const k=(r.cls?r.cls+' · ':'')+'Tổ '+(r.team||'?');(tm[k]=tm[k]||{p:0,n:0});tm[k].p+=val(r);tm[k].n++});
   const te=Object.entries(tm).sort((a,b)=>b[1].p-a[1].p),mx=Math.max(1,...te.map(x=>x[1].p));
   $('teams').innerHTML=te.length?te.map(([k,v])=>`<div class="t"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)} <small class="muted">(${v.n} bạn)</small></span><span>${v.p} điểm${bView==='day'?' hôm nay':''}</span></div><div class="bar"><i style="width:${Math.round(v.p/mx*100)}%"></i></div></div>`).join(''):'<div class="muted">Chưa có tổ nào ghi điểm.</div>'}
-async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];THEFTS=Array.isArray(j.thefts)?j.thefts:[];if(Array.isArray(j.xm))syncX(j.xm);CFGS=Object.assign({},CFG_DEF,j.cfg||{});applyThefts();if(isGV()&&GVPASS)loadVQ(true);if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
+let BLT=0;
+async function sheetLoad(){if(!SHEET)return;try{const r=await fetch(SHEET+(SHEET.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j&&Array.isArray(j.rows)){BLT=Date.now();BOARD=j.rows;BANNED=Array.isArray(j.banned)?j.banned:[];THEFTS=Array.isArray(j.thefts)?j.thefts:[];if(Array.isArray(j.xm))syncX(j.xm);CFGS=Object.assign({},CFG_DEF,j.cfg||{});applyThefts();if(isGV()&&GVPASS)loadVQ(true);if(j.overrides&&useOverrides(j.overrides))renderAll();adoptFixedName();applyBonus();const d=new Date();bTime=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');renderBoard();renderGV()}}catch(e){if(!BOARD){BOARD=[];renderBoard()}}}
 function cloudSave(){if(!SHEET&&!(DB&&UID))return;clearTimeout(pushTimer);pushTimer=setTimeout(async()=>{if(pushing)return cloudSave();const row=myRow(),js=JSON.stringify(row);pushing=true;
   try{if(SHEET){if(js!==lastPush&&!isGV()&&S.profile.name){await fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({uid:S.uid,...row})});lastPush=js;setTimeout(sheetLoad,3000)}}
     else{if(js!==lastPush&&!isGV()&&S.profile.name){await DB.doc('thidua/'+UID).set({...row,ts:Date.now()});lastPush=js}await DB.doc('data/users/'+UID+'/save').set({json:JSON.stringify(S),ts:S.ts})}}catch(e){}pushing=false},2500)}
-if(SHEET){sheetLoad();setInterval(()=>{if(!document.hidden)sheetLoad()},60000);setTimeout(cloudSave,1500)}
+if(SHEET){sheetLoad();setInterval(()=>{if(!document.hidden)sheetLoad()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-BLT>30000)sheetLoad()});setTimeout(cloudSave,1500)}
 else (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;DB=db;UID=id;
   try{const sn=await db.doc('data/users/'+id+'/save').get();if(sn.exists&&!sn.metadata?.fromCache){const d=sn.data();if(d&&d.ts>(S.ts||0)&&d.json){const o=JSON.parse(d.json);S=Object.assign(fresh(),o);renderAll()}}}catch(e){}
   renderBoard();const to=setTimeout(()=>{if(!BOARD){BOARD=[];renderBoard()}},10000);
@@ -1135,18 +1138,21 @@ function renderVillage(){const el=$('village');if(!el)return;const t=today();
   <h4 style="margin:14px 0 4px">Tin xóm hôm nay</h4><div class="feedx">${ev.slice(0,12).map(e=>evLine(e)).join('')||'<div class="muted">Hôm nay xóm yên bình, chưa có vụ trộm nào.</div>'}</div>
   ${most.length?`<h4 style="margin:14px 0 4px">Bị trộm, thả sâu, mèo rình nhiều nhất 7 ngày qua</h4><div class="wanted">${most.map(([n,c])=>`<span style="border-color:var(--line);color:inherit;background:var(--soft)">${esc(n)} · ${c} lần</span>`).join('')}</div>`:''}`;
   if($('goSteal'))$('goSteal').onclick=openSteal;if($('goPest'))$('goPest').onclick=openPest;if($('goCat'))$('goCat').onclick=openCat}
-function openSteal(){const t=today(),tc=(S.days[t]||{}).correct||0;
+async function freshXom(){if(!SHEET||Date.now()-BLT<10000)return true;modal(`<h3 data-xl>${im('trom')}Đang xem tình hình xóm…</h3><p class="muted">Đang lấy số liệu mới nhất của các nhà.</p>`);await sheetLoad();
+  return !!($('ov').classList.contains('show')&&$('md').querySelector('[data-xl]'))}
+async function openSteal(){const t=today(),tc=(S.days[t]||{}).correct||0;
   if(!+CFGS.trom){toast('Cô đang tắt chức năng trộm.','canhbao');return}
   if(tc<STEAL_NEED){toast(`Hôm nay em cần ít nhất ${STEAL_NEED} câu đúng mới có sức đi trộm (em có ${tc}).`,'trom');return}
   if(stealLeft()<1){toast('Hôm nay em đã hết lượt đi trộm.','trom');return}
   if(!S.pinHash){openPinSetup(false);return}
+  if(!(await freshXom()))return;
   const myC=String(S.profile.cls||'').trim().toLowerCase(),done=new Set(THEFTS.filter(e=>e.day===t&&e.thief===S.uid&&e.item!=='sau'&&!isCatEv(e)).map(e=>e.target)),hit={};THEFTS.filter(e=>e.day===t&&e.item!=='sau'&&!isCatEv(e)).forEach(e=>{hit[e.target]=(hit[e.target]||0)+1});
   const list=(BOARD||[]).filter(r=>r&&r.id&&r.id!==myId()&&r.sum&&r.sum.tv!=null&&!BANNED.some(b=>b.id===r.id)).map(r=>({r,same:String(r.cls||'').trim().toLowerCase()===myC,tv:+r.sum.tv||0})).sort((a,b)=>(b.same-a.same)||b.tv-a.tv).slice(0,60);
-  modal(`<h3>${im('trom')}Chọn nhà để lẻn vào</h3><p class="muted" style="margin-top:-6px">Số liệu theo lần cập nhật gần nhất của từng nhà. Nhà có chó thì dễ bị cắn đấy!</p>${list.length?list.map(({r,tv})=>{const s=r.sum,a=s.a||{},eg=s.eg||{},dogs=+a.cho||0,why=tv<PROTECT?'được bảo hộ':done.has(r.id)?'hôm nay em đã vào rồi':(hit[r.id]||0)>=3?'đã bị trộm 3 lần':'';
-    return`<button class="tgt" data-tg="${esc(r.id)}" ${why?'disabled':''}><span><b>${esc(r.name)}</b> ${lvBadge(rowLv(r))}<small>Lớp ${esc(r.cls||'–')} · gà ${+a.ga||0} · vịt ${+a.vit||0} · trứng ${(+eg.ga||0)+(+eg.vit||0)} · lợn con ${+eg.lon||0} · ${(s.p||[]).filter(x=>+x[1]>=100).length} ô chín</small></span><span style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${dogs?im('cho')+' '+dogs+' chó':'không có chó'}${why?`<small>${why}</small>`:''}</span></button>`}).join(''):'<div class="muted">Chưa có nhà nào để vào.</div>'}<div class="actions"><button class="btn l" data-close>Thôi, về nhà</button></div>`);
+  modal(`<h3>${im('trom')}Chọn nhà để lẻn vào</h3><div class="dogwarn">${im('cho','')}<b>CẨN THẬN CHÓ CẮN!</b></div>${list.length?list.map(({r,tv})=>{const s=r.sum,a=s.a||{},eg=s.eg||{},dogs=+a.cho||0,why=tv<PROTECT?'được bảo hộ':done.has(r.id)?'hôm nay em đã vào rồi':(hit[r.id]||0)>=3?'đã bị trộm 3 lần':'';
+    return`<button class="tgt" data-tg="${esc(r.id)}" ${why?'disabled':''}><span><b>${esc(r.name)}</b> ${lvBadge(rowLv(r))}<small>Lớp ${esc(r.cls||'–')} · gà ${+a.ga||0} · vịt ${+a.vit||0} · trứng ${(+eg.ga||0)+(+eg.vit||0)} · lợn con ${+eg.lon||0} · ${(s.p||[]).filter(x=>+x[1]>=100).length} ô chín</small></span><span style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${why?`<small>${why}</small>`:''}</span></button>`}).join(''):'<div class="muted">Chưa có nhà nào để vào.</div>'}<div class="actions"><button class="btn l" data-close>Thôi, về nhà</button></div>`);
   $('md').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>openStealItem(list.find(x=>x.r.id===b.dataset.tg).r))}
 function openStealItem(r){const s=r.sum,a=s.a||{},eg=s.eg||{},have={ga:+a.ga||0,vit:+a.vit||0,tga:+eg.ga||0,tvit:+eg.vit||0,lonc:+eg.lon||0,ruong:(s.p||[]).filter(x=>+x[1]>=100).length};
-  modal(`<h3>${im('trom')}Lẻn vào nhà ${esc(r.name)}</h3><p class="muted" style="margin-top:-6px">Chọn món muốn lấy. Sau đó em phải trả lời đúng câu hỏi "trèo rào" – sai là trượt chân ngã, mất lượt!</p><div class="grid3">${Object.entries(ITEMS).map(([k,it])=>`<button class="pick" data-it="${k}" ${have[k]?'':'disabled style="opacity:.5"'}>${im(it.img,'')}${it.n}<small>lấy ${k==='ruong'?'1 ô chín':it.q>1?'tối đa '+it.q+' quả':'1 con'} · ${k==='ruong'?'ruộng có':'nhà có'} ${have[k]}</small></button>`).join('')}</div><div class="actions"><button class="btn l" id="stBack">← Chọn nhà khác</button></div>`);
+  modal(`<h3>${im('trom')}Lẻn vào nhà ${esc(r.name)}</h3><div class="dogwarn">${im('cho','')}<b>CẨN THẬN CHÓ CẮN!</b></div><p class="muted" style="margin-top:-6px">Chọn món muốn lấy. Sau đó em phải trả lời đúng câu hỏi "trèo rào" – sai là trượt chân ngã, mất lượt!</p><div class="grid3">${Object.entries(ITEMS).map(([k,it])=>`<button class="pick" data-it="${k}" ${have[k]?'':'disabled style="opacity:.5"'}>${im(it.img,'')}${it.n}<small>lấy ${k==='ruong'?'1 ô chín':it.q>1?'tối đa '+it.q+' quả':'1 con'} · ${k==='ruong'?'ruộng có':'nhà có'} ${have[k]}</small></button>`).join('')}</div><div class="actions"><button class="btn l" id="stBack">← Chọn nhà khác</button></div>`);
   $('stBack').onclick=openSteal;$('md').querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>openStealQuiz(r,b.dataset.it))}
 function randQ(){const c=CHAPTERS[Math.floor(Math.random()*CHAPTERS.length)],ex=buildExam(c.id,1+Math.floor(Math.random()*5));return ex.part1[Math.floor(Math.random()*ex.part1.length)]}
 function openStealQuiz(r,item){const q=randQ();
@@ -1168,12 +1174,13 @@ function openStealQuiz(r,item){const q=randQ();
 function renderSpray(){const el=$('spray');if(!el)return;const t=today(),n=S.plots.filter(p=>p.crop).length,done=S.fed.thuoc===t,c=Math.max(SPRAY.perPlot,n*SPRAY.perPlot);
   el.innerHTML=`<div class="tbar" style="align-items:center"><button id="doSpray" ${done||!n?'disabled':''}>${im('thuoc-sau')}${done?'Đã phun thuốc trừ sâu hôm nay':`Phun thuốc trừ sâu (${c} xu)`}</button><span class="muted" style="font-size:13px">${done?'Sâu bạn bè thả vào hôm nay sẽ bị diệt.':n?'Chưa phun thì sâu bạn bè thả vào sẽ ăn mất 1 ô.':'Gieo hạt rồi hãy phun thuốc.'}</span></div>`;
   if($('doSpray'))$('doSpray').onclick=()=>{const k=S.plots.filter(p=>p.crop).length,cost=Math.max(SPRAY.perPlot,k*SPRAY.perPlot);if(S.coins<cost){toast(`Cần ${cost} xu mua thuốc trừ sâu.`,'xu');return}S.coins-=cost;S.fed.thuoc=today();fly('thuoc-sau',$('doSpray'));save();renderAll();toast('Đã phun thuốc! Hôm nay ruộng nhà em không sợ sâu.','thuoc-sau')}}
-function openPest(){const t=today(),tc=(S.days[t]||{}).correct||0;
+async function openPest(){const t=today(),tc=(S.days[t]||{}).correct||0;
   if(!+CFGS.trom){toast('Cô đang tắt chức năng trộm và thả sâu.','canhbao');return}
   if(tc<STEAL_NEED){toast(`Hôm nay em cần ít nhất ${STEAL_NEED} câu đúng mới được thả sâu (em có ${tc}).`,'sau');return}
   if(pestLeft()<1){toast('Hôm nay em đã thả sâu rồi, mai nhé!','sau');return}
   if(S.coins<PEST.price){toast(`Cần ${PEST.price} xu mua hộp sâu.`,'xu');return}
   if(!S.pinHash){openPinSetup(false);return}
+  if(!(await freshXom()))return;
   const myC=String(S.profile.cls||'').trim().toLowerCase(),hit={};THEFTS.filter(e=>e.day===t&&e.item==='sau').forEach(e=>{hit[e.target]=(hit[e.target]||0)+1});
   const list=(BOARD||[]).filter(r=>r&&r.id&&r.id!==myId()&&r.sum&&r.sum.tv!=null&&!BANNED.some(b=>b.id===r.id)).map(r=>({r,same:String(r.cls||'').trim().toLowerCase()===myC,tv:+r.sum.tv||0,pl:(r.sum.p||[]).length})).sort((a,b)=>(b.same-a.same)||b.pl-a.pl).slice(0,60);
   modal(`<h3>${im('sau')}Thả sâu vào ruộng nhà ai?</h3><p class="muted" style="margin-top:-6px">Hộp sâu giá ${PEST.price} xu. Sâu ăn mất 1 ô đang có cây. Nếu nhà đó đã phun thuốc trừ sâu hôm nay thì sâu chết và em mất ${PEST.price} xu.</p>${list.length?list.map(({r,tv,pl})=>{const why=tv<PROTECT?'được bảo hộ':(hit[r.id]||0)>=PEST.perHouse?'đã bị thả sâu '+PEST.perHouse+' lần':!pl?'ruộng trống':'';
@@ -1195,17 +1202,18 @@ function openPestQuiz(r){const q=randQ();
 function catTile(){const n=S.animals.meo||0,fed=n&&S.fed.meo===today();return`<div class="at">${im('meo','')}<div><b>${n}</b><small>Mèo bắt cá</small><span class="pgt">${n?(fed?'Đã ăn no, sẵn sàng sang ao nhà khác bắt cá':'Đang đói – cho ăn thì mèo mới chịu đi bắt cá'):'Thả sang ao nhà khác tha cá về đổi xu'}</span><div class="row" style="gap:4px">${n<CAT.max?`<button id="buyCat">Mua ${CAT.price} xu</button>`:`<button disabled>Tối đa ${CAT.max} con</button>`}<button id="sellCat" ${n?'':'disabled'}>Bán ${CAT.sell} xu</button></div></div></div>`}
 function buyCat(){if((S.animals.meo||0)>=CAT.max)return;if(S.coins<CAT.price){toast(`Cần ${CAT.price} xu để mua mèo.`,'xu');return}S.coins-=CAT.price;S.animals.meo=(S.animals.meo||0)+1;fly('meo',$('buyCat'));save();renderAll();toast('Đã mua mèo! Cho mèo ăn rồi vào mục "Vòng quay & xóm" để thả mèo bắt cá.','meo')}
 const fishVal=(k,big)=>FISH[k]?(big?FISH[k].sell:FISH[k].price):0;
-function openCat(){const t=today(),tc=(S.days[t]||{}).correct||0;
+async function openCat(){const t=today(),tc=(S.days[t]||{}).correct||0;
   if(!+CFGS.trom){toast('Cô đang tắt chức năng trộm.','canhbao');return}
   if(!S.animals.meo){toast(`Em chưa có mèo. Mua mèo ${CAT.price} xu ở mục Vật nuôi nhé!`,'meo');return}
   if(S.fed.meo!==t){toast('Mèo đang đói, chưa chịu đi. Em cho vật nuôi ăn trước nhé!','meo');return}
   if(tc<STEAL_NEED){toast(`Hôm nay em cần ít nhất ${STEAL_NEED} câu đúng mới được thả mèo (em có ${tc}).`,'meo');return}
   if(catLeft()<1){toast('Hôm nay mèo đã đi bắt cá rồi, mai nhé!','meo');return}
   if(!S.pinHash){openPinSetup(false);return}
+  if(!(await freshXom()))return;
   const myC=String(S.profile.cls||'').trim().toLowerCase(),hit={},done=new Set(THEFTS.filter(e=>e.day===t&&e.thief===S.uid&&isCatEv(e)).map(e=>e.target));THEFTS.filter(e=>e.day===t&&isCatEv(e)).forEach(e=>{hit[e.target]=(hit[e.target]||0)+1});
   const list=(BOARD||[]).filter(r=>r&&r.id&&r.id!==myId()&&r.sum&&r.sum.tv!=null&&+r.sum.po>0&&!BANNED.some(b=>b.id===r.id)).map(r=>({r,same:String(r.cls||'').trim().toLowerCase()===myC,fs:Array.isArray(r.sum.fs)?r.sum.fs:[]})).sort((a,b)=>(b.same-a.same)||b.fs.length-a.fs.length).slice(0,60);
-  modal(`<h3>${im('meo')}Thả mèo sang ao nhà ai?</h3><p class="muted" style="margin-top:-6px">Mèo tha về 1 con cá ngẫu nhiên, em nhận ngay số xu bằng giá con cá. Nhà có chó thì mèo dễ bị đuổi đấy!</p>${list.length?list.map(({r,fs})=>{const dogs=+(r.sum.a||{}).cho||0,big=fs.filter(x=>+x[1]).length,why=!fs.length?'ao không có cá':done.has(r.id)?'hôm nay mèo đã sang rồi':(hit[r.id]||0)>=CAT.perPond?'ao đã bị rình '+CAT.perPond+' lần':'';
-    return`<button class="tgt" data-ct="${esc(r.id)}" ${why?'disabled':''}><span><b>${esc(r.name)}</b> ${lvBadge(rowLv(r))}<small>Lớp ${esc(r.cls||'–')} · ${fs.length} con cá${big?` (${big} con đã lớn)`:''}</small></span><span style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${dogs?im('cho')+' '+dogs+' chó':'không có chó'}${why?`<small>${why}</small>`:''}</span></button>`}).join(''):'<div class="muted">Chưa có nhà nào nuôi cá.</div>'}<div class="actions"><button class="btn l" data-close>Thôi</button></div>`);
+  modal(`<h3>${im('meo')}Thả mèo sang ao nhà ai?</h3><p class="muted" style="margin-top:-6px">Mèo tha về 1 con cá ngẫu nhiên, em nhận ngay số xu bằng giá con cá.</p><div class="dogwarn">${im('cho','')}<b>CẨN THẬN CHÓ CẮN!</b></div>${list.length?list.map(({r,fs})=>{const dogs=+(r.sum.a||{}).cho||0,big=fs.filter(x=>+x[1]).length,why=!fs.length?'ao không có cá':done.has(r.id)?'hôm nay mèo đã sang rồi':(hit[r.id]||0)>=CAT.perPond?'ao đã bị rình '+CAT.perPond+' lần':'';
+    return`<button class="tgt" data-ct="${esc(r.id)}" ${why?'disabled':''}><span><b>${esc(r.name)}</b> ${lvBadge(rowLv(r))}<small>Lớp ${esc(r.cls||'–')} · ${fs.length} con cá${big?` (${big} con đã lớn)`:''}</small></span><span style="text-align:right;font-weight:800;font-size:14px;white-space:nowrap">${why?`<small>${why}</small>`:''}</span></button>`}).join(''):'<div class="muted">Chưa có nhà nào nuôi cá.</div>'}<div class="actions"><button class="btn l" data-close>Thôi</button></div>`);
   $('md').querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>openCatQuiz(list.find(x=>x.r.id===b.dataset.ct).r))}
 function openCatQuiz(r){const q=randQ();
   modal(`<h3>${im('bunhin')}Câu hỏi trèo rào</h3><p class="muted" style="margin-top:-6px">Trả lời đúng để dắt mèo qua rào sang ao nhà ${esc(r.name)}. Chỉ được chọn 1 lần!</p><span class="topic">${esc(q.topic)}</span><div class="qt" style="margin-bottom:10px">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="op" data-sq="${i}"><span class="L">${L[i]}</span><span>${o}</span></button>`).join('')}</div><div id="sqRes"></div>`,true);
