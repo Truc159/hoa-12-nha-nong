@@ -197,7 +197,7 @@ q: 'Cho các hợp chất hữu cơ: CH<sub>3</sub>COOH, HCOOCH<sub>3</sub>, C<s
 stmts: [
 { id: 'a', text: 'Nhiệt độ sôi tăng dần theo thứ tự: C<sub>2</sub>H<sub>5</sub>OH, HCOOCH<sub>3</sub>, CH<sub>3</sub>COOH.', ans: false, exp: 'Sai vì thứ tự tăng dần đúng là HCOOCH<sub>3</sub> < C<sub>2</sub>H<sub>5</sub>OH < CH<sub>3</sub>COOH.' },
 { id: 'b', text: 'Nhiệt độ sôi của HCOOCH<sub>3</sub> thấp hơn CH<sub>3</sub>COOH do giữa các phân tử HCOOCH<sub>3</sub> không tạo được liên kết hydrogen.', ans: true, exp: 'Đúng vì ester không có nguyên tử H linh động gắn với O.' },
-{ id: 'c', text: 'Các chất trên đều tan tốt trong nước ở điều kiện thường.', ans: false, exp: 'Sai vì ester HCOOCH<sub>3</sub> ít tan trong nước.' },
+{ id: 'c', text: 'Các chất trên đều tác dụng được với dung dịch NaOH.', ans: false, exp: 'Sai vì C<sub>2</sub>H<sub>5</sub>OH không phản ứng với NaOH; chỉ CH<sub>3</sub>COOH (phản ứng trung hoà) và HCOOCH<sub>3</sub> (phản ứng thuỷ phân) tác dụng được.' },
 { id: 'd', text: 'Ở điều kiện thường, các chất trên đều là chất lỏng.', ans: true, exp: 'Đúng.' }
 ],
 hint: 'So sánh liên kết hydrogen giữa ester, alcohol và carboxylic acid.',
@@ -442,11 +442,11 @@ exp: `m<sub>Ag</sub> = 2 × (${mGlu}/180) × 108 = ${fmtVN(mAg, 1)} gam.`
 {
 key: `c2_dyn2_${examNum}`, topic: 'Bài toán thủy phân Saccharose',
 q: `Thủy phân 68,4 gam saccharose với hiệu suất ${hSac}%, thu được m gam glucose. Giá trị của m là`,
-opts: [`${fmtVN(mGluSac, 1)}.`, `${fmtVN(mGluSac * 2, 1)}.`, `${fmtVN(mGluSac / 2, 1)}.`, `${fmtVN(36, 1)}.`],
+opts: [`${fmtVN(mGluSac, 1)}.`, `${fmtVN(mGluSac * 2, 1)}.`, `${fmtVN(mGluSac / 2, 1)}.`, `${fmtVN(mGluSac * 342 / 180, 1)}.`],
 ans: 0,
 hint: '1 mol saccharose (M = 342) thủy phân tạo 1 mol glucose (M = 180) và 1 mol fructose.',
 guide: `n<sub>saccharose</sub> = 68,4 / 342 = 0,2 mol → m<sub>glucose</sub> = 0,2 × ${hSac}% × 180.`,
-exp: `m<sub>glucose</sub> = 0,2 × ${hSac / 100} × 180 = ${fmtVN(mGluSac, 1)} gam.`
+exp: `m<sub>glucose</sub> = 0,2 × ${fmtVN(hSac / 100, 2)} × 180 = ${fmtVN(mGluSac, 1)} gam.`
 }
 ];
 },
@@ -922,7 +922,7 @@ exp: 'Cao su buna-S tổng hợp từ CH<sub>2</sub>=CH–CH=CH<sub>2</sub> và 
 {
 key: 'c4_12', topic: 'Cao su tổng hợp',
 q: 'Cao su buna-N được tổng hợp bằng cách đồng trùng hợp buta-1,3-diene với chất nào sau đây?',
-opts: ['Isoprene.', 'Natri.', 'Acrylonitrile.', 'Styrene.'],
+opts: ['Isoprene.', 'Sodium.', 'Acrylonitrile.', 'Styrene.'],
 ans: 2,
 hint: 'Chữ N là viết tắt của nitrile (acrylonitrile).',
 guide: 'Đồng trùng hợp buta-1,3-diene với CH<sub>2</sub>=CH–CN.',
@@ -1452,12 +1452,12 @@ const vH2 = (mFe / 56) * 24.79;
 return [
 {
 key: `c6_dyn1_${examNum}`, topic: 'Kim loại tác dụng với HCl',
-q: `Hòa tan hoàn toàn ${fmtVN(mFe, 1)} gam Fe trong dung dịch HCl dư, thu được V lít khí H<sub>2</sub> (đkc, 24,79 L/mol). Giá trị của V là`,
-opts: [`${fmtVN(vH2, 3)}.`, `${fmtVN(vH2 * 1.5, 3)}.`, `${fmtVN(vH2 / 2, 3)}.`, `${fmtVN(vH2 * 2, 3)}.`],
+q: `Hòa tan hoàn toàn ${fmtVN(mFe, 1)} gam Fe trong dung dịch HCl dư, thu được V lít khí H<sub>2</sub> (đkc, 24,79 L/mol). Giá trị của V (làm tròn đến hàng phần trăm) là`,
+opts: [`${fmtVN(vH2, 2)}.`, `${fmtVN(vH2 * 1.5, 2)}.`, `${fmtVN(vH2 / 2, 2)}.`, `${fmtVN(vH2 * 2, 2)}.`],
 ans: 0,
 hint: 'Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑.',
 guide: `n<sub>H2</sub> = n<sub>Fe</sub> = ${fmtVN(mFe, 1)} / 56 = ${fmtVN(mFe / 56, 2)} mol → V = n × 24,79.`,
-exp: `V<sub>H2</sub> = (${fmtVN(mFe, 1)} / 56) × 24,79 = ${fmtVN(vH2, 3)} lít.`
+exp: `V<sub>H2</sub> = (${fmtVN(mFe, 1)} / 56) × 24,79 ≈ ${fmtVN(vH2, 2)} lít.`
 }
 ];
 },
@@ -1697,12 +1697,12 @@ const vH2 = (mNa / 23) * 0.5 * 24.79;
 return [
 {
 key: `c7_dyn1_${examNum}`, topic: 'Kim loại kiềm tác dụng với nước',
-q: `Cho ${fmtVN(mNa, 2)} gam Na (M = 23) tác dụng hoàn toàn với nước dư, thu được V lít khí H<sub>2</sub> (đkc, 24,79 L/mol). Giá trị của V là`,
-opts: [`${fmtVN(vH2, 3)}.`, `${fmtVN(vH2 * 2, 3)}.`, `${fmtVN(vH2 / 2, 3)}.`, `${fmtVN(vH2 * 1.5, 3)}.`],
+q: `Cho ${fmtVN(mNa, 2)} gam Na (M = 23) tác dụng hoàn toàn với nước dư, thu được V lít khí H<sub>2</sub> (đkc, 24,79 L/mol). Giá trị của V (làm tròn đến hàng phần trăm) là`,
+opts: [`${fmtVN(vH2, 2)}.`, `${fmtVN(vH2 * 2, 2)}.`, `${fmtVN(vH2 / 2, 2)}.`, `${fmtVN(vH2 * 1.5, 2)}.`],
 ans: 0,
 hint: '2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>↑.',
 guide: `n<sub>H2</sub> = 0,5 × (${fmtVN(mNa, 2)} / 23) → V = n<sub>H2</sub> × 24,79.`,
-exp: `V<sub>H2</sub> = 0,5 × (${fmtVN(mNa, 2)}/23) × 24,79 = ${fmtVN(vH2, 3)} lít.`
+exp: `V<sub>H2</sub> = 0,5 × (${fmtVN(mNa, 2)}/23) × 24,79 ≈ ${fmtVN(vH2, 2)} lít.`
 }
 ];
 },
